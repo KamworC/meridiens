@@ -7,7 +7,16 @@ function obj(k){try{return JSON.parse(get(k,'{}'))||{}}catch(e){return {}}}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function show(i,v){$(i).classList[v?'remove':'add']('hide')}
 function mmss(t){t=Math.max(0,Math.floor(t||0));var h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':'+(m<10?'0':''):'')+m+':'+(s<10?'0':'')+s}
-var D=window.TV,A=$('audio');
+var D=window.TV,A=$('audio'),APP=window.MerApp||null;
+/* Dans l'application Android, les podcasts passent par le lecteur de la télé (copie locale). Même interface que <audio>. */
+if(APP)A=(function(){
+ var o={src_:'',getAttribute:function(){return o.src_},removeAttribute:function(){o.src_='';APP.arrete()},play:function(){APP.joue()},pause:function(){APP.pause()}};
+ function p(n,g,z){Object.defineProperty(o,n,{get:g,set:z||function(){}})}
+ p('src',function(){return o.src_},function(v){o.src_=v;APP.charge(v.replace('../',''))});
+ p('currentTime',function(){return APP.position()},function(t){APP.va(t)});p('duration',function(){return APP.duree()});
+ p('paused',function(){return !APP.enLecture()});p('volume',function(){return 1},function(v){APP.volume(v)});
+ window.MER_EVT=function(e){if(!o.src_)return;if(e==='pret'&&o.onloadedmetadata)o.onloadedmetadata();if(e==='fini'&&o.onended)o.onended();if(e==='erreur'&&o.onerror)o.onerror()};
+ return o})();
 var PAL=[['#0b3954','#1d6fa5'],['#7c2d12','#d9562b'],['#3b0764','#7c3aed'],['#064e3b','#0b9a6d'],['#831843','#db2777'],['#1e3a8a','#0891b2']];
 
 /* ---------- minuterie d'endormissement ---------- */
@@ -72,6 +81,8 @@ function start(x,i,list){
  if(x.k==='m'){queue=lists[x.liste];force=true;setTimer(x.min);
   var j=0;while(j<queue.length-1&&queue[j].k==='a'&&get('meridiens-'+queue[j].n+'-done','')==='1')j++;
   go(j);if(x.dark)setTimeout(function(){if(cur)night('')},6000);return}
+ /* « Reprendre » : la suite est celle de la série d'origine */
+ if(list==='suite')['videos','qrc','themes','hs'].forEach(function(l){var j=lists[l].indexOf(x);if(j>=0){list=l;i=j}});
  queue=lists[list];force=false;go(i);
 }
 function go(i){
@@ -129,6 +140,16 @@ function back(){if(location.hash==='#lecture')history.back();else leave()}
 function leave(){save();stopAll();cur=null;home()}
 window.addEventListener('popstate',function(){show('night',false);if(cur||!$('play').classList.contains('hide'))leave()});
 window.addEventListener('pagehide',save);
+if(APP){
+ window.MER_TOUCHE=function(t){
+  if(t==='dort'){save();if(cur&&cur.k==='v'&&YP&&YP.pauseVideo)YP.pauseVideo();return true}
+  if(!$('night').classList.contains('hide')){wake();return true}
+  if(!cur)return false;
+  if(t==='retour'||t==='arret')back();else if(t==='lecture'){toggle();bar()}else if(t==='avance')seek(30);else if(t==='recule')seek(-15);else if(t==='suivant'&&qi<queue.length-1)next(false);
+  return true};
+ var eveil=null;setInterval(function(){var p=playing();if(p!==eveil){eveil=p;APP.ecran(p)}
+  var e=APP.etat().split('/'),n=+e[0],m=+e[1];$('etat').textContent=!m?'':n>=m?'✓ '+m+' podcasts enregistrés sur la télé':e[2]==='place'?'Place insuffisante : '+n+' podcasts sur '+m+' enregistrés':'Enregistrement des podcasts : '+n+' sur '+m},1000);
+}
 /* après un clic dans la vidéo, la télécommande revient à Méridiens */
 window.addEventListener('blur',function(){setTimeout(function(){if(cur&&cur.k==='v'){window.focus();$('bPlay').focus()}},400)});
 

@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier analyse de dossier</title>
+<meta name="claude:search" content="Atelier d'entraînement à l'épreuve d'analyse de dossier d'un concours de la fonction publique, organisé en quatre onglets : l'exercice du jour en étapes chronométrées, un dossier complet en trois heures sur la dette publique, le suivi des séances avec les notes, le dossier et ses documents, les corrigés, l'épreuve expliquée simplement et une fiche méthode recto verso écrite en couleurs comme une fiche Bristol. Les documents du dossier peuvent s'ouvrir seuls dans un autre onglet, pour un deuxième écran.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#14110f;--mut:#5d5a66;--acc:#1d2bd8;--soft:#eef0fd;--line:#dcdde5;--on:#fff}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--on:light-dark(#fff,#0d0e18);--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#eceaf2);--mut:light-dark(#5d5a66,#a5a3b3);--acc:light-dark(#1d2bd8,#8f99ff);--soft:light-dark(#eef0fd,#1a1d33);--line:light-dark(#dcdde5,#2a2d40)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}
+h2{font-size:clamp(26px,3.6vw,34px);margin:0 0 14px}
+h3{font-size:22px;margin:34px 0 10px}
+p{margin:0 0 14px}
+a{color:var(--acc)}
+header{padding:30px 0 18px}
+header p{color:var(--mut);margin:8px 0 0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
+nav button{flex:none;font:600 16px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+nav button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+nav button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{padding:30px 0 70px}
+.view{display:none}.view.on{display:block}
+.today{background:var(--acc);color:var(--on);border-radius:10px;padding:22px 24px;margin-bottom:28px}
+.today .d{font-size:15px;opacity:.85}
+.today h2{color:var(--on);margin:4px 0 6px}
+.today p{margin:0}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--acc);font:700 20px Inter,sans-serif;display:grid;place-items:center}
+.step b{display:block;font-size:18px}
+.step>span>span{color:var(--mut);display:block}
+.box{background:var(--soft);border-radius:10px;padding:18px 22px;margin:18px 0}
+.sujet{border:2px solid var(--ink);border-radius:4px;padding:18px 22px;font-family:Spectral,serif;font-size:18px}
+.sujet p{margin:10px 0}
+details{border:1px solid var(--line);border-radius:8px;margin:12px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:600;padding:12px 16px;min-height:44px}
+details>div{padding:0 18px 14px}
+.src{font-size:14px;color:var(--mut)}
+.model{font-family:Spectral,serif;font-size:18px;line-height:1.7}
+.model p{margin:0 0 14px;text-indent:1.5em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.cards div{background:var(--soft);border-radius:10px;padding:16px 18px}
+.cards b{display:block;font-family:Spectral,serif;font-size:21px;margin-bottom:4px}
+.big{font:700 34px Spectral,serif;color:var(--acc);display:block;line-height:1}
+.time{display:flex;gap:3px;margin:12px 0 6px}
+.time div{background:var(--acc);color:var(--on);border-radius:3px;padding:7px 8px;font-size:13px;line-height:1.25;overflow:hidden}
+.time b{display:block;font-size:15px}
+button.step{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;text-align:left;cursor:pointer;grid-template-columns:52px minmax(0,1fr) 30px;align-items:center}
+button.step:hover{background:var(--soft)}
+.step .arr{font-size:24px;color:var(--acc)}
+.dayp{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.dayp button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--mut);cursor:pointer}
+.dayp button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.back{background:none;border:0;color:var(--acc);font:600 15px Inter,sans-serif;cursor:pointer;padding:6px 0;min-height:44px}
+.shead{background:var(--soft);border-radius:10px;padding:18px 22px;margin:6px 0 20px}
+.shead .d{font-size:14px;color:var(--acc);font-weight:600}
+.shead h2{margin:4px 0 8px}.shead p{margin:0 0 6px}
+.timer{display:flex;align-items:center;gap:14px;margin-top:10px;flex-wrap:wrap}
+#tm{font:700 30px Inter,sans-serif;font-variant-numeric:tabular-nums}
+#tm.over{color:#c2410c;font-size:22px}
+.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--acc);color:var(--on);cursor:pointer}
+.btn.ghost{background:var(--soft);color:var(--acc)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.back:focus-visible,button.step:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+textarea{width:100%;font:16px/1.6 Inter,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical;margin:6px 0}
+.qb{margin:0 0 18px}.qq{font-size:15px;margin:0}
+.count{font-size:14px;color:var(--mut)}
+pre.brv{white-space:pre-wrap;font:15px/1.5 Inter,sans-serif;margin:0}
+.navb{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+ul.clean{padding-left:22px}ul.clean li{margin:8px 0}
+.note{font-size:15px;color:var(--mut)}
+.ext{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--acc);color:var(--acc);font:600 15px Inter,sans-serif;text-decoration:none;margin:4px 0 14px}
+.exsw{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
+.exsw button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--mut);cursor:pointer}
+.exsw button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.exd{display:none}.exd.on,#documents .exd{display:block}
+.gr{display:grid;gap:6px;margin:10px 0}
+.gr div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:15px}
+.gr i{display:block;height:14px;background:var(--acc);border-radius:3px}.gr .pv i{opacity:.45}
+.gr b{text-align:right;font-variant-numeric:tabular-nums}
+.ext:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+body.docmode header,body.docmode nav{display:none}
+#moved{background:var(--acc);color:var(--on);padding:14px 0;font-size:16px}#moved p{margin:0 0 8px}#moved a{color:var(--on);font-weight:700}#moved .btn{background:var(--on);color:var(--acc)}body.inm header{padding-top:22px}body.inm nav{position:static}#imp textarea{width:100%;font:15px/1.4 Inter,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#documents .model,#documents details>div{font-size:18px}
+#documents h2{margin-top:6px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:16px}
+.card{color-scheme:light;position:relative;background:#fff1e2;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.08);padding:14px 18px 18px;font-family:Kalam,"Comic Sans MS",cursive;font-size:16px;line-height:27px;color:#111}
+.face{position:absolute;top:8px;right:12px;font:600 11px Inter,sans-serif;color:#9a7a5a}
+.card .t{font-weight:700;font-size:19px;line-height:24px;min-height:36px;margin:0 -18px 14px;padding:0 66px 8px 18px;border-bottom:2px solid #e35d5d}
+.card p{margin:0}
+.card .bl{padding:3px 0 3px 16px;border-top:1.5px dashed #e0c3a3}
+.card .t + .bl{border-top:0}
+.card .bl p:first-child{text-indent:-16px}
+.kw{font-weight:700}
+.r{color:#d0201f}.b{color:#1d4ed8}.k{color:#111}.v{color:#7c3aed}.g{color:#13843a}
+.se{border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:0 0 24px}
+.se .d{font-size:14px;color:var(--acc);font-weight:600}
+.se h3{margin:4px 0 14px}
+.notes{display:grid;gap:8px;margin:0 0 6px}
+.nt{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:15px}
+.nt .bar{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}.nt .bar i{display:block;height:100%;background:var(--acc)}
+.nt b{text-align:right;font-variant-numeric:tabular-nums}
+.se h4{font:600 16px Inter,sans-serif;margin:18px 0 6px}
+.se ul{margin:0;padding-left:20px}.se li{margin:5px 0}
+.se .rules{background:var(--soft);border-radius:8px;padding:12px 16px;margin-top:16px}
+.se .rules ol{margin:6px 0 0;padding-left:22px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
+.legend span{border:1px solid var(--line);border-radius:999px;padding:3px 11px;display:inline-flex;gap:7px;align-items:center}
+.legend i{width:11px;height:11px;border-radius:50%}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-weight:600}.stack td:empty{display:none}.time{flex-wrap:wrap;gap:4px}.time div{flex:1 1 30%!important;font-size:13px;padding:6px 8px!important}}
+.obj{background:var(--soft);border-radius:10px;padding:14px 18px}
+.lec h3{color:var(--acc)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0}
+.cmp>div{border:1px solid var(--line);border-left:5px solid #c2410c;border-radius:8px;padding:12px 16px}
+.cmp>.ok{border-left-color:#13843a}
+.cmp b{display:block;margin-bottom:6px}.cmp p{margin:0 0 8px}
+.qz{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:16px 0}
+.qz p{margin:0 0 10px}
+.qz button{display:block;width:100%;text-align:left;font:16px/1.45 Inter,sans-serif;min-height:44px;padding:10px 14px;margin:0 0 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.qz button.ok{border:2px solid #13843a}.qz button.no{border:2px solid #c2410c;opacity:.8}
+.qz .fb{margin:4px 0 0;font-size:15px;font-weight:600}.qz .fb:empty{display:none}
+.retiens{border-left:5px solid var(--acc);padding:10px 16px;margin:24px 0 0;background:var(--soft);border-radius:0 8px 8px 0}
+.lec .ct{margin:6px 0 4px}
+.lec pre.brv.box{font-size:15px}
+mark{background:#ffe86b;color:#14110f;padding:0 2px;border-radius:2px}
+.ess,.r1{display:none}.ess{font-weight:600;border-left:4px solid var(--acc);padding:2px 0 2px 12px;margin-top:6px}
+body.rapide .ess,body.rapide .r1{display:block}body.rapide .r0{display:none}
+body.rapide details.rp>div>p:not(:has(mark)):not(.ess):not(.src),body.rapide details.rp li:not(:has(mark)){display:none}
+body.rapide details.rp>div>p:not(.ess):not(.src),body.rapide details.rp li{font-size:0;margin:0}
+body.rapide details.rp table:not(.key){display:none}
+body.rapide details.rp mark{font-size:16px;line-height:1.55;display:block;margin:6px 0;padding:3px 8px}
+.chro{font:700 20px Inter,sans-serif;font-variant-numeric:tabular-nums;margin-left:10px}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="moved" hidden><div class="w"><p><b>L'atelier a déménagé dans Méridiens</b>, avec tes podcasts, tes fiches et tes QCM : <a href="https://claude.ai/artifact/6cpRscSC9cg5dTGQUr32rL#atelier" target="_blank" rel="noopener">ouvrir l'atelier dans Méridiens ↗</a></p><p>Tu peux finir ta séance ici. Pour retrouver ce que tu as écrit ici dans Méridiens : copie tes brouillons, puis colle-les là-bas dans « Mon suivi », « Récupérer mes brouillons ».</p><button class="btn" id="exp">Copier mes brouillons</button> <span id="expm"></span></div></div>
+<div class="w"><button class="btn" id="docback" hidden style="margin-top:16px">← Retour à l'atelier</button></div>
+<header class="w">
+<h1>Atelier analyse de dossier</h1>
+<p>Concours de contrôleur des finances publiques, épreuve 1, le 11 janvier 2027.</p>
+</header>
+<nav><div class="w" role="tablist">
+<button role="tab" data-v="jour">Aujourd'hui</button>
+<button role="tab" data-v="cours">Apprendre la méthode</button>
+<button role="tab" data-v="suivi">Mon suivi</button>
+<button role="tab" data-v="dossier">Le dossier</button>
+<button role="tab" data-v="corrige">Corrigés</button>
+<button role="tab" data-v="epreuve">L'épreuve en bref</button>
+<button role="tab" data-v="fiche">Fiche méthode</button>
+</div></nav>
+
+<main class="w">
+
+<!-- AUJOURD'HUI -->
+<section class="view" id="jour">
+<div id="wiz"></div>
+</section>
+<!-- SUIVI -->
+<section class="view" id="suivi">
+<h2>Mon suivi</h2>
+<p class="note">Une carte par séance, la plus récente en haut : tes notes, ce qui coince, et les règles à garder en tête.</p>
+<div id="seances"></div>
+<details id="imp" hidden><summary>Récupérer mes brouillons de l'ancien lien de l'atelier</summary><div><p class="note">Dans l'ancien atelier, touche « Copier mes brouillons » en haut de la page, puis colle le texte ici.</p><textarea id="impt" rows="4" placeholder="Colle ici le texte copié"></textarea><p><button class="btn" id="impb">Importer</button> <span class="note" id="impm"></span></p></div></details>
+</section>
+<!-- COURS -->
+<section class="view" id="cours">
+<div id="clist">
+<div class="today"><span class="d">Apprendre la méthode · dossier perte d'autonomie</span><h2>Le cours, pas à pas</h2><p>Neuf leçons courtes, à faire dans l'ordre. Dans chacune, je te montre d'abord comment je fais sur le dossier, puis tu t'entraînes sur un petit morceau, et tu compares avec ma correction. Compte 15 à 20 minutes par leçon.</p></div>
+<p class="note">Garde le dossier ouvert à côté : onglet « Le dossier », puis « Dossier complet · perte d'autonomie ». Ne lis pas les corrigés complets avant la fin du cours.</p>
+<div id="cl"></div>
+</div>
+
+<article class="lec" data-l="1" hidden>
+<h2>Leçon 1 · Décortiquer le sujet</h2>
+<p class="obj"><b>Objectif :</b> savoir exactement ce que demande chaque question avant de lire un seul document. La moitié des points perdus vient d'une question mal lue.</p>
+<h3>Le prof montre</h3>
+<p>Je lis chaque question trois fois, crayon en main, et je fais trois gestes :</p>
+<ul class="clean">
+<li><b>J'entoure le verbe</b> : il dit ce que je dois faire.</li>
+<li><b>Je souligne les objets</b> : il y en a presque toujours deux, reliés par « et » ou « ou ».</li>
+<li><b>J'encadre les limites</b> : longueur, période, public visé.</li>
+</ul>
+<div class="box">
+<p><b>Q1.</b> <u>Présentez, de manière structurée</u> → je CONSTATE, je ne propose rien. Objets : <u>les besoins liés au vieillissement</u> ET <u>les difficultés actuelles de la prise en charge</u>. Limite : 1 page, donc 250 à 300 mots.</p>
+<p><b>Q2.</b> <u>Quels sont les dispositifs</u> → je présente des outils. Objets : <u>financer</u> ET <u>améliorer</u>. Deuxième couple caché : <u>mis en place</u> OU <u>envisagés</u>. Limite : 2 pages.</p>
+<p style="margin:0"><b>Q3.</b> <u>Selon vous, … doit-il devenir la priorité</u> → je TRANCHE. Objet : le maintien à domicile. Limite : les <u>personnes âgées</u> en perte d'autonomie, pas les personnes handicapées.</p>
+</div>
+<p>Ces deux petits mots, « et » et « ou », te donnent déjà ton plan : <b>deux objets = deux parties</b>.</p>
+<h3>À toi</h3>
+<div class="qz"><p><b>1.</b> Dans la question 2, combien de choses différentes dois-tu couvrir ?</p>
+<button data-fb="Non : « les dispositifs » tout court, c'est oublier la moitié de la question.">Une seule : les dispositifs</button>
+<button data-fb="C'est incomplet : tu oublies le couple « mis en place ou envisagés ». Sans les pistes envisagées, tu perds des points.">Deux : financer et améliorer</button>
+<button data-ok data-fb="Exactement. Financer et améliorer, et pour chacun, ce qui existe déjà et ce qui est proposé. Ton brouillon doit avoir ces quatre cases.">Quatre : financer et améliorer, chacun mis en place et envisagé</button>
+<p class="fb"></p></div>
+<div class="qz"><p><b>2.</b> Peux-tu écrire dans la Q1 : « il faudrait revaloriser les aides à domicile » ?</p>
+<button data-fb="Non. « Présentez » demande un constat. Une proposition dans la Q1 est hors sujet, et tu la perds pour la Q3.">Oui, c'est une bonne idée</button>
+<button data-ok data-fb="Juste. En Q1 tu peux écrire que les métiers sont mal rémunérés (constat), pas qu'il faudrait les revaloriser (proposition, réservée à la Q3).">Non, c'est une proposition</button>
+<p class="fb"></p></div>
+<div class="retiens"><b>À retenir :</b> verbe entouré, deux objets soulignés, limites encadrées. Deux objets = deux parties.</div>
+</article>
+
+<article class="lec" data-l="2" hidden>
+<h2>Leçon 2 · Lire vite : ne jamais tout lire</h2>
+<p class="obj"><b>Objectif :</b> trier dix documents en 15 minutes, sans les lire en entier. Personne ne lit tout un dossier de 20 pages en détail le jour de l'épreuve : on survole, puis on revient seulement sur ce qui sert.</p>
+<h3>Le prof montre</h3>
+<p>Je lis le dossier en <b>trois passages</b>, de plus en plus ciblés.</p>
+<div class="box">
+<p><b>Passage 1 · Les questions (2 min).</b> Je lis les trois questions AVANT les documents. Je sais alors ce que je cherche : des besoins, des difficultés, des dispositifs, des arguments pour ou contre le domicile.</p>
+<p><b>Passage 2 · Le survol (1 min par document, 10 min en tout).</b> Pour chaque document, je ne lis que cinq choses : <b>le titre</b>, <b>la source et la date</b> (en bas), <b>la première phrase</b>, <b>le tableau ou les chiffres</b>, <b>la dernière phrase</b>. Puis j'écris une ligne au brouillon : « D6 : Cour des comptes 2026, domicile fragile + réforme proposée → Q1 et Q2 ».</p>
+<p style="margin:0"><b>Passage 3 · La lecture ciblée (pendant le brouillon).</b> Je ne relis un document en détail que lorsqu'une question en a besoin, et seulement le paragraphe utile. Je saute les exemples, les citations et le contexte que je connais déjà.</p>
+</div>
+<p><b>Exemple avec le document 6, en 40 secondes.</b> Titre : « L'aide à domicile, un secteur fragile ». Source : Cour des comptes, juillet 2026. Première phrase : rapport sur la réforme des services à domicile, 1,5 million de personnes aidées. Dernière phrase : les associations craignent une hausse du reste à charge. Le dernier paragraphe commence par « La Cour recommande » : il y a des propositions. Conclusion : <b>constat pour la Q1, recommandations pour la Q2</b>. Je n'ai pas lu le milieu, et je n'en ai pas besoin pour l'instant.</p>
+<div class="cmp"><div class="no"><b>✗ La lecture qui fait perdre une heure</b><p>Lire les dix documents mot à mot, dans l'ordre, en prenant des notes sur tout, puis relire les questions.</p></div><div class="ok"><b>✓ La lecture qui gagne du temps</b><p>Questions d'abord, survol en cinq points de chaque document, une ligne de brouillon, puis retour ciblé.</p></div></div>
+<h3>À toi, chrono en main</h3>
+<p>Survole les documents 4 et 5 avec les cinq points (titre, source et date, première phrase, chiffres, dernière phrase). Tu as <b>2 minutes</b>. Ensuite, écris une ligne par document.</p>
+<p><button class="btn ghost chr" data-s="120">Lancer 2 minutes</button> <span class="chro" aria-live="polite"></span></p>
+<textarea class="ct" data-k="l2" rows="3" placeholder="D4 : …&#10;D5 : …"></textarea>
+<details><summary>La correction du prof</summary><div>
+<p><b>D4</b> : FHF, mai 2025. Plus de 7 Ehpad publics sur 10 en déficit → Q1 (difficultés).</p>
+<p><b>D5</b> : Drees, juin 2026. Aidants −6 % entre 2008 et 2022, et plus sollicités → Q1 (besoins), et Q3 (limite du domicile).</p>
+<p class="note">Tu as dépassé les 2 minutes ? C'est normal au début. Pour t'aider, active le mode « Lecture rapide » dans l'onglet « Le dossier » : l'essentiel de chaque document y est surligné en jaune, et le reste est masqué. Entraîne-toi avec, puis sans, pour être prêt le jour J, où rien ne sera surligné.</p>
+</div></details>
+<div class="qz"><p><b>Question.</b> Le document 4 vient de la Fédération hospitalière de France. Comment l'utiliser ?</p>
+<button data-fb="Pas tout à fait : la FHF défend ses établissements. Ses chiffres sont utiles, mais c'est le point de vue d'un acteur.">Comme une source neutre, au même titre que l'Insee</button>
+<button data-ok data-fb="Oui. Tu écris « selon la Fédération hospitalière de France » : tu montres au correcteur que tu sais qui parle. C'est pour cela qu'on regarde toujours la source pendant le survol.">En nommant la source : « selon la FHF »</button>
+<button data-fb="Non : tous les documents doivent servir. Il suffit de le citer en nommant sa source.">Mieux vaut ne pas l'utiliser</button>
+<p class="fb"></p></div>
+<div class="retiens"><b>À retenir :</b> questions d'abord ; survol en cinq points (titre, source et date, 1<sup>re</sup> phrase, chiffres, dernière phrase) ; une ligne de brouillon ; lecture détaillée seulement quand une question le demande.</div>
+</article>
+
+<article class="lec" data-l="3" hidden>
+<h2>Leçon 3 · Ranger chaque document dans la bonne question</h2>
+<p class="obj"><b>Objectif :</b> ne plus jamais mettre un outil dans la Q1. C'était ton erreur sur la fraude fiscale (la loi de 2026 en Q1).</p>
+<h3>Le prof montre</h3>
+<p>Je pose une seule question à chaque document : <b>« Il décrit une situation, ou il présente une réponse à cette situation ? »</b></p>
+<ul class="clean">
+<li>Une <b>situation</b> (chiffres, tendances, problèmes) → Q1.</li>
+<li>Une <b>réponse</b> (loi, budget, réforme, proposition) → Q2.</li>
+<li>Un <b>débat</b> ou des <b>opinions</b> → Q3, en plus de tout ce qui t'aide à argumenter.</li>
+</ul>
+<p>Exemple : D1 (démographie) décrit une situation → Q1. D7 (les lois depuis 2002) présente des réponses → Q2. Un document peut servir deux fois : D2 sert en Q1 (besoins) et en Q3 (les deux scénarios pour 2050).</p>
+<h3>À toi</h3>
+<p>Pour chaque document, touche la bonne question.</p>
+<div class="qz"><p><b>D8</b> · La branche autonomie dans les budgets 2026 et 2027</p>
+<button data-fb="Non : un budget, une hausse de CSG, une expérimentation, ce sont des dispositifs. La seule chose « constat » est le jugement de la Cour (« fragile »), qui peut servir de transition.">Q1</button>
+<button data-ok data-fb="Oui : 43,6 milliards, 1,5 milliard de CSG, recentrage de l'APA, intéressement : tout est outil, existant ou envisagé.">Q2</button>
+<button data-fb="Il peut nourrir la Q3, mais sa place principale est la Q2 : il présente des dispositifs.">Q3</button>
+<p class="fb"></p></div>
+<div class="qz"><p><b>D9</b> · Qui doit payer ? Le débat sur le financement</p>
+<button data-fb="Non : le document ne décrit pas la situation, il présente des pistes de financement.">Q1</button>
+<button data-ok data-fb="Oui : ce sont les dispositifs « envisagés » (7 heures, CSG des retraités, assurance privée). Sans lui, ta Q2 oublie la moitié de la question.">Q2</button>
+<button data-fb="Il peut servir en Q3, mais c'est d'abord la matière des dispositifs « envisagés » de la Q2.">Q3</button>
+<p class="fb"></p></div>
+<div class="qz"><p><b>D6</b> · Le rapport de la Cour des comptes sur l'aide à domicile</p>
+<button data-fb="Incomplet : son premier paragraphe est un constat, mais le dernier contient des recommandations.">Q1 seulement</button>
+<button data-fb="Incomplet : tu perds ses chiffres sur la fragilité des services, très utiles en Q1.">Q2 seulement</button>
+<button data-ok data-fb="Exactement : le constat (1,5 million de personnes, défaillances, zones blanches) va en Q1 ; les recommandations (pilotage unifié, autorisation selon les résultats) vont en Q2.">Q1 et Q2</button>
+<p class="fb"></p></div>
+<div class="qz"><p><b>D10</b> · L'entretien croisé (imaginaire)</p>
+<button data-fb="Tu peux lui prendre un constat (manque de personnel), mais sa vraie richesse est ailleurs.">Q1</button>
+<button data-fb="Il donne quelques pistes, mais c'est surtout un débat d'opinions.">Q2</button>
+<button data-ok data-fb="Oui : deux points de vue opposés sur le domicile et l'Ehpad. C'est la matière idéale de l'avis argumenté.">Q3 surtout</button>
+<p class="fb"></p></div>
+<div class="retiens"><b>À retenir :</b> situation → Q1 ; réponse → Q2 ; débat → Q3. À la fin du brouillon, chaque document doit être placé au moins une fois.</div>
+</article>
+
+<article class="lec" data-l="4" hidden>
+<h2>Leçon 4 · Construire le plan au brouillon</h2>
+<p class="obj"><b>Objectif :</b> classer les idées par nature, jamais document par document. C'est ce qui sépare la copie à 17,75 de la copie à 13.</p>
+<h3>Le prof montre</h3>
+<p>Je fais la Q1 devant toi, en trois temps.</p>
+<p><b>1. Je vide le dossier en vrac</b> : tout ce qui répond à la Q1, avec le numéro du document.</p>
+<pre class="brv box">plus de décès que de naissances (D1) · 65 ans et + = 22,2 % (D1) · baby-boomers à 80 ans dès 2026 (D1)
+2 M → 2,8 M seniors dépendants 2050 (D2) · +365 000 places Ehpad, +200 000 emplois (D2)
+Ehpad 2 138 € > pension 1 705 € (D3) · 7 Ehpad publics sur 10 en déficit (D4)
+aidants −6 % (D5) · services à domicile fragiles, zones blanches (D6) · métiers mal payés (D10)</pre>
+<p><b>2. Je regroupe</b> en deux familles, qui sont les deux objets de la question : les <b>besoins</b> et les <b>difficultés</b>.</p>
+<p><b>3. J'ordonne</b> chaque famille, du général au particulier :</p>
+<pre class="brv box">I. Des besoins en forte hausse
+   a. vieillissement : D1
+   b. projections 2050 : D2
+   c. moins d'aidants pour plus d'aidés : D5
+II. Une prise en charge déjà sous tension
+   a. coût pour les familles : D3
+   b. finances fragiles : D4, D6
+   c. manque de personnel, organisation éclatée : D10, D6</pre>
+<div class="cmp"><div class="no"><b>✗ Plan par documents</b><p>« Le document 1 montre que… Le document 2 indique que… Le document 3… »</p><p class="note">Le correcteur lit un résumé, pas une analyse.</p></div><div class="ok"><b>✓ Plan par idées</b><p>« Les besoins augmentent… (D1, D2, D5). La prise en charge est sous tension… (D3, D4, D6). »</p><p class="note">Les documents sont des preuves au service de tes idées.</p></div></div>
+<h3>À toi</h3>
+<p>Voici, en vrac, les dispositifs de la Q2. Range-les en deux familles (financer / améliorer l'accompagnement), et marque d'un « E » ceux qui sont seulement envisagés.</p>
+<p class="box" style="font-size:15px">APA (D7) · 5<sup>e</sup> branche et CNSA (D7) · CSG sur le capital, 1,5 Md€ (D8) · 7 heures de travail non payées (D9) · guichet unique départemental (D7) · carte professionnelle des aides à domicile (D7) · pilotage unifié par les départements (D6) · recentrage de l'APA (D8) · assurance dépendance privée (D9) · fusion des financements soins et dépendance des Ehpad (D8) · droit de visite en Ehpad (D7)</p>
+<textarea class="ct" data-k="l4" rows="8" placeholder="I. Financer&#10;   …&#10;II. Améliorer l'accompagnement&#10;   …"></textarea>
+<details><summary>La correction du prof</summary><div>
+<pre class="brv">I. Financer la perte d'autonomie
+   a. ce qui existe : APA, 5e branche et CNSA (D7), CSG sur le capital (D8)
+   b. ce qui est envisagé : recentrage de l'APA (D8, E), 7 heures (D9, E, voté puis abandonné), assurance privée (D9, E)
+II. Améliorer l'accompagnement
+   a. ce qui existe : guichet unique, carte professionnelle, droit de visite (D7)
+   b. ce qui est envisagé : pilotage unifié (D6, E), financement unique des Ehpad (D8, expérimentation)</pre>
+<p class="note">Remarque la double entrée : dans chaque partie, d'abord ce qui existe, puis ce qui est envisagé. Tu couvres ainsi les quatre cases de la leçon 1 sans y penser.</p>
+</div></details>
+<div class="retiens"><b>À retenir :</b> vider en vrac, regrouper par nature, ordonner. Les numéros de documents vont entre parenthèses, jamais en sujet de phrase.</div>
+</article>
+
+<article class="lec" data-l="5" hidden>
+<h2>Leçon 5 · L'introduction en trois phrases</h2>
+<p class="obj"><b>Objectif :</b> une introduction courte et efficace, sur le même moule pour les trois questions. Il en manquait une dans ta Q1 sur la fraude.</p>
+<h3>Le prof montre</h3>
+<p>Trois phrases, pas plus :</p>
+<ul class="clean">
+<li><b>1. Un fait daté, tiré du dossier</b> : il montre l'importance du sujet.</li>
+<li><b>2. La question reformulée avec son enjeu</b> : pas de problématique de dissertation, seulement « pourquoi cette question compte ».</li>
+<li><b>3. L'annonce</b> : tes deux parties, dans l'ordre.</li>
+</ul>
+<div class="cmp"><div class="no"><b>✗ À éviter</b><p>« Depuis toujours, les hommes vieillissent. Dans ce dossier, on va parler des personnes âgées. Nous allons voir dans une première partie… »</p><p class="note">Banalité, « on », « nous allons voir », aucun chiffre.</p></div><div class="ok"><b>✓ Le modèle</b><p>« En 2025, la France a compté plus de décès que de naissances pour la première fois depuis 1945, et les 65 ans ou plus représentent 22,2 % de la population (doc. 1). Ce vieillissement accroît le nombre de personnes qui ne peuvent plus accomplir seules les actes de la vie quotidienne. Il convient donc de mesurer des besoins en forte hausse, avant de montrer que leur prise en charge se heurte déjà à de sérieuses difficultés. »</p></div></div>
+<p>Formules d'annonce à connaître : « Il convient de… avant de… » ; « Après avoir présenté…, on examinera… » ; « Ces dispositifs visent d'abord à…, puis à… ».</p>
+<h3>À toi</h3>
+<p>Écris l'introduction de la Q2, en trois phrases. Aide : pour la phrase 1, prends un chiffre du D2 ou du D8.</p>
+<textarea class="ct" data-k="l5" rows="6" placeholder="Phrase 1 : un fait daté…&#10;Phrase 2 : la question et son enjeu…&#10;Phrase 3 : l'annonce…"></textarea>
+<details><summary>La correction du prof</summary><div class="model">
+<p>Avec près de 2,8 millions de seniors en perte d'autonomie attendus en 2050 (doc. 2), le financement du grand âge est devenu un enjeu majeur des finances sociales : la branche autonomie dépense déjà 43,6 milliards d'euros en 2026 (doc. 8). Les pouvoirs publics doivent donc trouver des ressources durables tout en améliorant un accompagnement jugé insuffisant. Ces dispositifs visent d'abord à financer la perte d'autonomie, puis à améliorer l'organisation et la qualité de l'accompagnement, qu'ils soient déjà en place ou seulement envisagés.</p>
+<p class="note" style="text-indent:0;font-family:Inter,sans-serif">Vérifie dans ta version : un chiffre daté et sourcé ? les deux objets (financer, améliorer) dans l'annonce ? aucun « je », « on » ou « nous » ?</p>
+</div></details>
+<div class="retiens"><b>À retenir :</b> fait daté, question et enjeu, annonce. Trois phrases, cinq lignes.</div>
+</article>
+
+<article class="lec" data-l="6" hidden>
+<h2>Leçon 6 · Le paragraphe qui fait parler les chiffres</h2>
+<p class="obj"><b>Objectif :</b> ne plus aligner les chiffres « en vrac », mais les faire servir une idée. C'est le reproche de ta Q1 sur la fraude : chiffres non commentés.</p>
+<h3>Le prof montre</h3>
+<p>Chaque paragraphe suit quatre temps : <b>l'idée</b> (une phrase), <b>la preuve</b> (un chiffre sourcé), <b>l'explication</b> (ce que ça signifie), <b>le lien</b> avec la question.</p>
+<p>Et un chiffre seul ne dit rien. Pour le faire parler, je le <b>compare</b> (à un autre chiffre), je donne son <b>évolution</b> (avant/après), ou sa <b>proportion</b> (sur combien).</p>
+<div class="cmp"><div class="no"><b>✗ Chiffres en vrac</b><p>« Le prix d'un Ehpad est de 2 138 €. La pension moyenne est de 1 705 €. Il y a 5,3 millions d'aidants. »</p></div><div class="ok"><b>✓ Chiffres qui parlent</b><p>« La prise en charge est d'abord coûteuse pour les familles. En 2024, le prix médian d'une place en Ehpad atteint 2 138 euros par mois, soit davantage que la pension moyenne de 1 705 euros bruts (doc. 3) : la plupart des résidents doivent donc puiser dans leur patrimoine ou solliciter leurs enfants. »</p></div></div>
+<p>Les mots qui servent à expliquer : « soit », « ce qui signifie que », « donc », « autrement dit », « ainsi ».</p>
+<div class="qz"><p><b>Question.</b> Quelle phrase exploite le mieux le chiffre des aidants ?</p>
+<button data-fb="C'est un chiffre brut : ni évolution, ni explication.">« Il y a 5,3 millions d'aidants en France (doc. 5). »</button>
+<button data-ok data-fb="Oui : une évolution (−6 %), une comparaison (plus d'aidés), une conséquence pour le sujet.">« Le nombre d'aidants a reculé de 6 % entre 2008 et 2022, alors que les personnes aidées sont plus nombreuses (doc. 5) : la solidarité familiale ne pourra pas absorber seule la hausse des besoins. »</button>
+<button data-fb="Plus long, mais toujours sans commentaire : à quoi sert ce chiffre pour la question ?">« Selon la Drees, en 2022, 5,3 millions de personnes aident un proche, dont 57 % de femmes (doc. 5). »</button>
+<p class="fb"></p></div>
+<h3>À toi</h3>
+<p>Transforme cette phrase brute en phrase qui parle : « 7 Ehpad publics sur 10 sont en déficit. 3 000 euros par place. »</p>
+<textarea class="ct" data-k="l6" rows="4"></textarea>
+<details><summary>La correction du prof</summary><div class="model">
+<p>La prise en charge est ensuite fragile sur le plan financier : selon la Fédération hospitalière de France, plus de sept Ehpad publics sur dix sont en déficit en 2024, avec une perte moyenne de 3 000 euros par place (doc. 4). Autrement dit, les établissements qui accueillent les résidents les plus modestes ne couvrent plus leurs coûts, ce qui menace à terme l'offre publique.</p>
+</div></details>
+<div class="retiens"><b>À retenir :</b> idée, preuve, explication, lien. Un chiffre se compare, s'inscrit dans une évolution ou se rapporte à un total.</div>
+</article>
+
+<article class="lec" data-l="7" hidden>
+<h2>Leçon 7 · Transitions et phrase de bilan</h2>
+<p class="obj"><b>Objectif :</b> relier tes parties et finir proprement. Ta Q2 sur la fraude avait une conclusion inachevée, ta Q3 une conclusion-fleuve.</p>
+<h3>Le prof montre</h3>
+<p><b>La transition</b> ferme une partie et ouvre la suivante en une phrase. Exemple entre les deux parties de la Q2 : « Ce financement reste cependant fragile, et plusieurs pistes sont envisagées pour le consolider. » Ou entre « financer » et « améliorer » : « Trouver des ressources ne suffit pas : encore faut-il améliorer la manière dont l'aide est délivrée. »</p>
+<p><b>La phrase de bilan</b> (Q1, Q2) : une ou deux phrases qui reprennent tes deux idées et, si possible, ajoutent une limite. Pas de « En conclusion, nous avons vu que », pas d'ouverture sur un autre sujet.</p>
+<div class="cmp"><div class="no"><b>✗ À éviter</b><p>« En conclusion, nous avons vu qu'il y a beaucoup de dispositifs mais qu'il reste beaucoup à faire et l'avenir nous dira si la France arrivera à relever ce défi qui concerne tout le monde, y compris les jeunes. »</p></div><div class="ok"><b>✓ Le modèle</b><p>« Ces dispositifs restent toutefois partiels : la loi de programmation sur le grand âge, attendue depuis 2024, n'a toujours pas été adoptée (doc. 7), et les besoins de financement estimés dès 2019 sont loin d'être couverts (doc. 9). »</p></div></div>
+<h3>À toi</h3>
+<p>Écris la phrase de bilan de la Q1 (besoins en hausse, prise en charge sous tension). Deux lignes.</p>
+<textarea class="ct" data-k="l7" rows="3"></textarea>
+<details><summary>La correction du prof</summary><div class="model">
+<p>Ainsi, des besoins appelés à croître durablement rencontrent un système de prise en charge déjà sous tension, sur le plan financier comme sur le plan humain.</p>
+</div></details>
+<div class="retiens"><b>À retenir :</b> une transition entre les parties, une phrase de bilan qui reprend les deux idées. Rien de plus.</div>
+</article>
+
+<article class="lec" data-l="8" hidden>
+<h2>Leçon 8 · L'avis argumenté (Q3)</h2>
+<p class="obj"><b>Objectif :</b> un avis net, argumenté et concret, écrit sans « je ». C'est la question la plus lourde au barème.</p>
+<h3>Le prof montre</h3>
+<p>Quatre règles :</p>
+<ul class="clean">
+<li><b>Trancher dès l'introduction.</b> « Oui, mais… » est permis s'il est annoncé clairement.</li>
+<li><b>Deux parties</b> : pourquoi (tes arguments), puis à quelles conditions ou avec quelles limites (avec tes propositions).</li>
+<li><b>Trois propositions concrètes</b> : qui fait quoi, comment, pour quel résultat.</li>
+<li><b>Style impersonnel.</b></li>
+</ul>
+<table class="stack"><thead><tr><th>Au lieu de…</th><th>Écris…</th></tr></thead><tbody>
+<tr><td>Je pense que</td><td>Il apparaît que</td></tr>
+<tr><td>À mon avis, il faut</td><td>Il serait souhaitable de</td></tr>
+<tr><td>On devrait</td><td>Les pouvoirs publics pourraient / il conviendrait de</td></tr>
+<tr><td>C'est vraiment super important</td><td>Cette mesure est essentielle, car…</td></tr>
+</tbody></table>
+<p>Ma thèse pour ce dossier : « Il apparaît que le domicile doit bien devenir la priorité, parce qu'il répond au souhait des personnes et aux contraintes du pays, mais à condition d'en donner les moyens et de conserver l'établissement pour les situations de grande dépendance. »</p>
+<div class="qz"><p><b>Question.</b> Quelle proposition est vraiment concrète ?</p>
+<button data-fb="Trop vague : plus d'argent pour qui, pour quoi faire, financé comment ?">« Il faudrait plus d'argent pour les personnes âgées. »</button>
+<button data-ok data-fb="Oui : un acteur (État et départements), une mesure précise (temps de trajet), un objectif chiffré tiré du dossier (D2).">« Il conviendrait que l'État et les départements financent la rémunération des temps de trajet des aides à domicile, afin de pourvoir les 118 000 postes nécessaires d'ici 2050. »</button>
+<button data-fb="C'est une opinion, pas une proposition. Et attention au « je ».">« Je pense que les aides à domicile méritent plus de reconnaissance. »</button>
+<p class="fb"></p></div>
+<h3>À toi</h3>
+<p>Écris ta propre phrase de thèse (tu peux défendre l'avis contraire au mien), puis une proposition concrète : acteur, mesure, objectif.</p>
+<textarea class="ct" data-k="l8" rows="5" placeholder="Thèse : …&#10;Proposition : …"></textarea>
+<details><summary>La correction du prof</summary><div>
+<p>Vérifie trois points dans ta thèse : elle répond par oui ou par non (éventuellement nuancé) à « doit-il devenir la priorité » ; elle annonce tes deux parties ; elle ne contient ni « je » ni « on ».</p>
+<p>Deux autres propositions possibles : « Il serait souhaitable de renforcer les aides à l'adaptation des logements, comme l'installation de douches de plain-pied, afin de prévenir les chutes et les hospitalisations. » ; « Les pouvoirs publics pourraient développer les solutions de répit et d'accueil de jour, pour soulager des aidants de plus en plus sollicités (doc. 5). »</p>
+</div></details>
+<div class="retiens"><b>À retenir :</b> thèse dès l'intro, pourquoi puis conditions, trois propositions « acteur + mesure + objectif », zéro « je ».</div>
+</article>
+
+<article class="lec" data-l="9" hidden>
+<h2>Leçon 9 · Relire en cinq minutes</h2>
+<p class="obj"><b>Objectif :</b> chasser les fautes qui te coûtent des points à chaque copie, sans tout relire.</p>
+<h3>Le prof montre</h3>
+<p>Je ne relis pas tout : je cherche seulement <b>tes erreurs habituelles</b>, dans cet ordre.</p>
+<ul class="clean">
+<li><b>Les participes passés</b> : je cherche le nom : « les personnes âgées accueilli<u>es</u> », « les mesures adopté<u>es</u> », « les aides versé<u>es</u> ».</li>
+<li><b>Les pluriels des nombres</b> : « 1,5 milliard », « 2,8 millions », « 43,6 milliards » (on accorde à partir de 2).</li>
+<li><b>a / à, ces / ses, leur / leurs</b>.</li>
+<li><b>Les chiffres recopiés</b> : je les compare au document.</li>
+</ul>
+<h3>À toi</h3>
+<p>Ce paragraphe contient six fautes. Trouve-les et recopie-le corrigé.</p>
+<p class="box" style="font-family:Spectral,serif;font-size:18px">Les dispositifs mis en place depuis 2002 ont permis d'aider les personnes âgées. L'APA, versé par les départements, est complétée par la branche autonomie crée en 2020. En 2026, ses dépenses atteignent 43,6 milliard d'euros, et la hausse de la CSG à rapporté 1,5 milliards. Les mesures adoptés restent insuffisantes.</p>
+<textarea class="ct" data-k="l9" rows="5"></textarea>
+<details><summary>La correction du prof</summary><div>
+<p class="model">Les dispositifs mis en place depuis 2002 ont permis d'aider les personnes âgées. L'APA, vers<b>ée</b> par les départements, est complétée par la branche autonomie cré<b>ée</b> en 2020. En 2026, ses dépenses atteignent 43,6 milliard<b>s</b> d'euros, et la hausse de la CSG <b>a</b> rapporté 1,5 milliard<b></b>. Les mesures adopt<b>ées</b> restent insuffisantes.</p>
+<p class="note">1) versée (l'APA, féminin) ; 2) créée (la branche) ; 3) 43,6 milliards (accord à partir de 2) ; 4) a rapporté (verbe avoir) ; 5) 1,5 milliard (moins de 2, pas de s) ; 6) adoptées (les mesures).</p>
+</div></details>
+<div class="retiens"><b>À retenir :</b> cinq minutes, une liste courte : participes, nombres, a/à, ces/ses, chiffres.</div>
+</article>
+
+<article class="lec" data-l="10" hidden>
+<h2>Et maintenant : à toi de jouer</h2>
+<p class="obj">Tu as vu toute la méthode sur ce dossier. Le meilleur moyen de la fixer est de l'appliquer tout de suite, une question à la fois, sans regarder le corrigé.</p>
+<ul class="clean">
+<li><b>Séance 1 (40 min)</b> : rédige la Q1 en reprenant ton plan de la leçon 4. Envoie la photo.</li>
+<li><b>Séance 2 (45 min)</b> : rédige la Q2 avec ton intro de la leçon 5 et ton classement de la leçon 4.</li>
+<li><b>Séance 3 (45 min)</b> : rédige la Q3 à partir de ta thèse de la leçon 8.</li>
+</ul>
+<p>Avant chaque envoi, relis la fiche méthode orange et la check-list du corrigé. Je corrige ensuite chaque copie avec une note sur 20, en vérifiant en priorité les points de ce cours.</p>
+</article>
+</section>
+<!-- DOSSIER -->
+<section class="view" id="dossier">
+<div class="exsw"></div>
+<a class="ext" id="dext" href="#documents-3" target="_blank" rel="noopener">Ouvrir les documents dans un autre onglet ↗</a>
+<div class="exd" data-ex="3">
+<h2>Dossier complet : vieillir chez soi ou en établissement ? La prise en charge de la perte d'autonomie</h2>
+<div class="sujet">
+<p>À partir du fonds documentaire, vous répondrez aux questions suivantes :</p>
+<p><b>1</b> – Présentez, de manière structurée, les besoins liés au vieillissement de la population et les difficultés actuelles de la prise en charge de la perte d'autonomie. <i>(1 page maximum)</i></p>
+<p><b>2</b> – Quels sont les dispositifs mis en place ou envisagés pour financer et améliorer la prise en charge de la perte d'autonomie ? <i>(2 pages maximum)</i></p>
+<p>À l'aide des documents et de votre réflexion personnelle :</p>
+<p><b>3</b> – Selon vous, le maintien à domicile doit-il devenir la priorité de la politique en faveur des personnes âgées en perte d'autonomie ? <i>(2 pages maximum, réponse structurée et argumentée)</i></p>
+</div>
+<p class="note" style="margin-top:14px">Dix documents de types variés, rédigés pour l'entraînement à partir des sources indiquées (chiffres vérifiés en décembre 2026). Le document 10 est un entretien imaginaire. Épreuve complète : 3 heures.</p>
+
+<p><button class="btn ghost rap"><span class="r0">⚡ Lecture rapide : seulement l'essentiel, surligné</span><span class="r1">Revenir au texte complet</span></button></p>
+<details open class="rp"><summary>Document 1. Pour la première fois depuis 1945, plus de décès que de naissances</summary><div>
+<p class="ess">L'essentiel : Le vieillissement s'accélère : plus de décès que de naissances, 22,2 % de 65 ans ou plus.</p>
+<p>Au 1<sup>er</sup> janvier 2026, la France compte 69,1 millions d'habitants. En 2025, 645 000 bébés sont nés, soit 2,1 % de moins qu'en 2024, tandis que 651 000 personnes sont décédées. <mark>Le solde naturel, c'est-à-dire la différence entre les naissances et les décès, devient négatif (−6 000) pour la première fois depuis la fin de la Seconde Guerre mondiale.</mark> La population continue toutefois d'augmenter grâce au solde migratoire, estimé à +176 000 personnes.</p>
+<p>La fécondité poursuit sa baisse : l'indicateur conjoncturel atteint 1,56 enfant par femme. L'espérance de vie à la naissance s'établit à 85,9 ans pour les femmes et à 80,3 ans pour les hommes.</p>
+<table class="stack"><thead><tr><th>Indicateur</th><th>Valeur</th></tr></thead><tbody>
+<tr><td>Part des moins de 20 ans au 1<sup>er</sup> janvier 2026</td><td>22,5 %</td></tr>
+<tr><td>Part des 65 ans ou plus</td><td>22,2 %</td></tr>
+<tr><td>Part des 75 ans ou plus</td><td>11,1 %</td></tr>
+<tr><td>Solde naturel 2025</td><td>−6 000</td></tr>
+<tr><td>Solde migratoire 2025 (provisoire)</td><td>+176 000</td></tr>
+</tbody></table>
+<p class="note">Les 65 ans ou plus sont désormais presque aussi nombreux que les moins de 20 ans. <mark>Les générations nombreuses du baby-boom (nées entre 1946 et 1974) atteindront 80 ans à partir de 2026.</mark></p>
+<p class="src">D'après l'Insee, Insee Première n° 2087, « Bilan démographique 2025 », janvier 2026.</p>
+</div></details>
+
+<details class="rp"><summary>Document 2. Combien de seniors en perte d'autonomie demain ?</summary><div>
+<p class="ess">L'essentiel : Les besoins explosent : 2 millions de seniors dépendants en 2021, 2,8 millions en 2050.</p>
+<p>En 2021, la France comptait 18,1 millions de personnes de 60 ans ou plus. <mark>Parmi elles, 2 millions, soit 11 %, avaient besoin d'une aide pour les actes de la vie quotidienne</mark> (se lever, se laver, s'habiller, se nourrir). Un tiers d'entre elles étaient en perte d'autonomie sévère. Environ 30 % de ces seniors vivaient en Ehpad (608 000 personnes), les autres à domicile.</p>
+<p>Selon le scénario central de la Drees, le nombre de seniors en perte d'autonomie augmenterait fortement jusqu'au début des années 2030, puis plus lentement, <mark>pour approcher <b>2,8 millions en 2050</b>, soit 700 000 de plus qu'aujourd'hui</mark>. La population de 60 ans ou plus atteindrait alors 22,9 millions.</p>
+<table class="stack"><thead><tr><th>Si les pratiques actuelles ne changent pas, en 2050…</th><th>Besoin supplémentaire</th></tr></thead><tbody>
+<tr><td>Places en Ehpad</td><td>+365 000</td></tr>
+<tr><td>Personnel (équivalents temps plein)</td><td>+202 000, dont 142 000 aides-soignants et 60 000 aides à domicile</td></tr>
+</tbody></table>
+<table class="stack"><thead><tr><th>Si l'on ne crée aucune place en Ehpad, en 2050…</th><th>Conséquence</th></tr></thead><tbody>
+<tr><td>Seniors dépendants vivant à domicile</td><td>2,1 millions (+698 000)</td></tr>
+<tr><td>Places en résidence autonomie</td><td>à multiplier par 4,6</td></tr>
+<tr><td>Personnel (équivalents temps plein)</td><td>+156 000, dont 118 000 aides à domicile et 38 000 aides-soignants</td></tr>
+</tbody></table>
+<p class="note">En 2021, le secteur employait 189 000 aides à domicile et 266 000 aides-soignants en Ehpad (en équivalents temps plein). Le degré de perte d'autonomie est mesuré par la grille AGGIR, du GIR 1 (dépendance la plus lourde) au GIR 6 (personne autonome). Les GIR 1 à 4 ouvrent droit à l'allocation personnalisée d'autonomie (APA). La Drees souligne qu'il n'est pas établi que le maintien à domicile réduise les besoins en personnel.</p>
+<p class="src">D'après la Drees, « 700 000 seniors en perte d'autonomie supplémentaires d'ici 2050 », 22 octobre 2025, et Études et Résultats n° 1365, « Soutien à l'autonomie des personnes âgées : entre 150 000 et 200 000 emplois supplémentaires seraient nécessaires en 2050 », février 2026.</p>
+</div></details>
+
+<details class="rp"><summary>Document 3. Le prix d'une place en Ehpad (tableau)</summary><div>
+<p class="ess">L'essentiel : Une place en Ehpad (2 138 € par mois) coûte plus que la pension moyenne (1 705 € bruts).</p>
+<p><b>Prix médian mensuel de l'hébergement en chambre seule en Ehpad, en 2024</b></p>
+<table class="stack key"><thead><tr><th>Statut de l'Ehpad</th><th>Places habilitées à l'aide sociale (ASH)</th><th>Places non habilitées</th></tr></thead><tbody>
+<tr><td>Public</td><td>2 109 €</td><td>2 250 €</td></tr>
+<tr><td>Privé non lucratif (associations, fondations)</td><td>2 200 €</td><td>2 527 €</td></tr>
+<tr><td>Privé commercial</td><td>2 064 €</td><td>3 186 €</td></tr>
+<tr><td><b>Ensemble</b></td><td><b>2 138 €</b></td><td><b>3 016 €</b></td></tr>
+</tbody></table>
+<p>À ce tarif « hébergement » s'ajoute un ticket modérateur « dépendance » d'environ 6 euros par jour. <mark>Les prix ont augmenté de 4,0 % entre 2023 et 2024.</mark> Les écarts territoriaux sont forts : pour une place non habilitée, le prix moyen va de 2 055 € en Lozère à 5 106 € à Paris.</p>
+<p><b>Repère :</b> <mark>en 2024, la pension de retraite moyenne de droit direct s'élève à 1 705 € bruts par mois</mark> (16,4 millions de retraités). Les femmes perçoivent des pensions nettement plus faibles que les hommes.</p>
+<p class="note">Une place « habilitée à l'aide sociale » est accessible aux résidents aux revenus modestes, dont le département peut prendre en charge une partie des frais par l'aide sociale à l'hébergement (ASH), récupérable en partie sur la succession. La France compte environ 590 000 places d'hébergement permanent dans quelque 7 500 Ehpad.</p>
+<p class="src">D'après la CNSA, Repères statistiques n° 27, « Les prix des Ehpad en 2024 », mars 2026, et la Drees, <i>Les retraités et les retraites</i>, édition 2026.</p>
+</div></details>
+
+<details class="rp"><summary>Document 4. Les Ehpad publics dans le rouge</summary><div>
+<p class="ess">L'essentiel : Plus de 7 Ehpad publics sur 10 en déficit (point de vue de la FHF).</p>
+<p>Selon une enquête de la Fédération hospitalière de France (FHF) menée auprès de 818 Ehpad publics, représentant près de 110 000 places, <mark>plus de sept établissements sur dix étaient en déficit en 2024</mark>. Sans les aides exceptionnelles versées par l'État et les agences régionales de santé, la proportion atteindrait huit sur dix. Le déficit moyen s'élève à environ 3 000 euros par place, soit 300 000 euros pour un établissement de 100 lits. Depuis 2022, le déficit cumulé des Ehpad publics approche 2 milliards d'euros.</p>
+<p>Les causes sont multiples : <mark>hausse des salaires et des prix de l'énergie et de l'alimentation, difficultés de recrutement</mark> qui obligent à recourir à l'intérim, places restées vides après la crise sanitaire et le scandale de 2022 sur la maltraitance dans certains établissements privés commerciaux, qui a durablement dégradé l'image des Ehpad.</p>
+<p>La fédération demande notamment un soutien pérenne à l'investissement, la compensation de la hausse des cotisations de retraite des agents publics et l'adoption de la loi de programmation sur le grand âge prévue par la loi d'avril 2024.</p>
+<p class="src">D'après la FHF, communiqué « Enquête sur la situation des Ehpad publics », 13 mai 2025.</p>
+</div></details>
+
+<details class="rp"><summary>Document 5. Les proches aidants, moins nombreux et plus sollicités</summary><div>
+<p class="ess">L'essentiel : Moins d'aidants (−6 %) pour plus de personnes aidées.</p>
+<p>En 2022, 5,3 millions de personnes de 16 ans ou plus aident régulièrement un proche à domicile pour les actes de la vie quotidienne, en raison de son âge, d'une maladie ou d'un handicap. Elles étaient 5,6 millions en 2008 : <mark>leur nombre a baissé de 6 % alors que les personnes aidées sont plus nombreuses (2,2 millions contre 2,1 millions)</mark>. On compte désormais 2,5 aidants par personne aidée, contre 2,7 en 2008.</p>
+<table class="stack"><thead><tr><th>Les aidants</th><th>2008</th><th>2022</th></tr></thead><tbody>
+<tr><td>Âge moyen</td><td>52 ans</td><td>55 ans</td></tr>
+<tr><td>Part de femmes</td><td>58 %</td><td>57 %</td></tr>
+<tr><td>Part des aidants qui apportent 3 types d'aide ou plus</td><td>40 %</td><td>51 %</td></tr>
+<tr><td>Part des aidants d'une personne qui y consacrent 35 h par semaine ou plus</td><td>8 %</td><td>13 %</td></tr>
+<tr><td>Part des aidants en emploi</td><td>45 %</td><td>44 %</td></tr>
+</tbody></table>
+<p class="note">Le champ de cette étude est plus étroit que celui de l'enquête de 2021, qui comptait 9,3 millions d'aidants en incluant le soutien moral et l'aide financière. L'aide des proches reste la première forme de soutien des personnes âgées vivant chez elles : <mark>sans elle, le maintien à domicile serait souvent impossible</mark>.</p>
+<p class="src">D'après la Drees, Études et Résultats n° 1377, « Le nombre de proches aidants à la vie quotidienne baisse de 6 % entre 2008 et 2022, et l'aide apportée s'intensifie », juin 2026.</p>
+</div></details>
+
+<details class="rp"><summary>Document 6. L'aide à domicile, un secteur fragile (Cour des comptes)</summary><div>
+<p class="ess">L'essentiel : Constat : domicile fragile et mal organisé. Propositions de la Cour : pilotage unifié par les départements.</p>
+<p>Saisie par la commission des affaires sociales du Sénat, la Cour des comptes a publié le 8 juillet 2026 un rapport sur la réforme des services autonomie à domicile (SAD). <mark>Près de 1,5 million de personnes avaient besoin d'une aide à l'autonomie à domicile en 2025</mark> ; elles seraient 150 000 de plus en 2030 et 200 000 de plus encore d'ici 2035. La hausse attendue d'ici 2030 dépasse à elle seule le nombre total de places en services de soins infirmiers à domicile pour personnes âgées (127 000).</p>
+<p>L'offre reste éclatée : environ 2 000 gestionnaires de services de soins (SSIAD), surtout associatifs, et 9 000 gestionnaires de services d'aide (SAAD), en majorité privés commerciaux. <mark>Les services d'aide connaissent deux fois plus de défaillances d'entreprises que la moyenne des autres secteurs.</mark> Le pilotage est partagé entre les départements, compétents pour l'aide, et les agences régionales de santé, compétentes pour les soins. Certaines « zones blanches », souvent rurales, ne sont couvertes par aucun service.</p>
+<p><mark>La Cour recommande de confier aux départements un pilotage unifié de l'aide et des soins</mark>, d'autoriser les services selon des résultats mesurables (prises en charge conjointes, ruptures d'accompagnement, heures réalisées) et de laisser les opérateurs fixer leurs tarifs dans le cadre d'un barème national tenant compte des revenus des bénéficiaires. Les réseaux associatifs craignent une hausse du reste à charge et une sélection des bénéficiaires les plus rentables.</p>
+<p class="src">D'après Localtis (Banque des Territoires), « Aide à domicile : la Cour des comptes plaide pour la simplification… au risque de la dérégulation ? », 9 juillet 2026.</p>
+</div></details>
+
+<details class="rp"><summary>Document 7. Vingt ans de lois sur l'autonomie (repères)</summary><div>
+<p class="ess">L'essentiel : Les dispositifs existants : APA, CNSA, 5e branche, loi de 2024 ; loi de programmation toujours attendue.</p>
+<ul class="clean">
+<li><b>2001-2002</b> : <mark>création de l'allocation personnalisée d'autonomie (APA)</mark>, versée par les départements aux personnes âgées de 60 ans ou plus classées en GIR 1 à 4, à domicile ou en établissement. Son montant dépend du besoin d'aide et des revenus.</li>
+<li><b>2004</b> : après la canicule de 2003, <mark>création de la journée de solidarité et de la Caisse nationale de solidarité pour l'autonomie (CNSA)</mark>. Les employeurs versent une contribution solidarité autonomie (CSA) de 0,3 % de la masse salariale ; une contribution de 0,3 % sur les pensions de retraite (Casa) s'y ajoute en 2013.</li>
+<li><b>2015</b> : loi relative à l'adaptation de la société au vieillissement : revalorisation de l'APA à domicile, droit au répit pour les aidants.</li>
+<li><b>Loi du 7 août 2020</b> : <mark>création d'une cinquième branche de la sécurité sociale, consacrée à l'autonomie</mark>, aux côtés des branches maladie, vieillesse, famille et accidents du travail. La CNSA la gère depuis 2021. Elle est financée surtout par la CSG, dont une part supplémentaire lui est transférée en 2024, et par la CSA et la Casa.</li>
+<li><b>Loi du 8 avril 2024</b> « portant mesures pour bâtir la société du bien vieillir et de l'autonomie » : <mark>service public départemental de l'autonomie (guichet unique), carte professionnelle pour les aides à domicile</mark>, droit de visite quotidien en Ehpad, cellules départementales de recueil des signalements de maltraitance, suppression de l'obligation alimentaire des petits-enfants pour l'aide sociale à l'hébergement, groupements d'Ehpad publics. La loi prévoit aussi une loi de programmation pluriannuelle pour le grand âge avant la fin de 2024, puis tous les cinq ans : <mark>elle n'a toujours pas été adoptée</mark>.</li>
+</ul>
+<p class="src">D'après vie-publique.fr, « Loi du 8 avril 2024 portant mesures pour bâtir la société du bien vieillir et de l'autonomie », et Légifrance.</p>
+</div></details>
+
+<details class="rp"><summary>Document 8. La branche autonomie dans les budgets 2026 et 2027</summary><div>
+<p class="ess">L'essentiel : Budgets 2026-2027 : 43,6 Md€, +1,5 Md€ de CSG, branche jugée fragile, APA recentrée.</p>
+<p>La loi de financement de la sécurité sociale pour 2026, publiée le 31 décembre 2025, <mark>fixe à <b>43,6 milliards d'euros</b> les dépenses de la branche autonomie</mark>. Pour éviter un déficit de 1,7 milliard, le Parlement a relevé la CSG sur certains revenus du capital (dividendes, plus-values), <mark>ce qui apporte environ 1,5 milliard d'euros à la branche</mark> : le déficit prévu est ramené à 0,4 milliard. L'enveloppe des établissements pour personnes âgées augmente de 5,2 %, et 150 millions d'euros supplémentaires sont réservés aux Ehpad en difficulté financière (300 millions en 2025).</p>
+<p>Dans son rapport de décembre 2025, <mark>la Cour des comptes juge la situation de la branche « fragile »</mark> : ses dépenses augmentent plus vite que ses recettes. En 2025, les établissements et services médico-sociaux représentent 33,3 milliards d'euros, soit 78 % de ses charges, et les concours versés aux départements pour l'APA et la prestation de compensation du handicap 7,7 milliards (18 %). La Cour demande de mieux contrôler l'usage de ces crédits et d'éviter le « saupoudrage » des subventions.</p>
+<p>Le projet de loi de financement pour 2027, présenté à l'automne 2026, prévoit une hausse des dépenses de la branche de 2,5 %. <mark>Il propose de « recentrer » le barème de l'APA</mark>, ce qui réduirait de 250 millions d'euros les dépenses d'APA des départements, et prolonge jusqu'à fin 2027 l'expérimentation de la fusion des financements « soins » et « dépendance » des Ehpad, menée dans 23 départements (près de 1 570 Ehpad). Il crée enfin un intéressement des Ehpad et des services à domicile à l'atteinte d'objectifs de santé publique, comme la réduction des chutes.</p>
+<p class="src">D'après Localtis, « Loi de financement de la sécurité sociale pour 2026 : quels crédits ? quelles nouveautés ? », 6 janvier 2026 ; Cour des comptes, <i>La Caisse nationale de solidarité pour l'autonomie</i>, décembre 2025 ; Localtis, « PLFSS 2027 : ce que prévoit le gouvernement en matière d'accès aux soins et d'autonomie », 2 octobre 2026.</p>
+</div></details>
+
+<details class="rp"><summary>Document 9. Qui doit payer ? Le débat sur le financement</summary><div>
+<p class="ess">L'essentiel : Pistes de financement envisagées : 7 heures (abandonnées), retraités, patrimoine, assurance, prévention.</p>
+<p>Dans la nuit du 20 au 21 novembre 2024, le Sénat a adopté, lors de l'examen du budget de la sécurité sociale pour 2025, une « contribution de solidarité par le travail » : <mark>sept heures de travail supplémentaires non rémunérées par an</mark> pour les salariés, en contrepartie d'un doublement de la contribution des employeurs (de 0,3 % à 0,6 % de la masse salariale). Le rendement attendu était de 2,5 milliards d'euros par an pour la branche autonomie. Ses défenseurs parlaient d'un effort modeste, « environ quarante minutes par mois » ; ses opposants d'une mesure injuste qui ne pèse que sur les salariés. Le gouvernement y était défavorable et <mark>la mesure n'a pas été retenue dans la loi finale</mark>.</p>
+<p>D'autres pistes reviennent régulièrement dans le débat public :</p>
+<ul class="clean">
+<li><mark>augmenter la contribution des retraités</mark>, dont le niveau de vie moyen est proche de celui des actifs, par exemple en alignant leur taux de CSG ;</li>
+<li><mark>mettre davantage à contribution les patrimoines et les successions</mark>, puisque la perte d'autonomie touche des générations qui détiennent une large part du patrimoine des ménages ;</li>
+<li><mark>développer une assurance dépendance privée</mark>, obligatoire ou incitée fiscalement, sur le modèle d'autres pays européens ;</li>
+<li><mark>réaliser des économies par la prévention</mark> : chaque chute évitée ou chaque entrée en dépendance retardée réduit la dépense publique.</li>
+</ul>
+<p class="note">Dès 2019, le rapport Libault « Grand âge et autonomie » estimait que les besoins de financement supplémentaires atteindraient <mark>9,2 milliards d'euros par an en 2030</mark>.</p>
+<p class="src">D'après Public Sénat, « Le Sénat vote l'instauration de 7 heures de travail supplémentaires sans rémunération », 21 novembre 2024, et le rapport de la concertation Grand âge et autonomie, mars 2019.</p>
+</div></details>
+
+<details class="rp"><summary>Document 10. « Le domicile, oui, mais pas à n'importe quel prix » (entretien croisé)</summary><div>
+<p class="ess">L'essentiel : Débat (imaginaire) : domicile souhaité mais limites ; manque de personnel ; logements, parcours.</p>
+<p class="note">Entretien imaginaire, écrit pour l'entraînement : les deux intervenantes sont des personnages fictifs.</p>
+<p><b>Faut-il permettre à tous les Français de vieillir chez eux ?</b><br><i>La directrice d'un service d'aide à domicile :</i> <mark>C'est ce que demandent plus de huit personnes âgées sur dix.</mark> Rester chez soi, c'est garder ses habitudes, ses voisins, son animal. Et pour la collectivité, une heure d'aide à domicile coûte moins cher qu'une place en Ehpad tant que la dépendance reste modérée.<br><i>La médecin coordinatrice d'un Ehpad :</i> Pour une personne en GIR 4, oui. Pour une personne en GIR 1 atteinte de la maladie d'Alzheimer, qui a besoin d'une présence la nuit, <mark>le domicile peut devenir dangereux et coûter très cher</mark>. L'Ehpad n'est pas un échec, c'est parfois la meilleure solution.</p>
+<p><b>Qu'est-ce qui manque le plus ?</b><br><i>La directrice :</i> <mark>Des bras.</mark> Nos aides à domicile sont payées à peine plus que le Smic, font des journées coupées et ne sont pas toujours indemnisées pour leurs trajets. Chaque mois, je refuse des demandes faute de personnel.<br><i>La médecin :</i> Les mêmes difficultés existent chez nous. Et beaucoup de familles nous arrivent épuisées : <mark>on demande trop aux aidants</mark>, surtout aux filles et aux épouses.</p>
+<p><b>Quelle serait votre priorité ?</b><br><i>La directrice :</i> <mark>Adapter les logements</mark> : une douche à l'italienne évite des chutes, donc des hospitalisations. Et développer les solutions intermédiaires : accueil de jour, résidences autonomie, habitat partagé.<br><i>La médecin :</i> Ouvrir l'Ehpad sur son territoire, pour qu'il devienne un « centre de ressources » qui soigne aussi les personnes âgées du quartier. Et sortir de l'opposition entre domicile et établissement : <mark>il faut un parcours</mark>.</p>
+<p class="src">Propos imaginaires, rédigés pour l'entraînement à partir des débats publics sur le grand âge (2024-2026).</p>
+</div></details>
+</div>
+<div class="exd" data-ex="2">
+<h2>Dossier complet : la dette publique</h2>
+<div class="sujet">
+<p>À partir du fonds documentaire, vous répondrez aux questions suivantes :</p>
+<p><b>1</b> – Présentez, de manière structurée, la situation de la dette publique française et ses conséquences. <i>(1 page maximum)</i></p>
+<p><b>2</b> – Quels sont les leviers mobilisés ou envisagés pour maîtriser la dette publique ? <i>(2 pages maximum)</i></p>
+<p>À l'aide des documents et de votre réflexion personnelle :</p>
+<p><b>3</b> – Selon vous, faut-il réduire la dette publique en priorité, quitte à freiner les dépenses d'avenir (transition écologique, défense, éducation) ? <i>(2 pages maximum, réponse structurée et argumentée)</i></p>
+</div>
+<p class="note" style="margin-top:14px">Neuf documents de types variés, rédigés pour l'entraînement à partir des sources indiquées. Le document 9 est un entretien imaginaire. Épreuve complète : 3 heures.</p>
+
+<details open><summary>Document 1. La dette publique atteint 119 % du PIB</summary><div>
+<p>À la fin du deuxième trimestre 2026, la dette publique au sens de Maastricht s'établit à 3 595,5 milliards d'euros, soit 119,0 % du produit intérieur brut (PIB), contre 117,5 % à la fin du premier trimestre. Elle augmente de 59,6 milliards d'euros en trois mois, après une hausse de 75,8 milliards au premier trimestre.</p>
+<p>La hausse vient presque entièrement de l'État (+53,0 milliards) et, dans une moindre mesure, des administrations de sécurité sociale (+8,4 milliards). La dette des administrations publiques locales recule légèrement (−1,7 milliard), sous l'effet des régions, des communes et des départements.</p>
+<table class="stack"><thead><tr><th>Sous-secteur</th><th>Dette fin juin 2026 (Md€)</th><th>Variation sur le trimestre (Md€)</th></tr></thead><tbody>
+<tr><td>État</td><td>2 942,1</td><td>+53,0</td></tr>
+<tr><td>Organismes divers d'administration centrale</td><td>69,2</td><td>−0,1</td></tr>
+<tr><td>Administrations publiques locales</td><td>274,9</td><td>−1,7</td></tr>
+<tr><td>Administrations de sécurité sociale</td><td>309,4</td><td>+8,4</td></tr>
+<tr><td><b>Ensemble</b></td><td><b>3 595,5</b></td><td><b>+59,6</b></td></tr>
+</tbody></table>
+<p>La dette est constituée à 90 % de titres négociables émis sur les marchés financiers (3 229 milliards d'euros), dont 2 937 milliards à long terme. La dette nette, qui déduit notamment la trésorerie des administrations, atteint 3 366,8 milliards d'euros, soit 111,4 % du PIB.</p>
+<p class="src">D'après l'Insee, Informations rapides n° 239, « À la fin du deuxième trimestre 2026, la dette publique s'établit à 3 595,5 Md€ », 29 septembre 2026.</p>
+</div></details>
+
+<details><summary>Document 2. Vingt ans de dette publique (graphique)</summary><div>
+<p><b>Dette publique au sens de Maastricht, en % du PIB, fin d'année</b></p>
+<div class="gr">
+<div><span>2007</span><i style="width:51.2%"></i><b>64</b></div>
+<div><span>2012</span><i style="width:72.0%"></i><b>90</b></div>
+<div><span>2017</span><i style="width:78.4%"></i><b>98</b></div>
+<div><span>2019</span><i style="width:77.6%"></i><b>97</b></div>
+<div><span>2020</span><i style="width:92.0%"></i><b>115</b></div>
+<div><span>2023</span><i style="width:88.0%"></i><b>110</b></div>
+<div><span>2024</span><i style="width:90.4%"></i><b>113</b></div>
+<div><span>2025</span><i style="width:92.8%"></i><b>116</b></div>
+<div><span>Juin 2026</span><i style="width:95.2%"></i><b>119</b></div>
+<div class="pv"><span>2027 (prév.)</span><i style="width:97.6%"></i><b>122</b></div>
+</div>
+<p class="note">Lecture : fin 2020, la dette publique représentait 115 % du PIB. Repères : crise financière de 2008, crise sanitaire de 2020. La barre claire est une prévision du gouvernement.</p>
+<p class="src">D'après l'Insee, comptes nationaux des administrations publiques (chiffres arrondis), et le projet de loi de finances pour 2027 pour la prévision.</p>
+</div></details>
+
+<details><summary>Document 3. Le déficit public recule en 2025, la dette continue de monter</summary><div>
+<p>En 2025, le déficit public s'établit à 152,5 milliards d'euros, soit 5,1 % du PIB, après 5,8 % en 2024. Il est inférieur à l'objectif de 5,4 % fixé par le gouvernement. Cette amélioration s'explique surtout par un ralentissement des dépenses de fonctionnement des administrations et par la contribution des collectivités locales.</p>
+<p>Pourtant, la dette publique continue de progresser : elle atteint 115,6 % du PIB à la fin de l'année 2025. Tant que le déficit reste élevé et que la croissance est faible, le poids de la dette dans la richesse nationale augmente mécaniquement : chaque année de déficit s'ajoute au stock.</p>
+<p>Le déficit public mesure ce qui manque, sur une année, pour financer les dépenses. La dette est le stock accumulé des emprunts passés. On distingue aussi le <i>solde primaire</i>, c'est-à-dire le déficit hors charge d'intérêts : il indique si l'État dépense plus qu'il ne perçoit avant même de payer ses créanciers.</p>
+<p class="src">D'après l'Insee, « Comptes nationaux des administrations publiques, premiers résultats, année 2025 », 26 mars 2026, et vie-publique.fr, « 152,5 milliards d'euros de déficit public en 2025 », mars 2026.</p>
+</div></details>
+
+<details><summary>Document 4. La Cour des comptes : « la dette consomme toutes nos marges de manœuvre »</summary><div>
+<p>Dans son rapport sur la situation et les perspectives des finances publiques, publié en juin 2026, la Cour des comptes juge que « tous les signaux sont au rouge ». L'objectif d'un déficit ramené à 5 % du PIB en 2026 lui paraît menacé : la croissance attendue est faible (0,9 % selon le gouvernement, 0,6 % selon le consensus des économistes) et les mesures d'économies restent limitées (environ 7 milliards d'euros d'économies de dépenses pour 14 milliards de hausses d'impôts).</p>
+<p>La Cour insiste surtout sur la charge de la dette, c'est-à-dire les intérêts payés chaque année aux prêteurs. Elle augmente de 12 milliards d'euros en 2026 pour atteindre 77 milliards, et explique à elle seule la moitié du déficit public. Le taux des emprunts d'État à dix ans (OAT) a atteint 3,35 % en moyenne en 2025, contre un taux nul en 2021, et avoisine 3,6 % au printemps 2026. Chaque emprunt ancien arrivé à échéance est donc remplacé par un emprunt plus coûteux.</p>
+<p>Selon la Cour, la dette ne se stabilise qu'avec un déficit ramené à 3 % du PIB, ce qui est l'objectif fixé pour 2029. Pour la faire baisser durablement, il faut un excédent primaire. Même avec un excédent primaire de 1,8 point de PIB et une croissance de 1 % par an, il faudrait vingt ans pour revenir au niveau de dette de 2019. La Cour plaide pour un effort « anticipé et maîtrisé », reposant à la fois sur les dépenses et les recettes, plutôt qu'un ajustement brutal imposé par les marchés financiers.</p>
+<p class="src">D'après Cour des comptes, <i>La situation et les perspectives des finances publiques</i>, juin 2026, et Public Sénat, « La dette consomme toutes nos marges de manœuvre budgétaires », 25 juin 2026.</p>
+</div></details>
+
+<details><summary>Document 5. La France parmi ses voisins européens (tableau)</summary><div>
+<p><b>Dette et déficit publics dans quelques pays de l'Union européenne, fin 2024 (en % du PIB)</b></p>
+<table class="stack"><thead><tr><th>Pays</th><th>Dette publique</th><th>Solde public</th></tr></thead><tbody>
+<tr><td>Grèce</td><td>153,6</td><td>+1,3</td></tr>
+<tr><td>Italie</td><td>135,3</td><td>−3,4</td></tr>
+<tr><td><b>France</b></td><td><b>113,2</b></td><td><b>−5,8</b></td></tr>
+<tr><td>Belgique</td><td>104,7</td><td>−4,5</td></tr>
+<tr><td>Espagne</td><td>101,8</td><td>−3,2</td></tr>
+<tr><td>Allemagne</td><td>62,5</td><td>−2,8</td></tr>
+<tr><td>Zone euro</td><td>87,4</td><td>−3,1</td></tr>
+</tbody></table>
+<p class="note">Un solde positif (+) est un excédent. Les règles européennes fixent deux plafonds de référence : 3 % du PIB pour le déficit et 60 % du PIB pour la dette. En 2024, la France a le déficit le plus élevé de ce tableau ; la Grèce, très endettée, dégage un excédent.</p>
+<p class="src">D'après Eurostat, communiqué sur les déficits et dettes publics de l'année 2024, avril 2025.</p>
+</div></details>
+
+<details><summary>Document 6. Les règles qui encadrent les finances publiques (textes)</summary><div>
+<p><b>Constitution du 4 octobre 1958, article 34 (extrait)</b></p>
+<p>« Les orientations pluriannuelles des finances publiques sont définies par des lois de programmation. Elles s'inscrivent dans l'objectif d'équilibre des comptes des administrations publiques. »</p>
+<p><b>Traité sur le fonctionnement de l'Union européenne, article 126 (extrait)</b></p>
+<p>« 1. Les États membres évitent les déficits publics excessifs. 2. La Commission surveille l'évolution de la situation budgétaire et du montant de la dette publique dans les États membres […]. » Le protocole n° 12 annexé aux traités fixe les valeurs de référence : 3 % du PIB pour le déficit public et 60 % du PIB pour la dette publique.</p>
+<p><b>Ce qu'il faut savoir</b></p>
+<ul class="clean">
+<li>Les règles budgétaires européennes ont été réformées en 2024 : chaque État présente un plan budgétaire et structurel de moyen terme, sur quatre à sept ans, fondé sur une trajectoire de dépenses.</li>
+<li>Le Conseil de l'Union européenne a ouvert en juillet 2024 une procédure pour déficit excessif contre la France. Le plan français prévoit de ramener le déficit sous 3 % du PIB en 2029.</li>
+<li>En France, le Haut Conseil des finances publiques, placé auprès de la Cour des comptes, donne un avis public sur le réalisme des prévisions du gouvernement avant chaque budget.</li>
+<li>La Caisse d'amortissement de la dette sociale (Cades), créée en 1996, rembourse la dette de la sécurité sociale grâce à des recettes qui lui sont affectées, comme la CRDS.</li>
+</ul>
+<p class="src">D'après Légifrance (Constitution, TFUE) et vie-publique.fr, fiches sur la gouvernance des finances publiques.</p>
+</div></details>
+
+<details><summary>Document 7. Budget 2027 : un effort de 43 milliards d'euros</summary><div>
+<p>Présenté le 1er octobre 2026, le projet de budget pour 2027 (projet de loi de finances et projet de loi de financement de la sécurité sociale) prévoit un effort de 43 milliards d'euros. L'objectif est de ramener le déficit public à 5 % du PIB en 2027, alors qu'il devrait atteindre 5,4 % en 2026 au lieu des 5 % prévus. La dette atteindrait 3 814 milliards d'euros fin 2027, soit 121,7 % du PIB.</p>
+<p><b>Côté dépenses</b> : 9 milliards d'économies nouvelles pour l'État, 12 milliards pour la sphère sociale et 5,5 milliards pour les collectivités locales. Le point d'indice des fonctionnaires est gelé et 1 076 postes sont supprimés hors Défense. Les pensions de retraite supérieures à 1 260 euros par mois sont gelées en tout ou partie (4,1 milliards d'euros). La hausse des dépenses de santé est limitée à 6 milliards, contre 10 milliards sans mesure nouvelle.</p>
+<p><b>Côté recettes</b> : la surtaxe d'impôt sur les sociétés des grands groupes est reconduite à 30 % de son niveau (environ 5 milliards d'euros), la taxe sur les aéroports et les autoroutes passe à 1,4 milliard, la taxe sur l'assurance automobile est relevée. Le barème de l'impôt sur le revenu suit l'inflation. Au total, les prélèvements obligatoires augmentent de 0,3 point, à 44,2 % du PIB, tandis que la dépense publique recule légèrement, de 57,1 % à 56,9 % du PIB.</p>
+<p>La charge de la dette inscrite au budget de l'État atteint 72,9 milliards d'euros en 2027, soit 13,6 milliards de plus que dans la loi de finances pour 2026. Avec les armées, c'est le poste qui augmente le plus.</p>
+<p class="src">D'après Public Sénat, « Impôts, retraites, mesures d'économies : le gouvernement lève le voile sur le budget 2027 », 1er octobre 2026.</p>
+</div></details>
+
+<details><summary>Document 8. La dette sous le regard des marchés</summary><div>
+<p>L'État finance son déficit en émettant des titres, principalement des obligations assimilables du Trésor (OAT), achetées par des banques, des assureurs et des fonds d'investissement, en France et à l'étranger. Un peu plus de la moitié de ces titres est détenue par des investisseurs non résidents. Ces emprunts sont gérés par l'Agence France Trésor, qui étale les remboursements dans le temps : la durée de vie moyenne de la dette de l'État est d'environ huit ans et demi, ce qui retarde mais n'empêche pas la hausse des taux de se diffuser.</p>
+<p>Les agences de notation évaluent le risque que représente un emprunteur. À l'automne 2025, Fitch puis S&P ont abaissé la note de la France de AA− à A+. Le 10 avril 2026, Moody's a maintenu sa note Aa3, assortie d'une perspective négative : une nouvelle dégradation reste possible. Une note plus basse peut renchérir le coût des emprunts, car les investisseurs exigent une rémunération plus élevée pour un risque jugé plus grand.</p>
+<p>Au printemps 2026, le taux de l'OAT à dix ans approchait 3,6 %, contre 3,2 % quelques semaines plus tôt, avant l'escalade des tensions au Moyen-Orient. La France emprunte désormais plus cher que l'Allemagne, et l'écart entre leurs taux est suivi de près comme un indicateur de confiance.</p>
+<p class="src">D'après Économie Matin, « Dette souveraine : Moody's opte pour le statu quo », 13 avril 2026, et Agence France Trésor, présentation de la dette de l'État.</p>
+</div></details>
+
+<details><summary>Document 9. « Il y a une bonne et une mauvaise dette » (entretien)</summary><div>
+<p class="note">Entretien imaginaire, écrit pour l'entraînement : l'économiste interrogée est un personnage fictif.</p>
+<p><b>Faut-il avoir peur de la dette ?</b><br>Pas de la dette en soi, mais de son usage. Un ménage qui emprunte pour acheter un logement s'enrichit ; un ménage qui emprunte pour payer ses courses s'appauvrit. Pour l'État, c'est pareil : emprunter pour financer une ligne ferroviaire, la rénovation des écoles ou la recherche peut augmenter la croissance future. Emprunter chaque année pour payer les dépenses courantes, c'est reporter la facture sur les générations suivantes.</p>
+<p><b>La France est-elle dans ce second cas ?</b><br>En grande partie, oui. Le pays n'a pas présenté un budget en équilibre depuis 1974. Et le contexte a changé : tant que les taux d'intérêt étaient presque nuls, la dette coûtait peu. Aujourd'hui, quand le taux d'intérêt dépasse le taux de croissance, la dette augmente d'elle-même : c'est l'effet « boule de neige ».</p>
+<p><b>Faut-il alors couper dans toutes les dépenses ?</b><br>Ce serait une erreur. Les besoins d'investissement pour la transition écologique sont considérables, les dépenses militaires augmentent avec la loi de programmation militaire, et les retards en éducation coûtent cher à long terme. Un freinage brutal peut aussi casser la croissance et, au final, augmenter le poids de la dette. La bonne stratégie consiste à maîtriser les dépenses de fonctionnement, à revoir les niches fiscales inefficaces et à protéger l'investissement utile, en l'évaluant sérieusement.</p>
+<p><b>Et si l'on ne fait rien ?</b><br>Alors ce sont les marchés qui imposeront le rythme. On l'a vu en Grèce, et dans une moindre mesure en Italie : quand la confiance disparaît, l'ajustement est subi, et il frappe d'abord les plus fragiles.</p>
+<p class="src">Propos imaginaires, rédigés pour l'entraînement à partir des débats publics sur la dette (2025-2026).</p>
+</div></details>
+</div>
+<div class="exd" data-ex="1">
+<h2>Exercice 1 : la lutte contre la fraude fiscale</h2>
+<div class="sujet">
+<p>À partir du fonds documentaire, vous répondrez aux questions suivantes :</p>
+<p><b>1</b> – Présentez, de manière structurée, l'ampleur de la fraude fiscale en France et les résultats de la lutte menée contre elle. <i>(1 page maximum)</i></p>
+<p><b>2</b> – Quels sont les outils et dispositifs mobilisés pour lutter contre la fraude fiscale ? <i>(1 page maximum)</i></p>
+<p>À l'aide des documents et de votre réflexion personnelle :</p>
+<p><b>3</b> – Selon vous, l'intelligence artificielle peut-elle remplacer l'agent des finances publiques dans la lutte contre la fraude fiscale ? <i>(2 pages maximum, réponse structurée et argumentée)</i></p>
+</div>
+<p class="note" style="margin-top:14px">Cinq documents courts, rédigés pour l'entraînement à partir des sources indiquées. Le jour du concours, le dossier fait environ 20 pages. Ouvre-les un par un.</p>
+
+<details open><summary>Document 1. Le bilan du contrôle fiscal 2025</summary><div>
+<p>En 2025, la DGFiP a notifié 17,1 milliards d'euros de droits et pénalités, soit près de 3 % de plus qu'en 2024. Les contrôles sur place en représentent 9,8 milliards, les contrôles sur pièces (depuis le bureau) 7,3 milliards. Les sommes réellement encaissées atteignent 11,4 milliards d'euros.</p>
+<p>L'intelligence artificielle et le data mining ont orienté 52 % des contrôles de professionnels et plus de 54 % de ceux des particuliers. Le data mining a rapporté 2,8 milliards d'euros (2,5 milliards en 2024). Les contrôles des remboursements de crédits d'impôt ont bondi de 148 %, à 8,4 milliards d'euros. Plus de 10 000 agents travaillent au contrôle fiscal. La facturation électronique doit renforcer cette action à partir de 2026.</p>
+<p class="src">D'après economie.gouv.fr, « Lutte contre la fraude : un contrôle fiscal toujours plus efficace en 2025 », 7 avril 2026.</p>
+</div></details>
+
+<details><summary>Document 2. Combien coûte la fraude ? Des chiffres qui divergent</summary><div>
+<p>La fraude fiscale est cachée : on ne peut que l'estimer, et les chiffres varient selon ce qu'on compte. La Cour des comptes estime la seule fraude à la TVA à environ 15 milliards d'euros par an. Le syndicat Solidaires Finances publiques évalue l'ensemble des pertes à 80 à 100 milliards d'euros par an (2018). D'autres évaluations sont bien plus basses.</p>
+<p>Les formes de fraude sont variées : recettes dissimulées, travail non déclaré, faux remboursements de crédits d'impôt, « carrousels » de TVA entre pays européens, comptes et montages à l'étranger.</p>
+<p class="src">D'après Actu-Juridique, « Le délicat chiffrage de la fraude fiscale », 24 janvier 2020.</p>
+</div></details>
+
+<details><summary>Document 3. La loi du 25 juin 2026 contre les fraudes</summary><div>
+<p>La loi n° 2026-534 du 25 juin 2026 (115 articles) suit trois axes : mieux détecter, mieux sanctionner, mieux recouvrer.</p>
+<ul class="clean">
+<li><b>Détecter</b> : les douanes, les services fiscaux et les autres administrations de contrôle échangent directement leurs informations ; les organismes sociaux accèdent plus largement aux fichiers de la DGFiP.</li>
+<li><b>Sanctionner</b> : fournir des outils de fraude fiscale est puni de 5 ans de prison et 500 000 € d'amende (7 ans et 3 millions d'euros en bande organisée) ; les administrateurs de trusts ont une nouvelle obligation de déclaration.</li>
+<li><b>Recouvrer</b> : le maître d'ouvrage doit vérifier que ses prestataires paient leurs impôts et cotisations ; les avoirs peuvent être gelés en cas de travail dissimulé flagrant.</li>
+</ul>
+<p>Le gouvernement en attend 1,5 milliard d'euros de recettes par an. La fraude sociale, elle, est estimée à au moins 13 milliards d'euros par an.</p>
+<p class="src">D'après Actu-Juridique, « Les principales dispositions de la loi du 25 juin 2026 relative à la lutte contre les fraudes sociales et fiscales », 2026.</p>
+</div></details>
+
+<details><summary>Document 4. Des moyens humains en recul</summary><div>
+<p>Selon un rapport présenté en juillet 2026 à la commission des finances de l'Assemblée nationale, la DGFiP a perdu environ un quart de ses effectifs en une quinzaine d'années. Les services de contrôle fiscal ont reculé de près de 20 % entre 2015 et 2024. Les contrôles de particuliers ont presque été divisés par deux, ceux des entreprises ont baissé de près de 40 %. D'après la Cour des comptes, les résultats du contrôle fiscal sont passés de 21,2 milliards d'euros en 2015 à 20,1 milliards en 2024.</p>
+<p>Le rapport propose de créer 2 000 emplois de contrôle fiscal d'ici 2029 et de limiter à 50 % la part des contrôles choisis par l'intelligence artificielle.</p>
+<p class="src">D'après LCP, « Lutte contre la fraude fiscale : un rapport parlementaire dénonce la baisse constante des moyens humains », 21 juillet 2026.</p>
+</div></details>
+
+<details><summary>Document 5. La facture électronique contre la fraude à la TVA</summary><div>
+<p>Depuis le 1er septembre 2026, toutes les entreprises assujetties à la TVA doivent pouvoir recevoir des factures électroniques ; les grandes entreprises et les entreprises de taille intermédiaire doivent aussi en émettre. Les PME et micro-entreprises devront en émettre à partir du 1er septembre 2027. Les données des factures sont transmises au fisc, qui peut comparer en continu la TVA facturée et la TVA déclarée, et repérer plus tôt les fraudes.</p>
+<p class="src">D'après le calendrier officiel de la facturation électronique (loi de finances pour 2024).</p>
+</div></details>
+</div>
+</section>
+
+<!-- DOCUMENTS SEULS (autre onglet, deuxième écran) -->
+<section class="view" id="documents"></section>
+
+<!-- CORRIGES -->
+<section class="view" id="corrige">
+<div class="exsw"></div>
+<div class="box"><b>Règle :</b> envoie d'abord la photo de ta copie, puis ouvre le corrigé de la question du jour. Lis-le, puis réécris ton paragraphe le plus faible.</div>
+<div class="exd" data-ex="3">
+<h2>Corrigés du dossier sur la perte d'autonomie</h2>
+
+<details><summary>Le brouillon attendu</summary><div>
+<table class="stack"><thead><tr><th>Question</th><th>Ce qu'il fallait voir</th><th>Plan possible</th></tr></thead><tbody>
+<tr><td>Q1</td><td>Deux objets : les BESOINS (démographie, projections) ET les DIFFICULTÉS (coût, finances, personnel, aidants, organisation). Aucune loi, aucun budget ici.</td><td>1. Des besoins qui augmentent vite (D1, D2, D5 pour le recul des aidants)<br>2. Une prise en charge déjà sous tension : coût pour les familles, déficits, manque de personnel, offre éclatée (D3, D4, D6, D10)</td></tr>
+<tr><td>Q2</td><td>« Mis en place OU envisagés » et « financer ET améliorer » : deux familles de dispositifs, et les propositions comptent autant que les lois.</td><td>1. Financer : prestations et 5e branche, budgets 2026-2027, pistes en débat (D7, D8, D9)<br>2. Améliorer l'organisation et la qualité : loi de 2024, réforme du domicile, Ehpad, prévention (D7, D6, D8, D10)</td></tr>
+<tr><td>Q3</td><td>« Doit-il devenir LA priorité » : trancher. Une réponse nuancée est possible (oui, mais pas un modèle unique), à condition de l'annoncer dès l'introduction.</td><td>Thèse : oui, le domicile doit devenir la priorité, mais dans un parcours qui garde l'Ehpad pour les plus dépendants.<br>1. Pourquoi le domicile (souhait des personnes, coût, démographie : D2, D3, D10)<br>2. Ses conditions et ses limites, avec des propositions (D2, D5, D6, D10)</td></tr>
+</tbody></table>
+<p class="note" style="text-indent:0;font-family:Inter,sans-serif"><b>Répartition des documents.</b> Q1 : D1, D2, D3, D4, D5, D6 (constat). Q2 : D7, D8, D9, D6 (recommandations), D10 (pistes). Q3 : D2 (scénarios), D3, D5, D6, D10. Si un document n'apparaît nulle part dans ton brouillon, tu as un trou.</p>
+</div></details>
+
+<details><summary>Question 1 : réponse modèle, barème et pièges</summary><div class="model">
+<p>En 2025, la France a enregistré plus de décès que de naissances pour la première fois depuis 1945, et les personnes de 65 ans ou plus représentent désormais 22,2 % de la population (doc. 1). Ce vieillissement rapide accroît le nombre de personnes âgées qui ne peuvent plus accomplir seules les actes de la vie quotidienne. Il convient donc de mesurer des besoins en forte augmentation, avant de montrer que leur prise en charge se heurte déjà à de sérieuses difficultés.</p>
+<p>Les besoins liés à la perte d'autonomie augmentent d'abord fortement. Avec une espérance de vie de 85,9 ans pour les femmes et de 80,3 ans pour les hommes, et l'arrivée à 80 ans des générations du baby-boom à partir de 2026 (doc. 1), le nombre de seniors en perte d'autonomie passerait de 2 millions en 2021 à près de 2,8 millions en 2050 (doc. 2). À pratiques inchangées, il faudrait créer 365 000 places en Ehpad et recruter plus de 200 000 professionnels. Parallèlement, la solidarité familiale s'essouffle : le nombre de proches aidants a reculé de 6 % entre 2008 et 2022, alors que les personnes aidées sont plus nombreuses et que l'aide apportée devient plus lourde (doc. 5).</p>
+<p>La prise en charge actuelle connaît ensuite des difficultés importantes. Elle est d'abord coûteuse pour les familles : le prix médian d'une place en Ehpad atteint 2 138 euros par mois en 2024, et plus de 3 000 euros pour une place non habilitée à l'aide sociale, alors que la pension moyenne s'élève à 1 705 euros bruts (doc. 3). Elle est également fragile financièrement, puisque plus de sept Ehpad publics sur dix sont en déficit (doc. 4) et que les services d'aide à domicile connaissent deux fois plus de défaillances que les autres secteurs (doc. 6). Elle souffre enfin d'un manque de personnel, lié à des métiers mal rémunérés (doc. 10), et d'une organisation éclatée entre départements et agences régionales de santé, qui laisse des « zones blanches » sans service (doc. 6).</p>
+<p>Ainsi, des besoins appelés à croître durablement rencontrent un système de prise en charge déjà sous tension, sur le plan financier comme sur le plan humain.</p>
+<table class="stack" style="font-family:Inter,sans-serif"><thead><tr><th>Critère</th><th>Points</th><th>Attendu</th></tr></thead><tbody>
+<tr><td>Réponse à la question</td><td>6</td><td>Les besoins ET les difficultés. Aucune loi ni aucun budget (D7, D8, D9 sont pour la Q2).</td></tr>
+<tr><td>Organisation</td><td>4</td><td>Intro avec chiffre, reformulation, annonce ; deux blocs ; phrase de bilan.</td></tr>
+<tr><td>Usage du dossier</td><td>6</td><td>Au moins 6 documents ; chiffres datés et commentés (comparer le prix de l'Ehpad à la pension, pas les juxtaposer).</td></tr>
+<tr><td>Expression</td><td>4</td><td>Style neutre ; moins 0,5 par faute au-delà de trois.</td></tr>
+</tbody></table>
+<p class="note" style="text-indent:0;font-family:Inter,sans-serif"><b>Pièges du dossier.</b> 1) Les chiffres ne mesurent pas tous la même chose : 2 millions de seniors en perte d'autonomie (D2, tous lieux de vie, 2021) et 1,5 million de personnes aidées à domicile (D6, 2025). On les cite avec leur champ, sans les additionner. 2) Aidants : 5,3 millions (D5, champ étroit) et 9,3 millions (enquête 2021, champ large) ne se contredisent pas ; garde le chiffre de 2022 et l'évolution. 3) La pension de 1 705 € est BRUTE et c'est une moyenne ; le prix de l'Ehpad est une médiane : on peut dire « supérieur à la pension moyenne », pas calculer un « reste à charge » exact. 4) Le scénario de la Drees n'est pas une prévision certaine : « selon le scénario central ».</p>
+</div></details>
+
+<details><summary>Question 2 : réponse modèle et pièges</summary><div class="model">
+<p>Avec près de 2,8 millions de seniors en perte d'autonomie attendus en 2050 (doc. 2) et des établissements en grande difficulté financière (doc. 4), la perte d'autonomie est devenue un enjeu majeur des finances sociales. Les pouvoirs publics ont donc construit progressivement des dispositifs de financement, aujourd'hui complétés par de nouvelles pistes, et cherchent dans le même temps à améliorer l'organisation et la qualité de l'accompagnement.</p>
+<p>Le premier ensemble de dispositifs vise à financer la perte d'autonomie. Il repose d'abord sur des prestations : l'allocation personnalisée d'autonomie, créée en 2002 et versée par les départements en fonction du besoin d'aide et des revenus, et l'aide sociale à l'hébergement pour les résidents modestes en Ehpad (doc. 3 et 7). Ces prestations sont adossées depuis la loi du 7 août 2020 à une cinquième branche de la sécurité sociale, gérée par la CNSA et financée par la CSG, la contribution solidarité autonomie liée à la journée de solidarité et la contribution des retraités (doc. 7). Pour 2026, ses dépenses atteignent 43,6 milliards d'euros ; une hausse de la CSG sur les revenus du capital lui apporte 1,5 milliard, et 150 millions d'euros sont réservés aux Ehpad en difficulté (doc. 8).</p>
+<p>Ce financement reste cependant fragile, la branche étant déficitaire selon la Cour des comptes (doc. 8), et plusieurs pistes sont envisagées. Le projet de budget pour 2027 cherche à contenir la dépense en recentrant l'APA et en finançant les Ehpad selon des résultats (doc. 8). D'autres sources de recettes sont débattues : une seconde journée de solidarité, votée par le Sénat en 2024 pour 2,5 milliards d'euros puis abandonnée, une contribution accrue des retraités ou des patrimoines, ou encore une assurance dépendance privée (doc. 9).</p>
+<p>Le second ensemble de dispositifs vise à améliorer l'accompagnement. La loi du 8 avril 2024 crée un service public départemental de l'autonomie pour simplifier les démarches, une carte professionnelle pour les aides à domicile et des cellules de signalement de la maltraitance ; elle garantit le droit de visite en Ehpad (doc. 7). L'organisation du domicile doit également évoluer : la Cour des comptes propose un pilotage unifié de l'aide et des soins par les départements et une autorisation des services fondée sur des résultats (doc. 6). Les établissements sont aussi concernés par l'expérimentation d'un financement unique des soins et de la dépendance dans 23 départements (doc. 8). Enfin, la prévention, l'adaptation des logements et le développement de solutions intermédiaires, comme l'accueil de jour ou l'habitat partagé, sont mis en avant (doc. 9 et 10).</p>
+<p>Ces dispositifs restent toutefois partiels : la loi de programmation sur le grand âge, attendue depuis 2024, n'a toujours pas été adoptée (doc. 7), et les besoins de financement supplémentaires, estimés à 9,2 milliards d'euros par an en 2030 dès 2019 (doc. 9), sont loin d'être couverts.</p>
+<table class="stack" style="font-family:Inter,sans-serif"><thead><tr><th>Critère</th><th>Points</th><th>Attendu</th></tr></thead><tbody>
+<tr><td>Réponse à la question</td><td>6</td><td>Financer ET améliorer ; mis en place ET envisagés.</td></tr>
+<tr><td>Organisation</td><td>4</td><td>Classement par nature, jamais document par document ; transitions ; bilan.</td></tr>
+<tr><td>Usage du dossier</td><td>6</td><td>D6, D7, D8, D9 indispensables ; montants exacts (43,6 Md€, 1,5 Md€, 2,5 Md€).</td></tr>
+<tr><td>Expression</td><td>4</td><td>Sigles développés une fois (APA, CNSA, CSG) ; style neutre.</td></tr>
+</tbody></table>
+<p class="note" style="text-indent:0;font-family:Inter,sans-serif"><b>Pièges.</b> 1) Faire une frise chronologique des lois (D7) : on classe par fonction (financer / organiser), pas par date. 2) Écrire que la « deuxième journée de solidarité » existe : elle a été votée par le Sénat puis abandonnée. 3) Confondre APA (perte d'autonomie, départements) et ASH (frais d'hébergement des résidents modestes). 4) Oublier le doc. 6 : ses recommandations sont des dispositifs « envisagés ». 5) Écrire que la loi de programmation a été votée : elle était PRÉVUE par la loi de 2024.</p>
+</div></details>
+
+<details><summary>Question 3, l'avis argumenté : réponse modèle</summary><div class="model">
+<p>D'ici 2050, la France devrait compter 700 000 seniors en perte d'autonomie de plus qu'aujourd'hui (doc. 2). Faut-il les accueillir en construisant massivement des places en Ehpad, ou faire du maintien à domicile la priorité de la politique du grand âge ? Il apparaît que le domicile doit bien devenir la priorité, parce qu'il répond au souhait des personnes et aux contraintes du pays, mais à condition d'en donner les moyens et de conserver l'établissement pour les situations de grande dépendance.</p>
+<p>Le maintien à domicile mérite d'abord d'être la priorité. Il correspond au souhait d'une très large majorité des personnes âgées, qui veulent conserver leur logement, leurs habitudes et leurs liens sociaux (doc. 10). Il est aussi plus soutenable financièrement pour les familles, alors qu'une place en Ehpad coûte en moyenne plus que la pension d'un retraité (doc. 3). Enfin, la démographie l'impose : créer 365 000 places en Ehpad d'ici 2050 supposerait des investissements considérables, alors que les établissements existants sont déjà en déficit (doc. 2 et 4). D'autres pays européens, comme le Danemark, ont fait ce choix depuis longtemps en privilégiant les logements adaptés.</p>
+<p>Cette priorité ne peut toutefois réussir qu'à plusieurs conditions. Le domicile n'est pas toujours moins coûteux ni moins exigeant en personnel, surtout pour les personnes les plus dépendantes (doc. 2 et 10). Il repose aussi largement sur des proches aidants de moins en moins nombreux et de plus en plus sollicités (doc. 5), et sur des services fragiles, absents de certains territoires (doc. 6). Il serait donc souhaitable de revaloriser les métiers de l'aide à domicile, en rémunérant les temps de trajet et en offrant des contrats à temps plein, afin de pourvoir les 118 000 postes nécessaires. Il conviendrait également d'aider davantage les ménages à adapter leur logement, par exemple en renforçant les aides à l'installation de douches de plain-pied et d'équipements contre les chutes. Il serait enfin utile de mieux soutenir les aidants par des solutions de répit, et de développer les formes intermédiaires entre le domicile et l'Ehpad, comme les résidences autonomie et l'habitat partagé. L'Ehpad, recentré sur la grande dépendance, pourrait devenir un centre de ressources ouvert sur son territoire.</p>
+<p>En définitive, le maintien à domicile doit devenir la priorité, non comme un moyen d'économiser, mais comme le premier maillon d'un parcours qui garantit à chacun un accompagnement adapté à son degré d'autonomie.</p>
+<table class="stack" style="font-family:Inter,sans-serif"><thead><tr><th>Critère</th><th>Points</th><th>Attendu</th></tr></thead><tbody>
+<tr><td>Position</td><td>4</td><td>Une réponse claire dès l'introduction, tenue jusqu'à la conclusion.</td></tr>
+<tr><td>Argumentation</td><td>6</td><td>Arguments pour ET limites, appuyés sur le dossier ET sur des connaissances personnelles.</td></tr>
+<tr><td>Propositions</td><td>6</td><td>Trois propositions concrètes et réalistes (qui, quoi, comment), centrées sur les personnes âgées.</td></tr>
+<tr><td>Expression</td><td>4</td><td>Aucun « je pense » ; conclusion de 1 à 2 phrases ; orthographe.</td></tr>
+</tbody></table>
+<p class="note" style="text-indent:0;font-family:Inter,sans-serif"><b>Ce qui fait la note.</b> Ne pas répondre « oui et non » sans trancher. Rester sur les personnes âgées : parler du handicap ou des jeunes serait hors sujet (c'est l'erreur de la copie à 13). Connaissances personnelles utiles : le scandale de 2022 sur les Ehpad privés, la canicule de 2003, le modèle danois, le rôle des départements dans l'action sociale, le Ségur de la santé (2020) pour les salaires. Les propositions commencent par « il serait souhaitable », « il conviendrait », « il serait utile ».</p>
+</div></details>
+
+<details><summary>Barème de la copie entière et grille d'autocorrection</summary><div>
+<table class="stack"><thead><tr><th>Partie</th><th>Poids indicatif</th></tr></thead><tbody>
+<tr><td>Question 1 (1 page)</td><td>5 points sur 20</td></tr>
+<tr><td>Question 2 (2 pages)</td><td>6 points sur 20</td></tr>
+<tr><td>Question 3, avis (2 pages)</td><td>7 points sur 20</td></tr>
+<tr><td>Présentation, orthographe, respect des longueurs</td><td>2 points sur 20</td></tr>
+</tbody></table>
+<p class="note" style="text-indent:0">Barème d'entraînement : le jury ne publie pas de barème officiel. Il est construit à partir des copies notées de 13 à 17,75 et de la méthode du guide de préparation.</p>
+<p><b>Avant de rendre, coche :</b></p>
+<ul class="clean">
+<li>☐ Chaque réponse commence par un chiffre du dossier, reformule la question et annonce deux ou trois parties.</li>
+<li>☐ La Q1 ne contient aucune loi ni aucun budget.</li>
+<li>☐ La Q2 classe les dispositifs par nature et cite au moins une piste « envisagée ».</li>
+<li>☐ La Q3 donne la position dès l'introduction, sans « je pense », avec trois propositions.</li>
+<li>☐ Les dix documents sont utilisés au moins une fois sur l'ensemble de la copie.</li>
+<li>☐ Chaque chiffre est daté et sourcé (doc. n).</li>
+<li>☐ Relecture des accords : personnes âgées accueillies, aides versées, places créées, mesures adoptées.</li>
+</ul>
+</div></details>
+
+<details><summary>Notions et sigles à connaître</summary><div>
+<ul class="clean">
+<li><b>Perte d'autonomie (dépendance)</b> : besoin d'aide pour les actes essentiels de la vie quotidienne. Mesurée par la grille AGGIR (GIR 1 le plus lourd, GIR 6 autonome).</li>
+<li><b>APA</b> : allocation personnalisée d'autonomie, versée par le département (GIR 1 à 4), à domicile ou en établissement.</li>
+<li><b>ASH</b> : aide sociale à l'hébergement, prise en charge par le département des frais d'Ehpad des résidents modestes, récupérable en partie sur la succession.</li>
+<li><b>Ehpad</b> : établissement d'hébergement pour personnes âgées dépendantes. Trois tarifs : hébergement (résident), dépendance (APA et résident), soins (assurance maladie).</li>
+<li><b>SAD</b> : service autonomie à domicile, qui réunit depuis la réforme de 2022-2025 les services d'aide (SAAD) et de soins infirmiers (SSIAD).</li>
+<li><b>CNSA</b> : Caisse nationale de solidarité pour l'autonomie (2004), gestionnaire de la branche autonomie depuis 2021.</li>
+<li><b>CSA et Casa</b> : contributions de 0,3 % des employeurs (journée de solidarité) et des retraités imposables.</li>
+<li><b>OGD</b> : objectif global de dépenses des établissements et services médico-sociaux, voté chaque année avec la loi de financement de la sécurité sociale.</li>
+<li><b>Aidant</b> : proche non professionnel qui aide régulièrement une personne ; droit au répit (2015), congé de proche aidant indemnisé (2020).</li>
+</ul>
+</div></details>
+</div>
+<div class="exd" data-ex="2">
+<h2>Corrigés du dossier sur la dette publique</h2>
+
+<details><summary>Le brouillon attendu</summary><div>
+<table class="stack"><thead><tr><th>Question</th><th>Ce qu'il fallait voir</th><th>Plan possible</th></tr></thead><tbody>
+<tr><td>Q1</td><td>Deux choses : la situation ET les conséquences. Les outils (D6, D7) n'ont rien à faire ici.</td><td>1. Une dette record et toujours en hausse (D1, D2, D3, D5)<br>2. Des conséquences de plus en plus lourdes : intérêts, marchés, marges perdues (D4, D8, D7 pour le chiffre de charge)</td></tr>
+<tr><td>Q2</td><td>« Mobilisés ou envisagés » : ce qui existe ET ce qui est proposé. Classer par nature.</td><td>1. Agir sur le solde : dépenses et recettes (D7, D4)<br>2. Encadrer et gérer la dette : règles, contrôle, financement (D6, D8, D4)</td></tr>
+<tr><td>Q3</td><td>« En priorité », « quitte à » : la question oppose deux objectifs. Trancher, puis nuancer.</td><td>Thèse : réduire la dette, oui, mais pas au détriment des dépenses d'avenir.<br>1. L'urgence de la dette (D4, D8)<br>2. Protéger l'investissement utile, avec des propositions (D9, D7)</td></tr>
+</tbody></table>
+</div></details>
+
+<details><summary>Question 1 : réponse modèle, barème et pièges</summary><div class="model">
+<p>À la fin du mois de juin 2026, la dette publique française atteint 3 595,5 milliards d'euros, soit 119 % du produit intérieur brut (doc. 1). Ce niveau, presque deux fois supérieur à celui de 2007, n'est pas qu'un chiffre : il pèse désormais sur le budget de l'État et sur la crédibilité du pays. Il convient donc de présenter une dette à un niveau historique et toujours en progression, avant d'en mesurer les conséquences de plus en plus lourdes.</p>
+<p>La dette publique atteint d'abord un niveau historique et continue de croître. Elle est passée de 64 % du PIB en 2007 à 115 % en 2020, sous l'effet de la crise financière puis de la crise sanitaire (doc. 2), et n'a jamais reflué depuis. Elle a encore augmenté de 59,6 milliards d'euros au seul deuxième trimestre 2026, principalement du fait de l'État (doc. 1). Le recul du déficit, ramené à 5,1 % du PIB en 2025 (doc. 3), ne suffit pas : tant que le déficit dépasse 3 %, le stock continue de grossir. La France se situe ainsi loin de la référence européenne de 60 %, au troisième rang de l'Union derrière la Grèce et l'Italie, avec le déficit le plus élevé des pays comparés (doc. 5).</p>
+<p>Cette dette a ensuite des conséquences croissantes. La première est budgétaire : avec la remontée des taux, de 0 % en 2021 à près de 3,6 % en 2026, la charge de la dette atteint 77 milliards d'euros en 2026 et représente la moitié du déficit (doc. 4) ; elle devient l'un des premiers postes du budget de l'État (doc. 7). La deuxième est financière : la note de la France a été abaissée par deux agences en 2025, ce qui peut renchérir le coût des emprunts, alors que plus de la moitié de la dette est détenue par des investisseurs étrangers (doc. 8). La dernière est politique : chaque euro d'intérêts est un euro qui ne finance ni services publics ni investissements, la dette « consommant toutes les marges de manœuvre » (doc. 4).</p>
+<p>Ainsi, la dette publique française combine un niveau record et un coût en forte hausse, ce qui réduit la capacité d'action de l'État et le rend plus dépendant de la confiance des marchés.</p>
+<table class="stack" style="font-family:Inter,sans-serif"><thead><tr><th>Critère</th><th>Points</th><th>Attendu</th></tr></thead><tbody>
+<tr><td>Réponse à la question</td><td>6</td><td>La situation ET les conséquences. Aucun outil : ni le budget 2027, ni les règles européennes.</td></tr>
+<tr><td>Organisation</td><td>4</td><td>Intro avec chiffre, question reformulée et annonce ; deux blocs ; une phrase de bilan.</td></tr>
+<tr><td>Usage du dossier</td><td>6</td><td>Au moins 6 documents utilisés ; chiffres datés et commentés ; D4 et D8 indispensables pour les conséquences.</td></tr>
+<tr><td>Expression</td><td>4</td><td>Style neutre ; moins 0,5 par faute au-delà de trois.</td></tr>
+</tbody></table>
+<p class="note" style="text-indent:0;font-family:Inter,sans-serif"><b>Pièges du dossier.</b> 1) Les documents 6 et 7 décrivent des outils : les mettre en Q1, c'est refaire l'erreur de la loi de 2026 sur la fraude. Seul le chiffre de la charge de la dette du doc. 7 peut servir. 2) Dette brute (119 %) et dette nette (111,4 %) : on cite la dette brute, celle des comparaisons européennes, ou on précise laquelle. 3) La charge de la dette : 77 milliards en 2026 (doc. 4) et 72,9 milliards en 2027 (doc. 7) ne portent ni sur la même année ni sur le même périmètre (doc. 7 : budget de l'État seul). Ne pas les additionner ni les présenter comme contradictoires. 4) Déficit et dette ne sont pas la même chose (doc. 3) : un déficit qui baisse n'empêche pas la dette de monter. 5) Oublier les conséquences (doc. 4 et doc. 8), c'est traiter la moitié de la question.</p>
+</div></details>
+
+<details><summary>Question 2 : réponse modèle et pièges</summary><div class="model">
+<p>Face à une dette qui dépasse 119 % du PIB et à une charge d'intérêts qui représente la moitié du déficit (doc. 1 et 4), les pouvoirs publics doivent revenir sous 3 % de déficit en 2029, seuil à partir duquel la dette se stabilise (doc. 4 et 6). Pour y parvenir, ils agissent sur le solde budgétaire, par les dépenses et les recettes, et s'appuient sur des règles et une gestion de la dette destinées à préserver la confiance des créanciers.</p>
+<p>Le premier levier consiste à réduire le déficit en agissant sur les dépenses. Le budget pour 2027 prévoit 26,5 milliards d'euros d'économies nouvelles, réparties entre l'État (9 milliards), la sphère sociale (12 milliards) et les collectivités locales (5,5 milliards) (doc. 7). Elles passent par le gel du point d'indice et la suppression de 1 076 postes hors Défense, par le gel partiel des pensions supérieures à 1 260 euros par mois et par un ralentissement de la hausse des dépenses de santé, limitée à 6 milliards au lieu de 10. Les collectivités ont déjà contribué à l'amélioration du solde en 2025 (doc. 3). Ces mesures préservent toutefois les minima sociaux et visent d'abord les dépenses de fonctionnement, comme le recommande l'économiste du document 9.</p>
+<p>Le deuxième levier porte sur les recettes. Le budget 2027 reconduit la surtaxe d'impôt sur les sociétés des grands groupes, pour environ 5 milliards d'euros, relève la taxe sur les aéroports et les autoroutes et celle sur l'assurance automobile (doc. 7). Les prélèvements obligatoires augmentent ainsi de 0,3 point de PIB. La Cour des comptes juge nécessaire de bien doser cet effort entre dépenses et recettes (doc. 4) ; la révision des niches fiscales inefficaces est une piste supplémentaire (doc. 9).</p>
+<p>Le troisième levier tient au cadre et à la gestion de la dette. La Constitution fixe un objectif d'équilibre des comptes à travers les lois de programmation, et les traités européens limitent le déficit à 3 % et la dette à 60 % du PIB (doc. 6). La France fait l'objet depuis juillet 2024 d'une procédure pour déficit excessif et s'est engagée dans un plan à moyen terme fondé sur une trajectoire de dépenses. Le Haut Conseil des finances publiques contrôle le réalisme des prévisions, tandis que la Cades amortit la dette sociale grâce à des recettes dédiées comme la CRDS (doc. 6). Enfin, l'Agence France Trésor étale les échéances sur environ huit ans et demi, ce qui amortit la hausse des taux, et le maintien de la note par les agences reste un enjeu majeur (doc. 8).</p>
+<p>Ces leviers restent cependant fragiles : la Cour estime que, même avec un excédent primaire, il faudrait vingt ans pour revenir au niveau de dette de 2019 (doc. 4). La maîtrise de la dette suppose donc un effort durable, et non un seul budget.</p>
+<p class="note" style="text-indent:0;font-family:Inter,sans-serif"><b>Pièges.</b> 1) Recopier le document 7 mesure par mesure : il faut regrouper par nature (dépenses, recettes, règles, gestion). 2) Oublier les documents 6 et 8, qui sont aussi des leviers : règles européennes, HCFP, Cades, gestion par l'AFT. 3) « Envisagés » : les propositions de la Cour (doc. 4) et de l'économiste (doc. 9) comptent. 4) Une Q2 de 2 pages se termine par une vraie phrase de bilan : la tienne du 14/12 était inachevée.</p>
+</div></details>
+
+<details><summary>Question 3, l'avis argumenté : réponse modèle</summary><div class="model">
+<p>En 2026, la France consacre 77 milliards d'euros au seul paiement des intérêts de sa dette, l'équivalent de la moitié de son déficit (doc. 4). Faut-il pour autant faire de la réduction de la dette une priorité absolue, au risque de sacrifier la transition écologique, la défense ou l'éducation ? Il apparaît que le redressement des comptes est indispensable, mais qu'il serait contre-productif de le financer en sacrifiant les dépenses qui préparent l'avenir : la priorité doit être de réduire la mauvaise dette, celle qui finance le fonctionnement courant.</p>
+<p>La réduction de la dette constitue d'abord une urgence. Le coût de la dette augmente avec la remontée des taux, et cette charge réduit d'année en année les moyens disponibles pour les services publics (doc. 4). La dépendance envers les marchés financiers expose également le pays à une hausse brutale des taux en cas de perte de confiance, comme le montrent les dégradations de sa note en 2025 (doc. 8) et l'exemple grec (doc. 9). Retarder l'effort reviendrait enfin à le rendre plus douloureux : un ajustement subi frappe d'abord les plus fragiles, alors qu'un effort anticipé peut être réparti équitablement (doc. 4).</p>
+<p>Cependant, sacrifier les dépenses d'avenir serait une erreur économique. Ces dépenses sont des investissements : la transition écologique évite des coûts climatiques bien plus élevés, l'éducation et la recherche augmentent la productivité et donc les recettes futures, et la défense répond à un contexte international dégradé. Un freinage brutal de ces dépenses pourrait aussi affaiblir la croissance et, au final, alourdir le poids de la dette dans le PIB (doc. 9). L'effort doit donc porter sur les dépenses de fonctionnement et sur les niches fiscales inefficaces.</p>
+<p>Plusieurs pistes permettraient de concilier les deux objectifs. Il serait souhaitable de distinguer clairement, dans le budget, les dépenses d'investissement des dépenses courantes, et de soumettre chaque grand investissement à une évaluation publique de son rendement. Il conviendrait également de poursuivre les revues de dépenses afin de supprimer les dispositifs inefficaces plutôt que de raboter uniformément tous les budgets. Enfin, il serait utile de défendre au niveau européen un traitement particulier des investissements verts et de défense dans les règles budgétaires, à condition qu'ils soient strictement contrôlés.</p>
+<p>En définitive, réduire la dette est nécessaire, mais pas à n'importe quel prix : il s'agit de dépenser mieux, en protégeant ce qui prépare l'avenir, plutôt que de dépenser moins partout.</p>
+<p class="note" style="text-indent:0;font-family:Inter,sans-serif"><b>Ce qui fait la note.</b> Une position nette dès l'introduction (pas de « oui et non » sans trancher). Aucune tournure « je pense » : on écrit « il apparaît que », « il serait souhaitable », « il conviendrait ». Des connaissances personnelles en plus du dossier (rendement de l'éducation, contexte de défense, règles européennes). Une conclusion courte, en une ou deux phrases qui répondent à la question.</p>
+</div></details>
+</div>
+<div class="exd" data-ex="1">
+<h2>Corrigés de l'exercice 1</h2>
+
+<details><summary>Le brouillon attendu (étape 1)</summary><div>
+<table class="stack"><thead><tr><th>Question</th><th>Ce qu'il fallait voir</th><th>Plan possible</th></tr></thead><tbody>
+<tr><td>Q1</td><td>Deux choses à traiter : l'ampleur ET les résultats</td><td>1. Une fraude importante mais difficile à mesurer (D2, D3)<br>2. Des résultats en hausse, mais à nuancer (D1, D4)</td></tr>
+<tr><td>Q2</td><td>Des outils concrets, pas des résultats</td><td>1. Mieux détecter : IA (D1), facture électronique (D5), échanges de données (D3)<br>2. Mieux sanctionner et recouvrer (D3, D1)</td></tr>
+<tr><td>Q3</td><td>« Selon vous » : prendre position. « Remplacer » : totalement ?</td><td>Thèse : non, l'IA aide l'agent mais ne le remplace pas.<br>1. Ce que l'IA apporte (D1, D5)<br>2. Ce que seul l'agent sait faire, et des propositions (D4)</td></tr>
+</tbody></table>
+</div></details>
+
+<details><summary>Question 1 : réponse modèle et barème</summary><div class="model">
+<p>En 2025, la DGFiP a notifié 17,1 milliards d'euros de droits et pénalités au titre du contrôle fiscal (doc. 1). Ce montant ne mesure pourtant que la fraude découverte, et non la fraude réelle, dont l'ampleur reste discutée. Il convient donc de montrer que la fraude fiscale est un phénomène important mais difficile à mesurer, avant d'analyser des résultats en progression qui doivent être relativisés.</p>
+<p>La fraude fiscale est d'abord un phénomène massif, mais mal connu. Parce qu'elle est dissimulée, elle ne peut être qu'estimée, et les évaluations divergent selon le périmètre retenu : la Cour des comptes chiffre la seule fraude à la TVA à environ 15 milliards d'euros par an, quand le syndicat Solidaires Finances publiques avance 80 à 100 milliards de pertes annuelles (doc. 2). Elle prend des formes variées, de la dissimulation de recettes aux carrousels de TVA, et s'ajoute à une fraude sociale estimée à au moins 13 milliards d'euros (doc. 3).</p>
+<p>Les résultats de la lutte progressent, mais restent à relativiser. En 2025, les sommes notifiées augmentent de près de 3 % et le data mining a rapporté 2,8 milliards d'euros (doc. 1). Toutefois, seuls 11,4 milliards ont été effectivement encaissés, ce qui montre la difficulté du recouvrement. Surtout, sur dix ans, les résultats stagnent, de 21,2 milliards en 2015 à 20,1 milliards en 2024 selon la Cour des comptes, alors que les effectifs du contrôle fiscal ont reculé de près de 20 % (doc. 4).</p>
+<p>Ainsi, la lutte contre la fraude fiscale progresse grâce aux outils numériques, mais elle reste limitée par l'incertitude sur l'ampleur réelle du phénomène et par la baisse des moyens humains.</p>
+<table class="stack" style="font-family:Inter,sans-serif"><thead><tr><th>Critère</th><th>Points</th><th>Attendu</th></tr></thead><tbody>
+<tr><td>Réponse à la question</td><td>6</td><td>L'ampleur ET les résultats, sans parler des outils (c'est la Q2).</td></tr>
+<tr><td>Organisation</td><td>4</td><td>Intro avec chiffre et annonce, deux blocs, une phrase de bilan.</td></tr>
+<tr><td>Usage du dossier</td><td>6</td><td>Chiffres exacts et commentés, documents croisés, aucune paraphrase.</td></tr>
+<tr><td>Expression</td><td>4</td><td>Style neutre, orthographe ; moins 0,5 par faute au-delà de trois.</td></tr>
+</tbody></table>
+</div></details>
+
+<details><summary>Question 2 : réponse modèle</summary><div class="model">
+<p>Face à une fraude estimée à plusieurs dizaines de milliards d'euros par an (doc. 2), les pouvoirs publics ont renforcé leurs moyens d'action, notamment avec la loi du 25 juin 2026 (doc. 3). Ces outils visent d'abord à mieux détecter la fraude, puis à mieux la sanctionner et à recouvrer les sommes dues.</p>
+<p>Le premier levier est la détection. L'administration s'appuie sur l'intelligence artificielle et le data mining, qui ont orienté plus de la moitié des contrôles en 2025 (doc. 1). La facturation électronique, obligatoire en réception depuis septembre 2026, lui permet de comparer en continu la TVA facturée et la TVA déclarée (doc. 5). Enfin, la loi de 2026 facilite les échanges d'informations entre douanes, services fiscaux et organismes sociaux (doc. 3).</p>
+<p>Le second levier est la sanction et le recouvrement. Les peines sont alourdies : fournir des outils de fraude est désormais puni de 5 ans de prison et 500 000 € d'amende, et les administrateurs de trusts doivent faire une nouvelle déclaration (doc. 3). Les remboursements de crédits d'impôt, cible fréquente des fraudeurs, sont davantage contrôlés, pour 8,4 milliards d'euros en 2025 (doc. 1). Pour mieux recouvrer, le maître d'ouvrage doit vérifier ses prestataires et les avoirs peuvent être gelés en cas de flagrance (doc. 3).</p>
+<p>Ces outils reposent toutefois sur des agents de moins en moins nombreux (doc. 4), ce qui pose la question de l'équilibre entre technologie et moyens humains.</p>
+<p class="note" style="text-indent:0;font-family:Inter,sans-serif">Piège : recopier les trois axes de la loi dans l'ordre du document 3 en oubliant l'IA (doc. 1) et la facture électronique (doc. 5). Le bon réflexe : regrouper par nature d'outil.</p>
+</div></details>
+
+<details><summary>Question 3, l'avis argumenté : réponse modèle</summary><div class="model">
+<p>En 2025, plus de la moitié des contrôles fiscaux ont été orientés par l'intelligence artificielle (doc. 1). Faut-il en conclure que la machine pourra un jour se passer de l'agent des finances publiques ? Il me semble que non : l'intelligence artificielle est un outil précieux pour repérer la fraude, mais l'agent reste indispensable pour la prouver, la sanctionner et garantir les droits du contribuable.</p>
+<p>L'intelligence artificielle apporte d'abord un gain réel d'efficacité. Elle analyse en quelques secondes des volumes de données qu'aucune équipe ne pourrait traiter, et ce volume va encore croître avec la facturation électronique (doc. 5). Elle cible mieux les contrôles : le data mining a rapporté 2,8 milliards d'euros en 2025 (doc. 1). Dans un contexte de baisse des effectifs (doc. 4), elle permet aussi de libérer les agents des tâches répétitives de tri.</p>
+<p>Cependant, l'agent reste irremplaçable. L'algorithme repère une anomalie, il ne prouve pas une fraude : il faut ensuite un contrôle sur place, une enquête, parfois une perquisition, et l'analyse de montages complexes comme les trusts (doc. 3). Le contrôle fiscal suppose aussi des garanties : une procédure contradictoire, un dialogue avec le contribuable, une décision motivée par une personne responsable. Enfin, un ciblage entièrement automatique présente des risques de biais, et les fraudeurs adaptent leurs pratiques aux règles qu'ils devinent.</p>
+<p>Plusieurs pistes permettraient de mieux associer les deux. Il serait souhaitable de limiter la part des contrôles choisis par l'intelligence artificielle, comme le propose le rapport parlementaire (50 %, doc. 4), afin de préserver le repérage par l'expérience des agents. Il conviendrait aussi de recruter et de former des agents capables d'exploiter ces outils, de rendre les algorithmes contrôlables par une autorité indépendante, et de garantir qu'aucune sanction ne soit notifiée sans décision humaine.</p>
+<p>En définitive, l'intelligence artificielle ne remplace pas l'agent : elle le rend plus efficace, à condition que l'État continue d'investir dans les moyens humains.</p>
+<p class="note" style="text-indent:0;font-family:Inter,sans-serif">Ce qui fait la note : une position annoncée dès l'introduction, deux parties équilibrées, des propositions concrètes introduites par « il serait souhaitable » ou « il conviendrait », et une conclusion qui répond à la question. Répondre « oui et non » sans trancher coûte cher.</p>
+</div></details>
+</div>
+</section>
+
+<!-- EPREUVE -->
+<section class="view" id="epreuve">
+<h2>L'épreuve en bref</h2>
+<p>On te donne un dossier de documents sur un sujet de société et trois questions. Tu réponds avec les documents, puis tu donnes ton avis. Aucune connaissance n'est exigée à l'avance.</p>
+<div class="cards">
+<div><span class="big">20 pages</span><b>Le dossier</b>6 à 8 documents : chiffres officiels, articles, sites publics.</div>
+<div><span class="big">3</span><b>Les questions</b>Un état des lieux, des leviers, puis ton avis.</div>
+<div><span class="big">3 h</span><b>La durée</b>Coefficient 4. Une note sous 5 est éliminatoire.</div>
+</div>
+<h3>Les trois questions, toujours les mêmes types</h3>
+<table class="stack"><thead><tr><th>Question</th><th>Exemple (annale 2026)</th><th>Longueur</th></tr></thead><tbody>
+<tr><td>1. Présenter</td><td>Les causes et les personnes concernées par les accidents de la route</td><td>1 page max</td></tr>
+<tr><td>2. Les leviers</td><td>Les leviers mis en place contre la mortalité routière</td><td>2 pages max</td></tr>
+<tr><td>3. Ton avis</td><td>Quelles actions pour mieux sensibiliser les jeunes aux risques routiers ?</td><td>2 pages max</td></tr>
+</tbody></table>
+<h3>Les 3 heures</h3>
+<div class="time">
+<div style="flex:15"><b>15'</b>Survol</div><div style="flex:10"><b>10'</b>Questions</div><div style="flex:50"><b>50'</b>Dossier</div><div style="flex:100"><b>1 h 40</b>Rédaction</div><div style="flex:6;padding-inline:3px"><b>5'</b>Relecture</div>
+</div>
+<ul class="clean">
+<li><b>Survol (15 min)</b> : lire les 3 questions, puis les titres et dates des documents.</li>
+<li><b>Questions (10 min)</b> : entourer ce qu'on te demande et la limite de pages.</li>
+<li><b>Dossier (50 min)</b> : une feuille de brouillon par question ; chaque idée notée sous la bonne question, avec le numéro du document.</li>
+<li><b>Rédaction (1 h 40)</b> : environ 25 min pour la Q1, 35 min pour la Q2, 40 min pour l'avis.</li>
+<li><b>Relecture (5 min)</b> : orthographe et accords.</li>
+</ul>
+<h3>Ce qui fait la différence</h3>
+<p>Deux copies réelles sur le même sujet en 2026 :</p>
+<div class="cards">
+<div><span class="big">17,75</span>Chiffres classés. Leviers regroupés par idée. Avis centré sur les jeunes, avec des propositions concrètes. Style neutre.</div>
+<div><span class="big" style="color:#c2410c">13</span>Chiffres en vrac. Plan document par document. Une proposition sur les seniors, hors sujet. Tournures familières.</div>
+</div>
+</section>
+
+<!-- FICHE -->
+<section class="view" id="fiche">
+<h2>Fiche méthode à recopier</h2>
+<p>Une Bristol orange, recto verso, avec ton code couleur habituel.</p>
+<div class="legend"><span><i style="background:#d0201f"></i>rouge : titres, définitions</span><span><i style="background:#1d4ed8"></i>bleu : explications</span><span><i style="background:#111"></i>noir : chiffres</span><span><i style="background:#7c3aed"></i>violet : exemples</span><span><i style="background:#13843a"></i>vert : copie</span></div>
+<div class="pair">
+<div class="card"><span class="face">RECTO</span>
+<p class="t r">Analyse de dossier DGFiP : la méthode</p>
+<div class="bl"><p><span class="kw r">Épreuve :</span> <span class="k">3 h, coeff 4, &lt; 5 éliminatoire</span>, <span class="b">dossier de</span> <span class="k">20 p.</span> <span class="b">max</span></p><p><span class="b">3 questions :</span> <span class="k">Q1</span> <span class="b">état des lieux</span> <span class="k">(1-2 p.)</span>, <span class="k">Q2</span> <span class="b">leviers</span> <span class="k">(1-2 p.)</span>, <span class="k">Q3</span> <span class="b">avis</span> <span class="k">(2 p.)</span></p></div>
+<div class="bl"><p><span class="kw r">Temps :</span> <span class="b">survol</span> <span class="k">15'</span> <span class="b">· questions</span> <span class="k">10'</span> <span class="b">· dossier</span> <span class="k">50'</span></p><p><span class="b">rédaction</span> <span class="k">1 h 40</span> <span class="b">· relecture</span> <span class="k">5'</span></p></div>
+<div class="bl"><p><span class="kw r">Décortiquer :</span> <span class="b">entourer le verbe, l'objet, le cadre, la limite de pages</span> <span class="v">(« les jeunes » ≠ tous les usagers)</span></p></div>
+<div class="bl"><p><span class="kw r">Brouillon :</span> <span class="b">une feuille par question ; chaque idée notée avec son n° de doc</span> <span class="v">(D3)</span> <span class="b">→ on rédige par idées, jamais doc par doc</span></p></div>
+<div class="bl"><p><span class="kw r">Plan :</span> <span class="b">2 parties ou 2-3 paragraphes, annoncés dans l'intro ; titres seulement si l'énoncé les demande</span></p></div>
+<div class="bl"><p><span class="kw r">Paraphrase :</span> <span class="b">résumer les docs dans leur ordre au lieu de les classer → sanctionnée</span></p></div>
+<div class="bl"><p><span class="kw r">Avis argumenté :</span> <span class="b">position claire, justifiée, nuancée, appuyée sur le dossier ET sur ses connaissances</span></p></div>
+</div>
+<div class="card"><span class="face">VERSO</span>
+<p class="t r">Rédiger chaque réponse</p>
+<div class="bl"><p><span class="kw r">Intro :</span> <span class="b">chiffre ou fait daté et sourcé → reformuler la question → annoncer</span></p><p><span class="k">4-6 lignes</span> <span class="b">pour chaque question</span></p></div>
+<div class="bl"><p><span class="kw r">Paragraphe :</span> <span class="b">idée en 1re phrase → preuve chiffrée (doc) → explication → bilan</span></p></div>
+<div class="bl"><p><span class="kw r">Q1 :</span> <span class="b">classer</span> <span class="v">(causes / publics, constat / limites)</span> <span class="b">; peu de chiffres mais les bons</span></p></div>
+<div class="bl"><p><span class="kw r">Q2 :</span> <span class="b">leviers par nature : prévenir, contrôler, sanctionner, financer ; qui agit</span> <span class="v">(État, collectivités, UE)</span></p></div>
+<div class="bl"><p><span class="kw r">Q3 :</span> <span class="b">thèse dès l'intro ; 2 axes ; 3-4 propositions concrètes (qui, comment) ; une limite reconnue</span></p></div>
+<div class="bl"><p><span class="kw r">Style :</span> <span class="b">neutre</span> <span class="v">(« il convient », « il serait souhaitable »)</span><span class="b">, phrases courtes, zéro familiarité</span></p></div>
+<div class="bl"><p><span class="kw g">★ Copie :</span> <span class="g">répondre à la question posée, pas raconter le dossier ; remplir la limite de pages ; relire accords et a/à, ces/ses</span></p></div>
+</div>
+</div>
+</section>
+</main>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const store = {get(k){try{return localStorage.getItem('ad-'+k)||''}catch(e){return ''}}, set(k,v){try{localStorage.setItem('ad-'+k,v)}catch(e){}}};
+let inM = false; try { inM = !!window.frameElement && window.frameElement.id === 'atelierFrame'; } catch(e){}
+const docURL = x => inM ? 'https://claude.ai/artifact/6cpRscSC9cg5dTGQUr32rL#atelier-documents-'+x : 'https://claude.ai/artifact/6itbeeoKfr9qvur8YZ7Qsc#documents-'+x;
+const toTop = () => { if (inM) { try { window.frameElement.scrollIntoView({block:'start'}); return; } catch(e){} } scrollTo(0,0); };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EX = {
+ 1:{nom:'Exercice 1 · la fraude fiscale', court:'Exercice 1 · fraude fiscale (13-14 déc.)', kp:'', Q:{
+ q1:'Présentez, de manière structurée, l\'ampleur de la fraude fiscale en France et les résultats de la lutte menée contre elle. (1 page maximum)',
+ q2:'Quels sont les outils et dispositifs mobilisés pour lutter contre la fraude fiscale ? (1 page maximum)',
+ q3:'Selon vous, l\'intelligence artificielle peut-elle remplacer l\'agent des finances publiques dans la lutte contre la fraude fiscale ? (2 pages maximum)'}},
+ 2:{nom:'Dossier complet · la dette publique', court:'Dossier complet · dette publique (15 déc.)', kp:'e2-', Q:{
+ q1:'Présentez, de manière structurée, la situation de la dette publique française et ses conséquences. (1 page maximum)',
+ q2:'Quels sont les leviers mobilisés ou envisagés pour maîtriser la dette publique ? (2 pages maximum)',
+ q3:'Selon vous, faut-il réduire la dette publique en priorité, quitte à freiner les dépenses d\'avenir (transition écologique, défense, éducation) ? (2 pages maximum)'}},
+ 3:{nom:'Dossier complet · la perte d\'autonomie', court:'Dossier complet · perte d\'autonomie (17 déc.)', kp:'e3-', Q:{
+ q1:'Présentez, de manière structurée, les besoins liés au vieillissement de la population et les difficultés actuelles de la prise en charge de la perte d\'autonomie. (1 page maximum)',
+ q2:'Quels sont les dispositifs mis en place ou envisagés pour financer et améliorer la prise en charge de la perte d\'autonomie ? (2 pages maximum)',
+ q3:'Selon vous, le maintien à domicile doit-il devenir la priorité de la politique en faveur des personnes âgées en perte d\'autonomie ? (2 pages maximum)'}}
+};
+const days = [
+ {ex:1, date:'2026-12-13', label:'Jour 1 · dim. 13 déc.', titre:'Le brouillon, puis la question 1', steps:[
+   {type:'lire', titre:'Lire le sujet et le dossier', min:15, txt:'Lis d\'abord les 3 questions, puis les 5 documents. Souligne mentalement les chiffres importants. Ne prends pas encore de notes.'},
+   {type:'brouillon', titre:'Faire le brouillon des 3 questions', min:15, txt:'Pour chaque question : les mots importants de la consigne, 2 idées principales, et sous chaque idée les numéros des documents (D1, D2…). Pas de phrases rédigées.'},
+   {type:'rediger', q:'q1', titre:'Rédiger la question 1', min:30, mots:[230,300], txt:'Une introduction de 4 à 5 lignes (un chiffre, la question reformulée, ton annonce), puis deux paragraphes, puis une phrase de bilan.'},
+   {type:'envoyer', q:['q1'], titre:'Envoyer ta réponse', corr:'Question 1'}]},
+ {ex:1, date:'2026-12-14', label:'Jour 2 · lun. 14 déc.', titre:'La question 2 : les outils', steps:[
+   {type:'brouillon', titre:'Relire le sujet et ton brouillon', min:5, txt:'Relis la question 2 et complète ton brouillon d\'hier si besoin. Regroupe les outils par nature (détecter, sanctionner, recouvrer), pas document par document.'},
+   {type:'rediger', q:'q2', titre:'Rédiger la question 2', min:35, mots:[230,300], txt:'Introduction, deux paragraphes (un par famille d\'outils), phrase de bilan.'},
+   {type:'envoyer', q:['q2'], titre:'Envoyer ta réponse', corr:'Question 2'}]},
+ {ex:1, date:'', label:'Jour 3 · la question 3', titre:'La question 3 : ton avis', steps:[
+   {type:'avis', titre:'Préparer ta position', min:5, txt:'Réponds d\'abord par oui ou non. Puis note deux arguments, une limite et trois propositions concrètes.'},
+   {type:'rediger', q:'q3', titre:'Rédiger l\'avis argumenté', min:40, mots:[450,600], txt:'Ta position dès l\'introduction. Deux parties. Des propositions avec « il serait souhaitable » ou « il conviendrait ». Une conclusion qui répond à la question.'},
+   {type:'envoyer', q:['q3'], titre:'Envoyer ta réponse', corr:'Question 3'}]},
+ {ex:2, date:'2026-12-15', label:'Mar. 15 déc. · dossier complet', titre:'L\'épreuve complète en 3 heures', steps:[
+   {type:'lire', titre:'Survol : les questions, puis les 9 documents', min:25, txt:'10 minutes pour les 3 questions : entoure le verbe, l\'objet et la limite de pages. Puis 15 minutes pour parcourir les documents : titres, dates, chiffres clés. Ne rédige rien.'},
+   {type:'brouillon', titre:'Brouillon des 3 questions', min:50, txt:'Une rubrique par question. Pour chaque idée, note les numéros de documents (D1, D2…). Vérifie à la fin que les 9 documents sont placés quelque part, et que les outils sont bien en Q2.'},
+   {type:'rediger', q:'q1', titre:'Rédiger la question 1', min:25, mots:[230,300], pages:1, txt:'Intro : un chiffre, la question reformulée, l\'annonce. Deux paragraphes : la situation, puis les conséquences. Une phrase de bilan.'},
+   {type:'rediger', q:'q2', titre:'Rédiger la question 2', min:35, mots:[450,600], pages:2, txt:'Classe les leviers par nature, jamais document par document. Pense aux leviers « envisagés », pas seulement à ceux du budget. Termine par une vraie phrase de bilan.'},
+   {type:'rediger', q:'q3', titre:'Rédiger l\'avis argumenté', min:40, mots:[450,600], pages:2, txt:'Ta position dès l\'introduction, sans « je pense ». Deux parties, trois propositions concrètes, une conclusion courte.'},
+   {type:'lire2', titre:'Relecture', min:5, txt:'Relis seulement les accords (participes, pluriels), a/à, ces/ses, et les chiffres recopiés.'},
+   {type:'envoyer', q:['q1','q2','q3'], titre:'Envoyer ta copie', corr:'Question 1'}]}
+,
+ {ex:3, date:'2026-12-17', label:'Dossier complet · perte d\'autonomie', titre:'L\'épreuve complète en 3 heures', steps:[
+   {type:'lire', titre:'Survol : les questions, puis les 10 documents', min:25, txt:'Méthode de la leçon 2 : ne lis pas tout. 10 minutes pour les 3 questions : entoure le verbe, les deux objets de chaque question (besoins ET difficultés ; financer ET améliorer ; mis en place ET envisagés) et la limite de pages. Puis 15 minutes de survol : pour chaque document, titre, source et date, première phrase, chiffres, dernière phrase, et une ligne au brouillon.'},
+   {type:'brouillon', titre:'Brouillon des 3 questions', min:50, txt:'Une rubrique par question. Pour chaque idée, note les numéros de documents (D1, D2…). Vérifie que les lois et les budgets (D7, D8, D9) sont en Q2 et pas en Q1, et que les 10 documents sont placés quelque part.'},
+   {type:'rediger', q:'q1', titre:'Rédiger la question 1', min:25, mots:[230,300], pages:1, txt:'Intro : un chiffre, la question reformulée, l\'annonce. Deux paragraphes : les besoins, puis les difficultés. Compare les chiffres au lieu de les aligner. Une phrase de bilan.'},
+   {type:'rediger', q:'q2', titre:'Rédiger la question 2', min:35, mots:[450,600], pages:2, txt:'Classe par fonction (financer, puis améliorer l\'accompagnement), jamais par date ni document par document. Cite au moins une piste envisagée (D6, D9). Termine par une vraie phrase de bilan.'},
+   {type:'rediger', q:'q3', titre:'Rédiger l\'avis argumenté', min:40, mots:[450,600], pages:2, txt:'Ta position dès l\'introduction, sans « je pense ». Deux parties (pourquoi, puis à quelles conditions), trois propositions concrètes pour les personnes âgées, une conclusion d\'une ou deux phrases.'},
+   {type:'lire2', titre:'Relecture', min:5, txt:'Relis seulement les accords (personnes âgées accueillies, places créées, mesures adoptées), a/à, ces/ses, et les chiffres recopiés.'},
+   {type:'envoyer', q:['q1','q2','q3'], titre:'Envoyer ta copie', corr:'Question 1'}]}
+];
+const pad = x => String(x).padStart(2,'0');
+const n = new Date(), today = n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate());
+let d = days.findIndex(x => x.date === today);
+if (d < 0) d = today > days[days.length-1].date ? days.length-1 : 0;
+let step = -1, timer = null, left = 0, endAt = 0;
+const extLink = () => '<a class="ext" href="'+docURL(days[d].ex)+'" target="_blank" rel="noopener">'+(inM?'Afficher les documents en plein écran':'Ouvrir les documents dans un autre onglet ↗')+'</a>';
+const dossierHTML = () => [...document.querySelectorAll('#dossier .exd[data-ex="'+days[d].ex+'"] > details')].map(x => { const c = x.cloneNode(true); c.removeAttribute('open'); return c.outerHTML; }).join('');
+
+function stopTimer(){ clearInterval(timer); timer = null; }
+function fmt(s){ return Math.floor(s/60)+':'+pad(s%60); }
+
+function home(){
+  stopTimer(); step = -1;
+  const day = days[d];
+  $('#wiz').innerHTML =
+   '<div class="dayp">'+days.map((x,i)=>'<button data-d="'+i+'"'+(i===d?' aria-pressed="true"':'')+'>'+esc(x.label)+'</button>').join('')+'</div>'+
+   '<div class="today"><span class="d">'+esc(EX[day.ex].nom)+'</span><h2>'+esc(day.titre)+'</h2><p>'+day.steps.reduce((a,s)=>a+(s.min||0),0)+' minutes. Clique sur l\'étape 1 pour commencer.</p></div>'+
+   day.steps.map((s,i)=>'<button class="step go" data-s="'+i+'"><span class="n">'+(i+1)+'</span><span><b>'+esc(s.titre)+'</b><span>'+(s.min?s.min+' min':'Photo ou copier-coller')+'</span></span><span class="arr">→</span></button>').join('');
+  document.querySelectorAll('.dayp button').forEach(b=>b.onclick=()=>{d=+b.dataset.d;setEx(days[d].ex);home();});
+  document.querySelectorAll('.go').forEach(b=>b.onclick=()=>openStep(+b.dataset.s));
+}
+
+function area(k, rows, ph){
+  return '<textarea data-k="'+k+'" rows="'+rows+'" placeholder="'+esc(ph)+'">'+esc(store.get(k))+'</textarea>';
+}
+
+function openStep(i){
+  stopTimer(); step = i;
+  const day = days[d], s = day.steps[i], Q = EX[day.ex].Q, kp = EX[day.ex].kp, nd = document.querySelectorAll('#dossier .exd[data-ex="'+day.ex+'"] > details').length;
+  let body = '';
+  if (s.type === 'lire') {
+    body = '<div class="sujet"><p><b>1</b> – '+esc(Q.q1)+'</p><p><b>2</b> – '+esc(Q.q2)+'</p><p><b>3</b> – '+esc(Q.q3)+'</p></div><h3>Les '+nd+' documents</h3>'+extLink()+dossierHTML();
+  } else if (s.type === 'brouillon') {
+    body = ['q1','q2','q3'].map((q,j)=>'<div class="qb"><p class="qq"><b>Question '+(j+1)+'</b> – '+esc(Q[q])+'</p>'+area(kp+'br-'+q,5,'Mots importants : …\nIdée 1 : … (D…)\nIdée 2 : … (D…)')+'</div>').join('')+
+      extLink()+'<details><summary>Revoir les documents</summary><div>'+dossierHTML()+'</div></details>';
+  } else if (s.type === 'lire2') {
+    body = '<p class="note">Prends ta copie ou tes réponses écrites ici, et relis-les une dernière fois.</p>';
+  } else if (s.type === 'avis') {
+    body = '<div class="sujet"><p><b>3</b> – '+esc(Q.q3)+'</p></div>'+area(kp+'br-avis',8,'Ma position : oui / non, parce que…\nArgument 1 : …\nArgument 2 : …\nLimite : …\nPropositions : 1) … 2) … 3) …')+
+      extLink()+'<details><summary>Revoir les documents</summary><div>'+dossierHTML()+'</div></details>';
+  } else if (s.type === 'rediger') {
+    const brk = (s.q === 'q3' && day.ex === 1) ? 'br-avis' : kp+'br-'+s.q;
+    body = '<div class="sujet"><p>'+esc(Q[s.q])+'</p></div>'+
+      '<details><summary>Mon brouillon</summary><div><pre class="brv">'+esc(store.get(brk)||'(brouillon vide)')+'</pre></div></details>'+
+      extLink()+'<details><summary>Revoir les documents</summary><div>'+dossierHTML()+'</div></details>'+
+      area(kp+'rep-'+s.q,18,'Écris ta réponse ici, ou sur ta feuille.')+
+      '<p class="count" data-for="'+kp+'rep-'+s.q+'"></p>';
+  } else {
+    const txt = s.q.map(q=>store.get(kp+'rep-'+q)).join('\n\n');
+    body = '<div class="box"><p><b>Deux façons d\'envoyer :</b></p><ol><li><b>Tu as écrit sur papier</b> : prends tes feuilles en photo et envoie-les dans la conversation.</li><li><b>Tu as écrit ici</b> : clique sur « Copier ma réponse », puis colle-la dans la conversation.</li></ol></div>'+
+      '<button class="btn" id="cp"'+(txt.trim()?'':' disabled')+'>Copier ma réponse</button> <span class="note" id="cpm"></span>'+
+      '<p style="margin-top:22px">Une fois envoyée, tu peux ouvrir le corrigé : onglet <a href="#corrige" id="tocorr">Corrigés</a>, « '+esc(s.corr)+' ».</p>';
+  }
+  const last = i === day.steps.length-1;
+  $('#wiz').innerHTML =
+   '<button class="back" id="bk">← Les étapes du jour</button>'+
+   '<div class="shead"><span class="d">Étape '+(i+1)+' sur '+day.steps.length+'</span><h2>'+esc(s.titre)+'</h2>'+(s.txt?'<p>'+esc(s.txt)+'</p>':'')+
+   (s.min?'<div class="timer"><span id="tm">'+s.min+':00</span><button class="btn" id="go">Lancer le chrono</button></div>':'')+'</div>'+
+   body+
+   '<div class="navb">'+(i>0?'<button class="btn ghost" id="pv">← Étape précédente</button>':'<span></span>')+
+   (last?'<button class="btn" id="fin">Terminer</button>':'<button class="btn" id="nx">Étape suivante →</button>')+'</div>';
+  $('#bk').onclick = home;
+  if ($('#pv')) $('#pv').onclick = () => { openStep(i-1); toTop(); };
+  if ($('#nx')) $('#nx').onclick = () => { openStep(i+1); toTop(); };
+  if ($('#fin')) $('#fin').onclick = () => { home(); toTop(); };
+  document.querySelectorAll('#wiz textarea').forEach(t => t.addEventListener('input', () => { store.set(t.dataset.k, t.value); count(); }));
+  if (s.min) {
+    left = s.min*60;
+    $('#go').onclick = () => {
+      if (timer) { stopTimer(); left = Math.max(0, Math.ceil((endAt - Date.now())/1000)); $('#go').textContent = 'Reprendre'; return; }
+      $('#go').textContent = 'Pause';
+      endAt = Date.now() + left*1000;
+      const tick = () => {
+        const tm = $('#tm'); if (!tm) { stopTimer(); return; }
+        const r = Math.max(0, Math.ceil((endAt - Date.now())/1000));
+        tm.textContent = fmt(r);
+        if (r <= 0) { stopTimer(); left = 0; tm.textContent = 'Temps écoulé'; tm.classList.add('over'); $('#go').textContent = 'Terminé'; $('#go').disabled = true; }
+      };
+      timer = setInterval(tick, 500);
+    };
+  }
+  if ($('#tocorr')) $('#tocorr').onclick = e => {
+    e.preventDefault(); location.hash = 'corrige'; setEx(day.ex); show('corrige');
+    const t = [...document.querySelectorAll('#corrige .exd[data-ex="'+day.ex+'"] summary')].find(x => x.textContent.startsWith(s.corr));
+    if (t) { t.parentNode.open = true; t.scrollIntoView({block:'start'}); if (!inM) scrollBy(0,-80); }
+  };
+  if ($('#cp')) $('#cp').onclick = async () => {
+    const txt = s.q.map(q=>store.get(kp+'rep-'+q)).join('\n\n');
+    let ok = false;
+    try { await navigator.clipboard.writeText(txt); ok = true; } catch(e){}
+    if (!ok) {
+      const t = document.createElement('textarea'); t.value = txt; t.setAttribute('readonly',''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(t); t.select(); t.setSelectionRange(0, txt.length);
+      try { ok = document.execCommand('copy'); } catch(e){}
+      t.remove();
+    }
+    $('#cpm').textContent = ok ? 'Copié. Colle-le dans la conversation.' : 'La copie a échoué : sélectionne ton texte à l\'étape précédente et copie-le.';
+  };
+  function count(){
+    const c = $('.count'); if (!c) return;
+    const t = store.get(c.dataset.for).trim(), w = t ? t.split(/\s+/).length : 0;
+    c.textContent = w+' mots · visé : '+s.mots[0]+' à '+s.mots[1]+' mots ('+((s.pages||(s.q==='q3'?2:1))===2?'2 pages manuscrites':'1 page manuscrite')+')';
+  }
+  count();
+}
+
+const seances = [];
+$('#seances').innerHTML = seances.map(z => '<article class="se"><span class="d">'+esc(z.date)+'</span><h3>'+esc(z.ex)+'</h3>'+
+  '<div class="notes">'+z.notes.map(n => '<div class="nt"><span>'+esc(n[0])+'</span><span class="bar"><i style="width:'+(n[1]*5)+'%"></i></span><b>'+fr(n[1])+'/20</b></div>').join('')+'</div>'+
+  '<p class="note" style="margin:4px 0 0">Progression : '+z.notes.map(n=>fr(n[1])).join(' → ')+'. '+esc(z.info)+'</p>'+
+  z.qs.map(q => '<h4>'+esc(q[0])+'</h4><ul>'+q[1].map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>').join('')+
+  '<div class="rules"><b>Les 3 règles à retenir</b><ol>'+z.regles.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ol></div>'+
+  '<p style="margin:14px 0 0"><b>Prochaine étape :</b> '+esc(z.suite)+'</p></article>').join('');
+
+let cx = days[d].ex;
+function setEx(x){
+  cx = x;
+  document.querySelectorAll('.exsw').forEach(w => w.innerHTML = Object.keys(EX).sort((a,b)=>b-a).map(k => '<button data-x="'+k+'"'+(+k===x?' aria-pressed="true"':'')+'>'+esc(EX[k].court)+'</button>').join(''));
+  document.querySelectorAll('.exsw button').forEach(b => b.onclick = () => setEx(+b.dataset.x));
+  document.querySelectorAll('#dossier .exd, #corrige .exd').forEach(e => e.classList.toggle('on', +e.dataset.ex === x));
+  $('#dext').href = docURL(x);
+}
+document.body.classList.toggle('rapide', store.get('rapide') === '1');
+document.addEventListener('click', e => {
+  const t = e.target.closest ? e.target : null; if (!t) return;
+  if (t.closest('.rap')) { const on = !document.body.classList.contains('rapide'); document.body.classList.toggle('rapide', on); store.set('rapide', on ? '1' : ''); }
+  const c = t.closest('.chr');
+  if (c) { const o = c.parentNode.querySelector('.chro'), end = Date.now() + (+c.dataset.s)*1000; clearInterval(c._t);
+    const tick = () => { const r = Math.max(0, Math.round((end - Date.now())/1000)); o.textContent = r ? Math.floor(r/60)+':'+String(r%60).padStart(2,'0') : 'Temps écoulé : écris tes deux lignes.'; if (!r) clearInterval(c._t); };
+    tick(); c._t = setInterval(tick, 500); }
+});
+setEx(cx);
+{
+  const C = [...document.querySelectorAll('#cours .lec')], done = new Set(store.get('cours-done').split(',').filter(Boolean));
+  const list = () => { $('#cl').innerHTML = C.map((a,i) => '<button class="step" data-i="'+i+'"><span class="n">'+(done.has(a.dataset.l)?'✓':(i<9?i+1:'→'))+'</span><span><b>'+esc(a.querySelector('h2').textContent.replace(/^Leçon \d+ · /,''))+'</b><span>'+esc(a.querySelector('.obj').textContent.replace(/^Objectif : /,'').slice(0,110))+'…</span></span><span class="arr">›</span></button>').join(''); $('#cl').querySelectorAll('button').forEach(b => b.onclick = () => openL(+b.dataset.i)); };
+  window.openL = i => {
+    $('#clist').hidden = i >= 0; C.forEach((a,j) => a.hidden = j !== i);
+    if (i >= 0) {
+      const a = C[i]; let nb = a.querySelector('.navb');
+      if (!nb) { nb = document.createElement('div'); nb.className = 'navb'; a.appendChild(nb); a.insertAdjacentHTML('afterbegin', '<button class="back">← Toutes les leçons</button>'); a.querySelector('.back').onclick = () => { openL(-1); toTop(); }; }
+      nb.innerHTML = (i < C.length-1 ? '<button class="btn">'+(i === C.length-2 ? 'Terminer le cours →' : 'Leçon suivante →')+'</button>' : '<button class="btn ghost">Revenir à la liste</button>');
+      nb.querySelector('button').onclick = () => { done.add(a.dataset.l); store.set('cours-done', [...done].join(',')); list(); openL(i < C.length-1 ? i+1 : -1); toTop(); };
+    }
+  };
+  document.querySelectorAll('#cours .qz').forEach(q => q.querySelectorAll('button').forEach(b => b.onclick = () => { q.querySelectorAll('button').forEach(x => x.classList.remove('ok','no')); b.classList.add(b.hasAttribute('data-ok') ? 'ok' : 'no'); q.querySelector('.fb').textContent = (b.hasAttribute('data-ok') ? '✓ ' : '✗ ') + b.dataset.fb; }));
+  document.querySelectorAll('#cours .ct').forEach(t => { t.value = store.get('cours-'+t.dataset.k); t.oninput = () => store.set('cours-'+t.dataset.k, t.value); });
+  list(); openL(-1);
+  document.querySelector('nav button[data-v="cours"]').addEventListener('click', () => openL(-1));
+}
+const btns = [...document.querySelectorAll('nav button')];
+function show(v){
+  const md = /^documents(?:-(\d+))?$/.exec(v);
+  if (md) {
+    const x = EX[+md[1]] ? +md[1] : days[d].ex, src = $('#dossier .exd[data-ex="'+x+'"]');
+    $('#documents').innerHTML = src.innerHTML;
+    $('#documents').querySelectorAll('details').forEach(e => e.setAttribute('open',''));
+    v = 'documents';
+  }
+  if (!document.getElementById(v)) v = 'jour';
+  document.body.classList.toggle('docmode', v === 'documents');
+  $('#docback').hidden = !(inM && v === 'documents');
+  for (const b of btns) { b.setAttribute('aria-selected', b.dataset.v === v); if (b.dataset.v === v) { const w = b.parentNode; w.scrollLeft += b.getBoundingClientRect().left - w.getBoundingClientRect().left - (w.clientWidth - b.offsetWidth)/2; } }
+  for (const s of document.querySelectorAll('.view')) s.classList.toggle('on', s.id === v);
+  if (inM) { try { const h = '#atelier-'+(md ? 'documents'+(md[1]?'-'+md[1]:'') : v); if (parent.location.hash !== h) parent.history.replaceState(null, '', h); } catch(e){} }
+}
+for (const b of btns) b.addEventListener('click', () => { location.hash = b.dataset.v; show(b.dataset.v); if (b.dataset.v==='jour' && step>=0) home(); toTop(); });
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+home();
+show(location.hash.slice(1));
+async function copyTxt(txt){
+  try { await navigator.clipboard.writeText(txt); return true; } catch(e){}
+  const t = document.createElement('textarea'); t.value = txt; t.setAttribute('readonly',''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(t); t.select(); t.setSelectionRange(0, txt.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch(e){}
+  t.remove(); return ok;
+}
+const myKeys = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('ad-') && localStorage.getItem(k)) o[k.slice(3)] = localStorage.getItem(k); } } catch(e){} return o; };
+if (inM) {
+  document.body.classList.add('inm');
+  let back = '';
+  document.addEventListener('click', e => {
+    const l = e.target.closest && e.target.closest('a[target=_blank]'); if (!l) return;
+    const m = /#atelier-(documents-\d+)$/.exec(l.href); if (!m) return;
+    e.preventDefault();
+    try { back = parent.location.hash; parent.location.hash = 'atelier-'+m[1]; } catch(x) { location.hash = m[1]; }
+  }, true);
+  $('#docback').onclick = () => { try { parent.location.hash = back && back.indexOf('#atelier-documents') !== 0 ? back : '#atelier-jour'; back = ''; } catch(x) { location.hash = 'jour'; } };
+  document.querySelectorAll('a.ext').forEach(a => a.textContent = 'Afficher les documents en plein écran');
+  $('#imp').hidden = false;
+  try { const pr = parent.document.documentElement, me = document.documentElement, sync = () => { const t = pr.getAttribute('data-theme'); if (t) me.setAttribute('data-theme', t); else me.removeAttribute('data-theme'); }; sync(); const moTheme = new MutationObserver(sync); moTheme.observe(pr, {attributes:true, attributeFilter:['data-theme']}); } catch(e){}
+  $('#impb').onclick = () => {
+    let o; try { o = JSON.parse($('#impt').value.trim().replace(/^[^{]*/, '')); } catch(e) { $('#impm').textContent = 'Texte non reconnu : recopie-le en entier depuis l\'ancien atelier.'; return; }
+    let n = 0;
+    for (const k in o) { if (typeof o[k] !== 'string') continue; const cur = store.get(k); if (!cur || o[k].length > cur.length) { store.set(k, o[k]); n++; } }
+    $('#impm').textContent = n ? n+' brouillon'+(n>1?'s':'')+' récupéré'+(n>1?'s':'')+'.' : 'Rien de nouveau : tes brouillons sont déjà là.';
+    $('#impt').value = ''; if (step >= 0) openStep(step);
+  };
+} else {
+  $('#moved').hidden = false;
+  $('#exp').onclick = async () => {
+    const o = myKeys(), n = Object.keys(o).length;
+    if (!n) { $('#expm').textContent = 'Aucun brouillon enregistré ici.'; return; }
+    const ok = await copyTxt('Brouillons atelier '+JSON.stringify(o));
+    $('#expm').textContent = ok ? n+' brouillons copiés. Colle-les dans Méridiens.' : 'La copie a échoué.';
+  };
+}
+}
+</script>
+</body>
+</html>

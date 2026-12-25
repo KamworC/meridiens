@@ -1247,7 +1247,7 @@ const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const key=v=>v.id.replace(/[^A-Za-z0-9]/g,'-');
 const seen=()=>S.get('meridiens-videos',{});
 /* Lecteur intégré : possible seulement hors de claude.ai (là-bas les cadres d'autres sites sont bloqués). */
-const EMB=!!window.MER_HORS;
+const EMB=!!window.MER_HORS,NEW='https://kamworc.github.io/meridiens/';
 const css=`
 .vd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:18px}
 .vd-card{display:flex;flex-direction:column;background:var(--soft);border-radius:16px;overflow:hidden;color:var(--ink);text-decoration:none}
@@ -1301,7 +1301,7 @@ function listPage(){
  const nv=V.filter(v=>SN[v.id]&&SN[v.id].vu).length;
  view().innerHTML=`<div class="x-wrap"><p class="meta"><b>Écouter</b> · ${V.length} vidéos · ${nv} vue${nv>1?'s':''}</p><h1>Vidéos</h1>
  <p class="x-intro">Uniquement des documentaires, des enquêtes et des archives, sur des chaînes officielles : Le Dessous des cartes, ARTE, l'INA, Le Monde. Pour chaque vidéo : ce qui est dit, les moments clés et quelques questions.</p>
- ${EMB?'<p class="vd-tip">Les vidéos se lisent ici, avec les moments clés et tes notes à côté. La lecture reprend là où tu t\'es arrêté.</p>':`<p class="vd-tip"><b>Garder la vidéo sous les yeux ici :</b> dans Chrome, ouvre la vidéo, fais deux clics droits de suite dessus, puis choisis « Picture-in-picture » (« Image dans l'image »). Elle flotte par-dessus Méridiens pendant que tu prends tes notes.</p>`}
+ ${EMB?'<p class="vd-tip">Les vidéos se lisent ici, avec les moments clés et tes notes à côté. La lecture reprend là où tu t\'es arrêté.</p>':`<p class="vd-tip"><b>Le lecteur intégré est sur <a href="${NEW}#videos" target="_blank" rel="noopener">le nouveau Méridiens</a>.</b> Même site, avec la vidéo, les moments clés et tes notes sur la même page. Pour y emmener tes scores et tes notes : <a href="#transfert">transférer ma progression</a>.</p>`}
  <div class="x-chips" role="group" aria-label="Filtrer">${[['all','Toutes'],['b','Fiches bleues · DGFiP'],['j','Fiches jaunes · douanes']].map(o=>`<button class="x-chip" data-f="${o[0]}" aria-pressed="${flt===o[0]}">${o[1]}</button>`).join('')}</div>
  <div class="vd-grid">${L.map(([v,i])=>`<a class="vd-card" href="#video-${key(v)}"><div class="vd-pos" style="${pal(i)}">${EMB?`<img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`:''}<span class="pl" aria-hidden="true"></span><b>${esc(v.type)} · ${esc(v.duree)}</b>${SN[v.id]&&SN[v.id].vu?'<span class="ok">✓ Vue</span>':''}</div><div class="tx"><span class="t">${esc(v.titre)}</span><span class="m">${esc(v.chaine)} · ${v.refs.map(r=>esc(refLab(r))).join(', ')}</span></div></a>`).join('')}</div></div>`;
  oldNotes();
@@ -1350,7 +1350,7 @@ function onePage(k){
  ${EMB?`<div class="vd-live"><div class="vd-stick"><div class="vd-stage" id="vdstage"><div id="vdplayer"></div></div></div>
  <aside class="vd-side"><h2>Moments clés</h2><ul class="vd-mom">${v.moments.map(m=>`<li><button data-t="${m[0]}"><span class="tm">${mmss(m[0])}</span><span>${esc(m[1])}</span></button></li>`).join('')}</ul>
  <h2>Mes notes</h2><button class="x-btn alt" id="vdstamp">＋ Noter à 0:00</button><textarea class="vd-note" id="vdnote" placeholder="Écris pendant que la vidéo tourne…">${esc(localStorage.getItem(nk)||'')}</textarea></aside>`:`
- <a class="vd-hero" href="${yt(v.id)}" target="_blank" rel="noopener"><div class="vd-pos" style="${pal(i)}"><span class="pl" aria-hidden="true"></span><b>▶ Regarder sur YouTube</b></div></a>`}
+ <a class="vd-hero" href="${NEW}#video-${key(v)}" target="_blank" rel="noopener"><div class="vd-pos" style="${pal(i)}"><span class="pl" aria-hidden="true"></span><b>▶ Regarder dans le nouveau Méridiens</b></div></a>`}
  <div class="vd-sec"><h2 style="margin-top:24px">Ce qui est dit</h2><p style="font-size:17px;line-height:1.6">${esc(v.resume)}</p>
  ${v.citation?`<p class="vd-cit">${esc(v.citation)}</p>`:''}
  ${v.attention?`<div class="vd-att"><b>Attention :</b> ${esc(v.attention)}</div>`:''}

@@ -59,6 +59,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;outlin
 #night{position:absolute;top:0;left:0;right:0;bottom:0;background:#000;z-index:50;width:100%}
 #night span{position:absolute;color:#2c2c2c;font-size:1.3vw}
 #toast{position:absolute;left:50%;transform:translateX(-50%);top:5vh;background:#fff;color:#07141d;border-radius:4vw;padding:1.3vh 2vw;font-weight:600;z-index:40}
+/* ouverture (intro.js) ; si le script ne se charge pas, elle disparaît seule */
+#intro{position:absolute;top:0;left:0;right:0;bottom:0;background:#0a2534;z-index:60;animation:ifin 0s linear 9s forwards}
+@keyframes ifin{to{visibility:hidden}}
+#iglobe{position:absolute;left:50%;top:30vh;width:40vh;height:40vh;margin-left:-20vh;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+#iglobe canvas{width:100%;height:100%;display:block}
+#iglobe.va{transform:translate3d(-36vh,0,0)}
+#imot{position:absolute;left:50%;top:39vh;margin-left:-15vh;line-height:22vh;font-size:15vh;font-weight:800;letter-spacing:-.02em;opacity:0;transform:translate3d(-9vh,0,0);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s;will-change:transform,opacity}
+#imot.va{opacity:1;transform:none}
 </style>
 </head>
 <body>
@@ -74,8 +82,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;outlin
 </div>
 <button id="night" class="hide" aria-label="Rallumer l'écran"><span></span></button>
 <div id="toast" class="hide"></div>
+<div id="intro"><div id="iglobe"><canvas></canvas></div><p id="imot">Méridiens</p></div>
 <audio id="audio" preload="none"></audio>
 <script src="data.js"></script>
 <script src="tv.js"></script>
+<script src="intro.js" onerror="document.getElementById('intro').style.display='none'"></script>
 </body>
 </html>

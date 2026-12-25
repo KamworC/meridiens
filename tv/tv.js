@@ -179,7 +179,8 @@ function bar(stay){
  clearTimeout(hideT);if(cur.k==='v'&&!stay)hideT=setTimeout(function(){if(cur&&cur.k==='v'&&playing()){barre=false;$('play').classList.remove('bar')}},6000)}
 $('bPlay').onclick=toggle;$('bBack').onclick=function(){seek(-15)};$('bFwd').onclick=function(){seek(30)};$('bNext').onclick=function(){next(false)};
 $('bDark').onclick=function(){night('')};$('bHome').onclick=function(){back()};$('night').onclick=wake;
-function back(){if(location.hash==='#lecture')history.back();else leave()}
+/* si le retour en arrière du navigateur ne répond pas, on quitte la lecture quand même */
+function back(){if(location.hash!=='#lecture'){leave();return}var x=cur;history.back();setTimeout(function(){if(cur&&cur===x&&location.hash==='#lecture'){history.replaceState(null,'',location.pathname);leave()}},600)}
 function leave(){save();stopAll();cur=null;home()}
 window.addEventListener('popstate',function(){if(nuit)jour();if(cur||VU.play)leave()});
 window.addEventListener('pagehide',save);

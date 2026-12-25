@@ -1,7 +1,8 @@
-2579553a51086f42b304b8ebfd33c1941f2477dc 6417 tv/index.html
-50257125495fe0adab94a08d9d76ef93e41bf689 18847 tv/tv.js
+8f305255ff912f0c3ef00dd128c963aa1c398ef3 6918 tv/index.html
+00a32932b7acacf34c1f6bebd39ab76446884a8f 19652 tv/tv.js
 ad2fe30c7c132eacab198c20da9e29f9c8e10efc 24754 tv/data.js
 e61941dffb4966bc6584e958509c1d3a7c613e54 55617 tv/intro.js
+0aff392e62bc18cd209699003999972f38d9d60a 7732 tv/images.js
 cac544ef0234704db79e7a1a1de512955e0ffbe6 35231 lyrics/episode-1-demondialisation-v2.js
 b8d1a7eaaa3d29d46959f26fd057d149fd42c052 28049 lyrics/episode-2-detroits.js
 bd85feb54264db73f31e9a18f4409b9f1cb5eba8 19035 lyrics/episode-3-gnl.js

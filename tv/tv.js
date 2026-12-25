@@ -61,9 +61,15 @@ function card(o,x,i,vt){
  var b=el('button','card');b.style.backgroundColor=PAL[i%PAL.length];b.o=o;b.i=i;
  if(x.e)b.appendChild(el('span','e',x.e));b.appendChild(el('span','t',x.titre));if(x.duree)b.appendChild(el('span','d',x.duree));
  b.setAttribute('aria-label',x.titre);jauge(b,x,vt);return b}
+/* Vidéos : vignette de YouTube. Podcasts et modes du soir : photo de Wikimedia Commons (adresses et crédits dans images.js). */
+var IMG=null;
 function image(b,x){
- b.im=true;var im=new Image();im.onload=function(){if(im.naturalWidth>200){im.alt='';b.insertBefore(im,b.firstChild);b.classList.add('pic')}};
+ var im=new Image();im.alt='';b.im=true;
+ if(x.k!=='v'){var v=IMG[cle(x)];if(v[2])im.style.objectPosition=v[2];im.onload=function(){b.insertBefore(im,b.firstChild);b.classList.add('ill')};im.src=v[0];return}
+ im.onload=function(){if(im.naturalWidth>200){b.insertBefore(im,b.firstChild);b.classList.add('pic')}};
  im.src='https://i.ytimg.com/vi/'+x.id+'/mqdefault.jpg'}
+function cle(x){return x.k==='m'?x.img:x.n}
+function images(){var c=document.createElement('script');c.src='images.js';c.onload=function(){IMG=window.MER_IMG||null;if(sr>=0&&!cur)montre(sr,si);if(cur)illustre(cur)};document.head.appendChild(c)}
 function rangee(k,t,vt){
  var L=lists[k];if(!L.length)return null;var o={k:k,L:L,d:el('div','row'),l:el('div','line'),c:[],x:0,w:Math.max(0,L.length*CW+6.8-100),vis:true};
  o.d.setAttribute('data-l',k);o.d.appendChild(el('h2','',t));
@@ -74,8 +80,8 @@ function montre(r,i){
  if(haut!==r){haut=r;$('rows').style.transform='translate3d(0,'+px(-r*LH)+',0)';
   for(j=0;j<RG.length;j++){var v=j>=r&&j<r+3;if(RG[j].vis!==v){RG[j].vis=v;RG[j].d.style.visibility=v?'':'hidden'}}}
  if(o.x!==x){o.x=x;o.l.style.transform='translate3d('+px(-x)+',0,0)'}
- for(j=r;j<r+3&&j<RG.length;j++)if(RG[j].k==='videos'||RG[j].k==='suite')vignettes(RG[j])}
-function vignettes(o){var a=Math.max(0,Math.floor(o.x/CW)-1),z=Math.min(o.L.length,a+8);for(;a<z;a++)if(o.L[a].k==='v'&&!o.c[a].im)image(o.c[a],o.L[a])}
+ for(j=r;j<r+3&&j<RG.length;j++)vignettes(RG[j])}
+function vignettes(o){var a=Math.max(0,Math.floor(o.x/CW)-1),z=Math.min(o.L.length,a+8);for(;a<z;a++)if(!o.c[a].im&&(o.L[a].k==='v'||IMG&&IMG[cle(o.L[a])]))image(o.c[a],o.L[a])}
 /* Le texte du haut attend la fin d'un déplacement rapide. */
 var ht,hq=0;function hero(x){
  clearTimeout(ht);function f(){txt('hk',x.sur);txt('ht',x.titre);txt('hd',x.txt)}
@@ -87,9 +93,9 @@ $('rows').addEventListener('focus',function(e){var b=carte(e);if(!b)return;var r
 $('rows').addEventListener('mousemove',function(e){var z=e.clientX+','+e.clientY,b;if(z===mxy)return;var un=!mxy;mxy=z;if(un)return;b=carte(e);if(b&&document.activeElement!==b)sel(RG.indexOf(b.o),b.i)});
 $('rows').addEventListener('click',function(e){var b=carte(e);if(b){last=[b.o.k,b.i];start(b.o.L[b.i],b.i,b.o.k)}});
 var MODES=[
- {k:'m',e:'🌙',titre:'S\'endormir avec l\'histoire',sur:'Pour la nuit',txt:'Les podcasts d\'histoire à la suite, écran noir, arrêt automatique au bout de 45 minutes.',liste:'qrc',min:45,dark:true},
- {k:'m',e:'🌍',titre:'S\'endormir avec la géographie',sur:'Pour la nuit',txt:'Les grands thèmes à la suite, écran noir, arrêt automatique au bout de 45 minutes.',liste:'themes',min:45,dark:true},
- {k:'m',e:'🎬',titre:'Soirée documentaires',sur:'Pour la nuit',txt:'Les documentaires à la suite, arrêt automatique au bout de 60 minutes.',liste:'videos',min:60}
+ {k:'m',img:'nuit',e:'🌙',titre:'S\'endormir avec l\'histoire',sur:'Pour la nuit',txt:'Les podcasts d\'histoire à la suite, écran noir, arrêt automatique au bout de 45 minutes.',liste:'qrc',min:45,dark:true},
+ {k:'m',img:'terre',e:'🌍',titre:'S\'endormir avec la géographie',sur:'Pour la nuit',txt:'Les grands thèmes à la suite, écran noir, arrêt automatique au bout de 45 minutes.',liste:'themes',min:45,dark:true},
+ {k:'m',img:'cinema',e:'🎬',titre:'Soirée documentaires',sur:'Pour la nuit',txt:'Les documentaires à la suite, arrêt automatique au bout de 60 minutes.',liste:'videos',min:60}
 ];
 function reprise(vt){
  lists.suite=D.videos.concat(D.qrc,D.themes,D.hs).filter(function(x){return pos(x,vt)>20});
@@ -126,7 +132,9 @@ function go(i){
  if(!was)history.pushState({p:1},'',location.pathname+'#lecture');
  bar();if(x.k==='a')audio(x);else video(x);if(!nuit)foc($('bPlay'));sauve=Date.now();tick();
 }
+function illustre(x){var v=x.k==='a'&&IMG&&IMG[x.n];show('ill',!!v);if(v){var m=$('ill').firstChild;m.style.objectPosition=v[2]||'';m.src=v[0].replace('/330px-','/500px-');txt('icr',v[1])}}
 function audio(x){
+ illustre(x);
  txt('ak',x.sur);txt('at',x.titre);lines=null;li=-1;for(var j=0;j<3;j++)ligne(j,'');
  A.src='../'+x.audio;var p=pos(x);A.onloadedmetadata=function(){if(p>5&&p<A.duration-20)A.currentTime=p};
  var r=A.play();if(r&&r['catch'])r['catch'](function(){txt('bPlay','Lecture')});
@@ -228,5 +236,5 @@ document.addEventListener('keydown',function(e){
 document.addEventListener('mousemove',function(){if(cur&&!barre)bar()});
 if(location.hash)history.replaceState(null,'',location.pathname);
 $('opts').addEventListener('focus',function(){sr=-1},true);
-label();lab2();home();
+label();lab2();home();setTimeout(images,50);
 })();

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méridiens TV</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#07141d;color:#f3f6f8;font-family:Inter,Arial,sans-serif;font-size:1.25vw}
+h1,h2,.t{font-family:"Plus Jakarta Sans",Arial,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;outline:none}
+.hide{display:none!important}
+/* accueil */
+#home{position:absolute;top:0;left:0;right:0;bottom:0}
+#hero{position:absolute;top:0;left:0;right:0;height:42vh;padding:4.5vh 4vw 0;background:linear-gradient(120deg,#0b3954,#07141d 75%)}
+#brand{font:800 1.7vw "Plus Jakarta Sans",Arial,sans-serif;color:#ff7a5c}
+#hk{margin-top:4vh;color:#9fb6c4;font-size:1.25vw}
+#ht{font-size:3.3vw;line-height:1.12;font-weight:800;max-width:72vw;margin-top:.8vh;max-height:15vh;overflow:hidden}
+#hd{margin-top:1.4vh;max-width:62vw;font-size:1.35vw;line-height:1.45;color:#d5e0e7;max-height:5.87vw;overflow:hidden}
+#opts{position:absolute;top:4vh;right:4vw}
+.pill{padding:1.1vh 1.4vw;border-radius:5vw;background:rgba(255,255,255,.1);margin-left:.8vw;border:.2vw solid transparent;font-weight:600;font-size:1.15vw}
+.pill:focus{background:#fff;color:#07141d;border-color:#ff7a5c}
+#rows{position:absolute;top:42vh;left:0;right:0;bottom:0;overflow:hidden}
+.row{padding:1.6vh 0 1.4vh}
+.row h2{font-size:1.5vw;font-weight:800;margin:0 4vw 1vh}
+.line{white-space:nowrap;overflow:hidden;padding:1.2vh 4vw}
+.card{display:inline-block;vertical-align:top;width:19.5vw;height:11vw;margin-right:1.2vw;border-radius:.9vw;position:relative;overflow:hidden;text-align:left;white-space:normal;border:.28vw solid transparent;background:#12303f;transition:transform .15s}
+.card:focus{border-color:#fff;transform:scale(1.06);z-index:2}
+.card img{position:absolute;top:-17%;left:0;width:100%;height:134%;object-fit:cover}
+.card .sh{position:absolute;left:0;right:0;bottom:0;top:0;background:linear-gradient(rgba(0,0,0,.05) 30%,rgba(0,0,0,.82))}
+.card .t{position:absolute;left:1vw;right:1vw;bottom:1vw;font-weight:800;font-size:1.25vw;line-height:1.2}
+.card .d{position:absolute;top:.8vw;right:.8vw;background:rgba(0,0,0,.6);border-radius:1vw;padding:.25vw .7vw;font-size:.95vw;font-weight:600}
+.card .e{position:absolute;top:.7vw;left:1vw;font-size:2.4vw}
+.card .p{position:absolute;left:0;bottom:0;height:.45vw;background:#ff5b3a}
+/* lecteurs */
+#play{position:absolute;top:0;left:0;right:0;bottom:0;background:#000}
+#stage{position:absolute;top:0;left:0;right:0;bottom:0}
+.bar #stage{bottom:19vh}
+#stage iframe{width:100%;height:100%;border:0;display:block}
+#aud{position:absolute;top:0;left:0;right:0;bottom:19vh;padding:9vh 9vw 0;background:linear-gradient(150deg,#0b3954,#07141d 80%)}
+#ak{color:#9fb6c4;font-size:1.3vw}
+#at{font-size:2.6vw;font-weight:800;margin-top:1vh;line-height:1.15}
+#ly{margin-top:7vh;font:600 2.7vw/1.35 "Plus Jakarta Sans",Arial,sans-serif;max-width:82vw}
+#ly p{color:rgba(255,255,255,.32);margin-bottom:2vh}
+#ly p.on{color:#fff}
+#ctl{position:absolute;left:0;right:0;bottom:0;height:19vh;background:#07141d;padding:2vh 4vw 0}
+#play:not(.bar) #ctl{display:none}
+#prog{height:.7vh;background:rgba(255,255,255,.18);border-radius:1vh;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:#ff5b3a}
+#tm{display:flex;justify-content:space-between;color:#9fb6c4;font-size:1.1vw;margin:.8vh 0 1.2vh}
+#btns .pill{margin:0 .8vw 0 0}
+#fail{position:absolute;top:38vh;left:0;right:0;text-align:center;font-size:1.8vw}
+/* nuit */
+#night{position:absolute;top:0;left:0;right:0;bottom:0;background:#000;z-index:50;width:100%}
+#night span{position:absolute;color:#2c2c2c;font-size:1.3vw}
+#toast{position:absolute;left:50%;transform:translateX(-50%);top:5vh;background:#fff;color:#07141d;border-radius:4vw;padding:1.3vh 2vw;font-weight:600;z-index:40}
+</style>
+</head>
+<body>
+<div id="home">
+ <div id="hero"><p id="brand">Méridiens TV</p><div id="opts"><button class="pill" id="oTimer"></button><button class="pill" id="oNext"></button></div><p id="hk"></p><h1 id="ht"></h1><p id="hd"></p></div>
+ <div id="rows"></div>
+</div>
+<div id="play" class="hide bar">
+ <div id="stage"></div>
+ <div id="aud"><p id="ak"></p><h1 id="at"></h1><div id="ly"></div></div>
+ <div id="ctl"><div id="prog"><i></i></div><div id="tm"><span id="t1">0:00</span><span id="t2"></span><span id="t3"></span></div>
+ <div id="btns"><button class="pill" id="bPlay">Pause</button><button class="pill" id="bBack">− 15 s</button><button class="pill" id="bFwd">+ 30 s</button><button class="pill" id="bNext">Suivant</button><button class="pill" id="bTimer"></button><button class="pill" id="bDark">Écran noir</button><button class="pill" id="bHome">Accueil</button></div></div>
+</div>
+<button id="night" class="hide" aria-label="Rallumer l'écran"><span></span></button>
+<div id="toast" class="hide"></div>
+<audio id="audio" preload="none"></audio>
+<script src="data.js"></script>
+<script src="tv.js"></script>
+</body>
+</html>

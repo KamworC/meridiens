@@ -313,7 +313,8 @@ if(changed)dispatchEvent(new HashChangeEvent('hashchange'))}catch(e){}})();}}
 <a class="navl" id="nv-frise" href="#frise">Frise sans fin <small>nouveau</small></a>
 <p class="sgrp" style="--g:var(--c4)">Épreuves blanches</p>
 <a class="navl" id="nv-qrctrain" href="#qrc-train">QRC chronométrée <small>DGFiP</small></a>
-<a class="navl" id="nv-ep1" href="#ep1">Analyse de dossier <small>nouveau</small></a>
+<a class="navl" id="nv-ep2" href="#ep2">Épreuve 2 complète <small>nouveau</small></a>
+<a class="navl" id="nv-ep1" href="#ep1">Analyse de dossier <small>DGFiP</small></a>
 <a class="navl" id="nv-sujets" href="#sujets">Dissertation géo éco <small>douanes</small></a>
 </nav>
 </aside>
@@ -405,7 +406,7 @@ if(changed)dispatchEvent(new HashChangeEvent('hashchange'))}catch(e){}})();}}
 <script src="qcm.js?v=080a1ace"></script>
 <script src="exos-data.js?v=d208462f"></script>
 <script src="exos.js?v=784bff08"></script>
-<script src="plus.js?v=f15ea5f7"></script>
+<script src="plus.js?v=e173999b"></script>
 <script src="schemas.js?v=5db7e05a"></script>
 <script src="videos.js?v=5e9d5e8a"></script>
 <script src="pod.js?v=41751483"></script>
@@ -413,6 +414,8 @@ if(changed)dispatchEvent(new HashChangeEvent('hashchange'))}catch(e){}})();}}
 <script src="jeux-lieux.js?v=dce9eca3"></script>
 <script src="jeux.js?v=1573606d"></script>
 <script src="ep1.js?v=894e0f56"></script>
+<script src="ep2-data.js?v=9d01dc9f"></script>
+<script src="ep2.js?v=11142cc6"></script>
 <script src="lyrics.js?v=9e7047b7"></script>
 <script src="transfert.js?v=c8da3108"></script>
 <script>window.MER_POIDS={"audio/episode-1-demondialisation-v2.mp3":11984506,"audio/episode-2-detroits.mp3":9843938,"audio/episode-3-gnl.mp3":6457421,"audio/episode-4-inde-chine.mp3":7430197,"audio/episode-5-cables-migrations-v2.mp3":11095232,"audio/episode-6-ukraine.mp3":5971888,"audio/episode-7-chine-usa-taiwan.mp3":6500606,"audio/episode-8-proche-orient-v2.mp3":10019614,"audio/episode-9-sahel.mp3":7250531,"audio/hors-serie-1-ormuz-duo-v2.mp3":10152107,"audio/hors-serie-2-petits-colis.mp3":8744212,"audio/qrc-1-europe.mp3":3303638,"audio/qrc-10-puissances-1900.mp3":5491026,"audio/qrc-11-premiere-guerre.mp3":7121067,"audio/qrc-12-crise-1929.mp3":9591832,"audio/qrc-13-seconde-guerre-v2.mp3":10337681,"audio/qrc-14-vichy-liberation.mp3":6102292,"audio/qrc-15-decolonisation.mp3":7411339,"audio/qrc-16-trente-glorieuses.mp3":6075960,"audio/qrc-17-ve-republique.mp3":6801642,"audio/qrc-19-espace-economique.mp3":5851098,"audio/qrc-2-guerre-froide.mp3":2899889,"audio/qrc-20-territoires.mp3":9977609,"audio/qrc-21-transports.mp3":5406180,"audio/qrc-22-outre-mer.mp3":6160596,"audio/qrc-24-migrations.mp3":10352518,"audio/qrc-25-ukraine.mp3":6154954,"audio/qrc-3-totalitarismes.mp3":4822710,"audio/qrc-4-republique-1870-1905.mp3":8829893,"audio/qrc-5-urbanisation.mp3":3125900,"audio/qrc-6-industrialisation.mp3":3562250,"audio/qrc-7-bastille-waterloo-v2.mp3":10129746,"audio/qrc-8-republique-1792-1870.mp3":7875065,"audio/qrc-9-europe-nations.mp3":8402948}</script>
@@ -529,7 +532,7 @@ const G=[['g1','Écouter',[['#podcasts',ready.length,'Podcasts','Tous les épiso
 ['g2','Apprendre',[['#fiches',NF,'Fiches jaunes','Géo éco et géopolitique, pour les douanes.'],['#fiches-qrc',(window.FICHES_QRC||[]).length,'Fiches bleues','Histoire-géo pour les QRC de la DGFiP.'],['#schemas',(window.SCHEMAS||[]).length,'Schémas','Frises et dessins à retrouver de mémoire.'],['#definitions','Aa','Définitions','Le lexique de tes fiches et un quiz.']]],
 ['g3','S\'entraîner',[['#eclair','5 min','Révision éclair','Tout mélangé, sur tes points faibles.'],['#cartes',NC,'Cartes mémoire','Réciter, retourner, revoir au bon moment.'],['#qcm',NQ,'QCM','Trois niveaux, ton historique de scores.'],['#dates','10','Dates et chiffres','Retrouve la date ou le chiffre qui manque.'],['#chrono','5','Frise chronologique','Remets les événements dans l\'ordre.']]],
 ['g6','Jouer',[['#fil','∞','Le fil','Des faits et des questions à faire défiler.'],['#carte',window.MER_JEUX?window.MER_JEUX.carte():'','Carte muette','Détroits, ports, Europe, lieux d\'histoire.'],['#frise',window.MER_JEUX?window.MER_JEUX.evts():'','Frise sans fin','Place les événements un par un, trois erreurs maximum.']]],
-['g4','Épreuves blanches',[['#qrc-train',(window.QRC_Q||[]).length,'QRC chronométrée','20 lignes en 20 minutes.'],['#ep1',(window.MER_EP1?window.MER_EP1.count():'')||'','Analyse de dossier','Travaille tout de suite, sans tout lire.'],['#sujets',(window.SUJETS||[]).length,'Dissertation géo éco','Le plan en 45 minutes, puis les pistes.']]],
+['g4','Épreuves blanches',[['#ep2',window.MER_EP2?window.MER_EP2.n:'','Épreuve 2 DGFiP','30 QCM et 3 QRC en 2 heures, ou 10 questions à la fois.'],['#qrc-train',(window.QRC_Q||[]).length,'QRC chronométrée','20 lignes en 20 minutes.'],['#ep1',(window.MER_EP1?window.MER_EP1.count():'')||'','Analyse de dossier','Travaille tout de suite, sans tout lire.'],['#sujets',(window.SUJETS||[]).length,'Dissertation géo éco','Le plan en 45 minutes, puis les pistes.']]],
 ['g5','Mon suivi',[['#maitrise',((window.FICHES||[]).length+(window.FICHES_QRC||[]).length),'Carte de maîtrise','Chaque fiche en couleur, du fragile au maîtrisé.'],['#historique','∞','Mon historique','Tout ce que tu as fait, jour par jour.']]]];
 $('tiles').innerHTML=G.map(g=>`<section class="hgrp ${g[0]}"><h2>${g[1]}</h2><div class="tiles">${g[2].map(t=>`<a class="tile" href="${t[0]}"><span class="k">${t[1]}</span><span class="t">${t[2]}</span><span class="c">${t[3]}</span><span class="go">Ouvrir →</span></a>`).join('')}</div></section>`).join('');
 }
@@ -560,7 +563,7 @@ $('side').addEventListener('click',e=>{if(e.target.closest('a'))closeSide()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('side').classList.contains('open')){closeSide();$('menubtn').focus()}});
 
 {const I={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',jour:'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',podcasts:'M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zM17 14h3v6h-3z',hs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z',pq:'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',fiches:'M4 6h16v12H4zM4 10h16M8 14h5',qrc:'M5 4h10l4 4v12H5zM15 4v4h4M8 12h8M8 16h6',defs:'M4 19l5-14h2l5 14M6.5 13h7M17 9h4M19 7v4',cartes:'M7 4h12v14H7zM4 7v13h12',qcm:'M4 5h4v4H4zM4 15h4v4H4zM11 7h9M11 17h9M5 6.8l1 1 2-2',trous:'M4 7h16M4 12h6M14 12h6M4 17h16M10 12h4',chrono:'M3 12h18M7 9v6M12 9v6M17 9v6',fil:'M7 3h10v18H7zM10 9l4 3-4 3z',carte:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',frise:'M6 3v18M6 7h12M6 12h8M6 17h11',qrctrain:'M12 8v5l3 2M9 2h6M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',atelier:'M4 4h10v16H4zM14 8h6v12h-6M7 8h4M7 12h4M7 16h4',sujets:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4'};
-I.ep1=I.atelier;const GR={ep1:'--c4',eclair:'--c3',podcasts:'--c1',fiches:'--c2',qrc:'--c2',defs:'--c2',cartes:'--c3',qcm:'--c3',trous:'--c3',chrono:'--c3',fil:'--c5',carte:'--c5',frise:'--c5',qrctrain:'--c4',atelier:'--c4',sujets:'--c4'};
+I.ep1=I.atelier;I.ep2='M9 3h6v4H9zM7 5H5v16h14V5h-2M8 12l1.5 1.5L12 11M8 17.5h8M14.5 12.5H16';const GR={ep2:'--c4',ep1:'--c4',eclair:'--c3',podcasts:'--c1',fiches:'--c2',qrc:'--c2',defs:'--c2',cartes:'--c3',qcm:'--c3',trous:'--c3',chrono:'--c3',fil:'--c5',carte:'--c5',frise:'--c5',qrctrain:'--c4',atelier:'--c4',sujets:'--c4'};
 document.querySelectorAll('.side .navl').forEach(a=>{const k=a.id.slice(3);if(GR[k])a.style.setProperty('--g','var('+GR[k]+')');else a.style.setProperty('--g','#ffb4a3');if(I[k])a.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[k]}"/></svg>`)})}
 window.MER_POD={EPS,stat,lab,href,isDone,cur:()=>ep,joue:n=>{if(ep&&ep.n===n){toggle();return}const t=document.title;show(n);document.title=t;toggle();updMini()}};
 window.addEventListener('hashchange',route);route();

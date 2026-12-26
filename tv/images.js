@@ -183,5 +183,30 @@ window.MER_IMG={
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Movie_Projector.png/330px-Movie_Projector.png",
 "Image : CC0, Wikimedia Commons",
 ""
+],
+"226": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Euro_coins_and_banknotes_(cropped).jpg/330px-Euro_coins_and_banknotes_(cropped).jpg",
+"Image : Avij, domaine public, Wikimedia Commons",
+""
+],
+"227": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg/330px-West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg",
+"Image : photographe inconnu, reproduction Lear 21, CC BY-SA 3.0, Wikimedia Commons",
+""
+],
+"228": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Cit%C3%A9_pablo_picasso_nanterre.jpg/330px-Cit%C3%A9_pablo_picasso_nanterre.jpg",
+"Image : Lyo92i, domaine public, Wikimedia Commons",
+""
+],
+"218": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/2018-06-07_Newborn_baby_feet_%26_mother.jpg/330px-2018-06-07_Newborn_baby_feet_%26_mother.jpg",
+"Image : Sergio Santos, CC BY 2.0, Wikimedia Commons",
+""
+],
+"223": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Crue_Seine_entre_Ponts_Bir_Hakeim_Rouelle_Paris_1.jpg/330px-Crue_Seine_entre_Ponts_Bir_Hakeim_Rouelle_Paris_1.jpg",
+"Image : Chabe01, CC BY-SA 4.0, Wikimedia Commons",
+""
 ]
 };

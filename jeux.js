@@ -473,10 +473,11 @@ function joueC(box,n){clearTimeout(pre);const g=new Set([n,n+1].map(j=>L.C[j]&&L
  const c=L.C[n];if(navigator.onLine===false){if(c.ty==='court'&&box.children[n].querySelector('.ct-v'))panne({el:box.children[n]},'Pas de connexion : la vidéo attendra. Glisse pour continuer.');return}
  if(c.ty==='court')charge(box.children[n],c,true);
  pre=setTimeout(()=>{const d=L&&L.C[n+1],v=box.children[n+1];if(L&&L.i===n&&d&&d.ty==='court'&&v&&v.firstChild&&!cs().d)charge(v,d,false)},1400)}
+const demande=t=>{if(!t.yt&&t.joue&&t.veut&&(t.ds||!t.muet)&&t.vm&&!t.dem){t.dem=1;dis(t,'unMute');secours(t,1500)}};
 function etatC(t,e){const V=t.el.querySelector('.ct-v');
  if(e===1){t.joue=true;t.a1=1;clearTimeout(t.att2);const m=t.el.querySelector('.ct-m');if(m)m.remove();if(!t.veut){dis(t,'pause');return}V.classList.add('on');if(t.ds&&!t.vm){t.ds=false;t.muet=false;touche(t)}
   /* lancé avec le son mais le lecteur se dit muet : on le demande une fois */
-  else if(!t.yt&&(t.ds||!t.muet)&&t.vm&&!t.dem){t.dem=1;dis(t,'unMute');secours(t,1500)}bouton(t)}
+  else demande(t);bouton(t)}
  else if(e===2||e===-1){t.joue=false}
  else if(e===0){t.joue=false;if(t.veut){if(t.yt)dis(t,'seekTo',t.c.v.a);dis(t,'play')}}}
 const avance=(t,x)=>{const i=t.el.querySelector('.ct-p i');if(i)i.style.transform='scaleX('+Math.max(0,Math.min(1,x))+')'};
@@ -485,7 +486,7 @@ addEventListener('message',e=>{if(!CT)return;const tk=e.origin==='https://www.ti
  if(tk){if(!d||!d['x-tiktok-player'])return;const v=d.value;
   if(d.type==='onPlayerReady'){t.pret=true;t.el.querySelector('.ct-v').classList.add('on');if(t.veut&&!t.aut)dis(t,'play')}
   else if(d.type==='onStateChange')etatC(t,v);
-  else if(d.type==='onMute'){t.vm=!!v;if(!v&&t.joue&&(t.ds||t.muet)){t.ds=false;t.muet=false;touche(t);bouton(t)}}
+  else if(d.type==='onMute'){t.vm=!!v;if(!v&&t.joue&&(t.ds||t.muet)){t.ds=false;t.muet=false;touche(t);bouton(t)}else if(v)demande(t)}/* selon les vidéos, « muet » arrive avant ou après « lecture » */
   else if(d.type==='onCurrentTime'&&v)avance(t,v.currentTime/(v.duration||t.c.v.d));
   else if(d.type==='onPlayerError'||d.type==='onError'){const k=v&&(v.errorCode||v.code)||v;if(+k===3002){if(!t.muet&&!t.ds){t.muet=true;dis(t,'mute');dis(t,'play');bouton(t)}}else if(t.veut)panne(t,'Cette vidéo n\'est plus disponible. Glisse pour continuer.')}
   return}

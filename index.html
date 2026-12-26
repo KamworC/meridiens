@@ -177,7 +177,7 @@ a.tile:hover .t{text-decoration:underline}a.tile:focus-visible{outline:2px solid
 @media(max-width:640px){.band .tag{display:none}}
 .atdocs .side,.atdocs .scrim{display:none!important}
 /* === patte graphique 2 (20/12) : océan, corail, couleurs par rubrique === */
-:root{--bg:light-dark(#ffffff,#0e1821);--ink:light-dark(#122230,#e9f0f5);--muted:light-dark(#5a6b79,#9fb2c1);--line:light-dark(#e2e8ee,#24384a);--soft:light-dark(#f1f5f9,#15232f);--red:light-dark(#e5452b,#ff7a5c);--wave:light-dark(#cdd8e1,#35506a);--sea:light-dark(#0c3a52,#0a2433);--c1:#ff6b4a;--c2:#3b82f6;--c3:#8b5cf6;--c4:#ec4899}
+:root{--bg:light-dark(#ffffff,#0e1821);--ink:light-dark(#122230,#e9f0f5);--muted:light-dark(#5a6b79,#9fb2c1);--line:light-dark(#e2e8ee,#24384a);--soft:light-dark(#f1f5f9,#15232f);--red:light-dark(#e5452b,#ff7a5c);--wave:light-dark(#cdd8e1,#35506a);--sea:light-dark(#0c3a52,#0a2433);--c1:#ff6b4a;--c2:#3b82f6;--c3:#8b5cf6;--c4:#ec4899;--c5:#f59e0b}
 h1{font-weight:800;letter-spacing:-.025em}
 h2{font-weight:800;letter-spacing:-.015em}
 .side{background:var(--sea);border-right:0;color:#fff}
@@ -215,7 +215,7 @@ h2{font-weight:800;letter-spacing:-.015em}
 .tile .t{font-weight:800;font-size:20px}
 .tile .go{color:var(--g)}
 .tile:hover .t{text-decoration:none}
-.g1{--g:var(--c1)}.g2{--g:var(--c2)}.g3{--g:var(--c3)}.g4{--g:var(--c4)}.g5{--g:#22c55e}
+.g1{--g:var(--c1)}.g2{--g:var(--c2)}.g3{--g:var(--c3)}.g4{--g:var(--c4)}.g5{--g:#22c55e}.g6{--g:var(--c5)}
 .card{border-top:0;border-radius:18px;padding:18px;background:var(--soft)}
 .card .t{font-weight:800;font-size:21px}
 a.card:hover{box-shadow:0 10px 24px rgba(0,0,0,.08)}a.card:hover .t{text-decoration:none}
@@ -286,6 +286,10 @@ if(changed)dispatchEvent(new HashChangeEvent('hashchange'))}catch(e){}})();}}
 <a class="navl" id="nv-qcm" href="#qcm">QCM</a>
 <a class="navl" id="nv-trous" href="#dates">Dates et chiffres</a>
 <a class="navl" id="nv-chrono" href="#chrono">Frise chronologique</a>
+<p class="sgrp" style="--g:var(--c5)">Jouer</p>
+<a class="navl" id="nv-fil" href="#fil">Le fil <small>nouveau</small></a>
+<a class="navl" id="nv-carte" href="#carte">Carte muette <small>nouveau</small></a>
+<a class="navl" id="nv-frise" href="#frise">Frise sans fin <small>nouveau</small></a>
 <p class="sgrp" style="--g:var(--c4)">Épreuves blanches</p>
 <a class="navl" id="nv-qrctrain" href="#qrc-train">QRC chronométrée <small>DGFiP</small></a>
 <a class="navl" id="nv-ep1" href="#ep1">Analyse de dossier <small>nouveau</small></a>
@@ -384,6 +388,9 @@ if(changed)dispatchEvent(new HashChangeEvent('hashchange'))}catch(e){}})();}}
 <script src="schemas.js"></script>
 <script src="videos.js"></script>
 <script src="pod.js"></script>
+<script src="jeux-geo.js"></script>
+<script src="jeux-lieux.js"></script>
+<script src="jeux.js"></script>
 <script src="ep1.js"></script>
 <script src="lyrics.js"></script>
 <script src="transfert.js"></script>
@@ -492,6 +499,7 @@ const T=EPS.filter(x=>!x.hs&&!x.q),H=EPS.filter(x=>x.hs),Q=EPS.filter(x=>x.q),NF
 const G=[['g1','Écouter',[['#podcasts',ready.length,'Podcasts','Tous les épisodes, par époque et par thème.'],['#videos',(window.VIDEOS||[]).length,'Vidéos','Documentaires, reportages et archives.']]],
 ['g2','Apprendre',[['#fiches',NF,'Fiches jaunes','Géo éco et géopolitique, pour les douanes.'],['#fiches-qrc',(window.FICHES_QRC||[]).length,'Fiches bleues','Histoire-géo pour les QRC de la DGFiP.'],['#schemas',(window.SCHEMAS||[]).length,'Schémas','Frises et dessins à retrouver de mémoire.'],['#definitions','Aa','Définitions','Le lexique de tes fiches et un quiz.']]],
 ['g3','S\'entraîner',[['#eclair','5 min','Révision éclair','Tout mélangé, sur tes points faibles.'],['#cartes',NC,'Cartes mémoire','Réciter, retourner, revoir au bon moment.'],['#qcm',NQ,'QCM','Trois niveaux, ton historique de scores.'],['#dates','10','Dates et chiffres','Retrouve la date ou le chiffre qui manque.'],['#chrono','5','Frise chronologique','Remets les événements dans l\'ordre.']]],
+['g6','Jouer',[['#fil','∞','Le fil','Des faits et des questions à faire défiler.'],['#carte',window.MER_JEUX?window.MER_JEUX.carte():'','Carte muette','Détroits, ports, Europe, lieux d\'histoire.'],['#frise',window.MER_JEUX?window.MER_JEUX.evts():'','Frise sans fin','Place les événements un par un, trois erreurs maximum.']]],
 ['g4','Épreuves blanches',[['#qrc-train',(window.QRC_Q||[]).length,'QRC chronométrée','20 lignes en 20 minutes.'],['#ep1',(window.MER_EP1?window.MER_EP1.count():'')||'','Analyse de dossier','Travaille tout de suite, sans tout lire.'],['#sujets',(window.SUJETS||[]).length,'Dissertation géo éco','Le plan en 45 minutes, puis les pistes.']]],
 ['g5','Mon suivi',[['#maitrise',((window.FICHES||[]).length+(window.FICHES_QRC||[]).length),'Carte de maîtrise','Chaque fiche en couleur, du fragile au maîtrisé.'],['#historique','∞','Mon historique','Tout ce que tu as fait, jour par jour.']]]];
 $('tiles').innerHTML=G.map(g=>`<section class="hgrp ${g[0]}"><h2>${g[1]}</h2><div class="tiles">${g[2].map(t=>`<a class="tile" href="${t[0]}"><span class="k">${t[1]}</span><span class="t">${t[2]}</span><span class="c">${t[3]}</span><span class="go">Ouvrir →</span></a>`).join('')}</div></section>`).join('');
@@ -522,8 +530,8 @@ $('menubtn').addEventListener('click',openSide);$('sclose').addEventListener('cl
 $('side').addEventListener('click',e=>{if(e.target.closest('a'))closeSide()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('side').classList.contains('open')){closeSide();$('menubtn').focus()}});
 
-{const I={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',jour:'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',podcasts:'M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zM17 14h3v6h-3z',hs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z',pq:'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',fiches:'M4 6h16v12H4zM4 10h16M8 14h5',qrc:'M5 4h10l4 4v12H5zM15 4v4h4M8 12h8M8 16h6',defs:'M4 19l5-14h2l5 14M6.5 13h7M17 9h4M19 7v4',cartes:'M7 4h12v14H7zM4 7v13h12',qcm:'M4 5h4v4H4zM4 15h4v4H4zM11 7h9M11 17h9M5 6.8l1 1 2-2',trous:'M4 7h16M4 12h6M14 12h6M4 17h16M10 12h4',chrono:'M3 12h18M7 9v6M12 9v6M17 9v6',qrctrain:'M12 8v5l3 2M9 2h6M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',atelier:'M4 4h10v16H4zM14 8h6v12h-6M7 8h4M7 12h4M7 16h4',sujets:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4'};
-I.ep1=I.atelier;const GR={ep1:'--c4',eclair:'--c3',podcasts:'--c1',fiches:'--c2',qrc:'--c2',defs:'--c2',cartes:'--c3',qcm:'--c3',trous:'--c3',chrono:'--c3',qrctrain:'--c4',atelier:'--c4',sujets:'--c4'};
+{const I={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',jour:'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',podcasts:'M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zM17 14h3v6h-3z',hs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z',pq:'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',fiches:'M4 6h16v12H4zM4 10h16M8 14h5',qrc:'M5 4h10l4 4v12H5zM15 4v4h4M8 12h8M8 16h6',defs:'M4 19l5-14h2l5 14M6.5 13h7M17 9h4M19 7v4',cartes:'M7 4h12v14H7zM4 7v13h12',qcm:'M4 5h4v4H4zM4 15h4v4H4zM11 7h9M11 17h9M5 6.8l1 1 2-2',trous:'M4 7h16M4 12h6M14 12h6M4 17h16M10 12h4',chrono:'M3 12h18M7 9v6M12 9v6M17 9v6',fil:'M7 3h10v18H7zM10 9l4 3-4 3z',carte:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',frise:'M6 3v18M6 7h12M6 12h8M6 17h11',qrctrain:'M12 8v5l3 2M9 2h6M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',atelier:'M4 4h10v16H4zM14 8h6v12h-6M7 8h4M7 12h4M7 16h4',sujets:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4'};
+I.ep1=I.atelier;const GR={ep1:'--c4',eclair:'--c3',podcasts:'--c1',fiches:'--c2',qrc:'--c2',defs:'--c2',cartes:'--c3',qcm:'--c3',trous:'--c3',chrono:'--c3',fil:'--c5',carte:'--c5',frise:'--c5',qrctrain:'--c4',atelier:'--c4',sujets:'--c4'};
 document.querySelectorAll('.side .navl').forEach(a=>{const k=a.id.slice(3);if(GR[k])a.style.setProperty('--g','var('+GR[k]+')');else a.style.setProperty('--g','#ffb4a3');if(I[k])a.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[k]}"/></svg>`)})}
 window.MER_POD={EPS,stat,lab,href,isDone,cur:()=>ep,joue:n=>{if(ep&&ep.n===n){toggle();return}const t=document.title;show(n);document.title=t;toggle();updMini()}};
 window.addEventListener('hashchange',route);route();

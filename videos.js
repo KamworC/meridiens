@@ -2487,21 +2487,21 @@ const chips=()=>`<div class="x-chips" role="group" aria-label="Choisir un concou
 const POS={};let ici='';
 function va(h,el,retour){
  const de=location.hash;if(!retour){POS[de]=scrollY;delete POS[h]}
- const nom=(e,n)=>{if(e)e.style.viewTransitionName=n},fixe=()=>view().querySelectorAll('.vd-tete,.vd-stage').forEach(e=>nom(e,'none'));
+ const nom=(e,n)=>{if(e)e.style.viewTransitionName=n},fixe=()=>document.querySelectorAll('.vd-tete,.vd-stage').forEach(e=>nom(e,'none'));
  if(!document.startViewTransition||MOVE.matches||de===h){location.hash=h;return}
  if(el){fixe();nom(el,'vd-scene')}
  let cible=null;
  const t=document.startViewTransition(()=>new Promise(ok=>{
   const f=()=>setTimeout(()=>{if(retour){cible=view().querySelector(retour);if(cible){fixe();nom(cible,'vd-scene')}}ok()},0);
   addEventListener('hashchange',f,{once:true});setTimeout(ok,700);location.hash=h}));
- t.finished.catch(()=>{}).then(()=>{nom(cible,'');view().querySelectorAll('.vd-tete,.vd-stage').forEach(e=>nom(e,''))});
+ t.finished.catch(()=>{}).then(()=>{nom(cible,'');document.querySelectorAll('.vd-tete,.vd-stage').forEach(e=>nom(e,''))});
 }
 function lien(a,h,el,retour){if(a)a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();va(h,el&&el(),retour)})}
 /* ---------- vignettes vivantes : au survol, ou au milieu de l'écran sur téléphone ---------- */
 let vif=null,vifT=0,obs=[];
 function eteint(){clearInterval(vifT);if(vif){vif.classList.remove('vif');vif.querySelectorAll('.av').forEach(x=>{x.classList.remove('on');setTimeout(()=>x.remove(),450)});vif=null}}
 function anime(pos){
- if(pos===vif)return;eteint();if(!pos||MOVE.matches)return;vif=pos;
+ if(pos===vif)return;eteint();if(!pos||MOVE.matches)return;vif=pos;if(pos.classList.contains('pod')){pos.classList.add('vif');return}
  const v=V.find(x=>x.id===pos.closest('.vd-card').dataset.v),couche=h=>{const d=document.createElement('span');d.className='av';d.innerHTML=h;pos.appendChild(d);return d};
  if(!pos.querySelector(':scope>img')){const d=couche(SCENE(v.cat));pos.classList.add('vif');requestAnimationFrame(()=>d.classList.add('on'));return}
  if(navigator.connection&&navigator.connection.saveData)return;
@@ -2520,7 +2520,7 @@ function vie(){
  obs.push(m);P.forEach(p=>m.observe(p));
 }
 function pose(h){
- const y=/^#video/.test(ici)?POS[h]:0;ici=h;if(y)setTimeout(()=>scrollTo(0,y),0);
+ const y=/^#(video|podcast|episode|hors)/.test(ici)?POS[h]:0;ici=h;if(y)setTimeout(()=>scrollTo(0,y),0);
  view().querySelectorAll('.vd-card').forEach(a=>lien(a,a.getAttribute('href'),()=>{eteint();return a.querySelector('.vd-pos')}));
  vie();
 }
@@ -2547,18 +2547,19 @@ function catPage(slug){
  stop();document.body.classList.remove('vd-wide');
  const c=CT[n],SN=seen(),T=V.filter(v=>v.cat===n);let L=T.filter(garde);if(!L.length){flt='all';L=T}
  document.title=c[1]+' · Vidéos · Méridiens';
- const w=(n+1)%CT.length,petit=innerWidth<=760;
+ const w=(n+1)%CT.length,petit=innerWidth<=760,np=Object.values(window.POD_CATS||{}).filter(x=>x[0]===n).length;
  view().innerHTML=`<div class="x-wrap vd-w" style="padding-top:18px"><a class="vd-back" href="#videos">← Toutes les catégories</a>
  <header class="vd-tete" style="${catPal(n)}">${scene(n,!petit)}<div class="in"><h1>${fr(c[0])}</h1><p>${esc(c[3])}</p>${vues(L)?prog(vues(L),L.length):''}<small>${pl(vues(L),'vue')} sur ${L.length}</small></div></header>
  <nav class="vd-strip" aria-label="Catégories">${CT.map((x,i)=>`<a href="${catHash(i)}"${i===n?' aria-current="page"':''}>${esc(x[1])}</a>`).join('')}</nav>
  <div class="vd-top" style="margin-bottom:0">${chips()}</div>
  <div class="vd-grid">${L.map((v,i)=>card(v,i,SN)).join('')}</div>
+ ${np?`<p style="margin:22px 0 0"><a class="pod-voir" href="#podcasts-${c[2]}">Écouter aussi ${np>1?'les '+np+' podcasts':'le podcast'} de cette catégorie →</a></p>`:''}
  <a class="vd-next" style="${catPal(w)}" href="${catHash(w)}">${scene(w,petit?0:2)}<span class="tt"><small>Catégorie suivante</small>${esc(CT[w][1])}</span></a></div>`;
  view().querySelectorAll('.x-chip').forEach(b=>b.onclick=()=>{flt=b.dataset.f;const y=scrollY;catPage(slug);scrollTo(0,y)});
  lien(view().querySelector('.vd-back'),'#videos',null,`.vd-cat[data-c="${n}"]`);
  const s=view().querySelector('.vd-strip'),k=s.querySelector('[aria-current]');s.scrollLeft=k.offsetLeft-(s.clientWidth-k.offsetWidth)/2;
  s.querySelectorAll('a').forEach(a=>lien(a,a.getAttribute('href')));
- const x=view().querySelector('.vd-next');lien(x,catHash(w),()=>x);
+ const x=view().querySelector('.vd-next');lien(x,catHash(w),()=>x);lien(view().querySelector('.pod-voir'),'#podcasts-'+c[2]);
  pose(catHash(n));
 }
 /* Notes prises sur des vidéos retirées du choix : jamais perdues, affichées en bas de la liste. */
@@ -2626,10 +2627,11 @@ function onePage(k){
   live(v,k);
  }
 }
+window.MER_CAT={CT,PALC,catPal,scene,prog,fr,pl,va,lien,pose,view,stop};
 X.add(/^#videos$/,'videos',listPage);
 X.add(/^#videos-([a-z0-9-]+)$/,'videos',m=>catPage(m[1]));
 X.add(/^#video-([A-Za-z0-9-]+)$/,'videos',m=>onePage(m[1]));
-function nav(){const d=$('nv-pq');if(!d||$('nv-videos'))return;const a=document.createElement('a');a.className='navl';a.id='nv-videos';a.href='#videos';a.style.setProperty('--g','var(--c1)');
+function nav(){const d=$('nv-podcasts');if(!d||$('nv-videos'))return;const a=document.createElement('a');a.className='navl';a.id='nv-videos';a.href='#videos';a.style.setProperty('--g','var(--c1)');
  a.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Vidéos <small>nouveau</small>';
  d.insertAdjacentElement('afterend',a);if(X.key(location.hash)==='videos')a.setAttribute('aria-current','page')}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',nav);else nav();

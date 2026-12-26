@@ -129,6 +129,31 @@ window.MER_IMG={
 "Image : PanierAvide, CC BY-SA 4.0, Wikimedia Commons",
 ""
 ],
+"215": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Delegations_held_a_Plenary_Meeting_of_the_Economic_Section_during_the_A-A_Conference_in_Merdeka_Building,_Bandung,_on_April_20th_1955.jpg/330px-Delegations_held_a_Plenary_Meeting_of_the_Economic_Section_during_the_A-A_Conference_in_Merdeka_Building,_Bandung,_on_April_20th_1955.jpg",
+"Image : Gouvernement d'Indonésie, 1955, domaine public, Wikimedia Commons",
+""
+],
+"216": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Grande_motte_02.jpg/330px-Grande_motte_02.jpg",
+"Image : Alain Caraco, CC BY-SA 3.0, Wikimedia Commons",
+""
+],
+"219": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Airbus_plane_factory_in_Toulouse,_France.JPG/330px-Airbus_plane_factory_in_Toulouse,_France.JPG",
+"Image : Nicolas Halftermeyer, CC BY-SA 4.0, Wikimedia Commons",
+""
+],
+"220": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Villeneuve-la-Guyard-FR-89-Mouvement_Gilets_Jaunes_01-12-2018-a11.jpg/330px-Villeneuve-la-Guyard-FR-89-Mouvement_Gilets_Jaunes_01-12-2018-a11.jpg",
+"Image : François Goglins, CC BY-SA 4.0, Wikimedia Commons",
+""
+],
+"222": [
+"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Bora_Bora.jpg/330px-Bora_Bora.jpg",
+"Image : Julius Silver, CC BY-SA 4.0, Wikimedia Commons",
+""
+],
 "224": [
 "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/20151030_Syrians_and_Iraq_refugees_arrive_at_Skala_Sykamias_Lesvos_Greece_1.jpg/330px-20151030_Syrians_and_Iraq_refugees_arrive_at_Skala_Sykamias_Lesvos_Greece_1.jpg",
 "Image : Ggia, CC BY-SA 4.0, Wikimedia Commons",

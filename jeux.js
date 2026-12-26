@@ -353,7 +353,7 @@ function finF(){
 const LK='meridiens-fil',ls=()=>{const s=S.get(LK,{});s.v=s.v||{};s.k=s.k||[];return s};
 let L=null,avant='#accueil';
 const EPS=()=>(window.MER_EPS||[]).filter(e=>e.audio),IMG=window.POD_IMG||{},CATS=window.POD_CATS||{};
-const refsEp=e=>{const r=[];(e.qb||[]).forEach(n=>r.push('b'+n));(e.fl||(e.fiches?(e.fiches[0]===e.fiches[1]?[e.fiches[0]]:e.q?[]:e.fiches):[])).forEach(n=>r.push('j'+n));return r};
+const refsEp=e=>{const r=[];(e.qb||[]).forEach(n=>r.push('b'+n));(e.qb?[]:e.fl||(e.fiches?(e.fiches[0]===e.fiches[1]?[e.fiches[0]]:e.q?[]:e.fiches):[])).forEach(n=>r.push('j'+n));return r};
 const hEp=e=>e.q?'#podcast-qrc-'+e.q:e.hs?'#hors-serie-'+e.hs:'#episode-'+e.n;
 let PARREF=null;function epDe(ref){if(!PARREF){PARREF={};EPS().forEach(e=>refsEp(e).forEach(r=>(PARREF[r]=PARREF[r]||[]).push(e)))}return PARREF[ref]||[]}
 /* catégorie dessinée quand il n'y a pas de photo */

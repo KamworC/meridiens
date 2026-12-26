@@ -6,7 +6,28 @@
 <title>Méridiens</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script>window.MER_HORS=true</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="app/icone-192.png">
+<link rel="apple-touch-icon" href="app/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Méridiens">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0c3a52">
+<script>window.MER_HORS=true;if(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches){window.MER_APP=true;document.documentElement.classList.add('app');if(!location.hash)history.replaceState(null,'','#fil')}</script>
+<link rel="apple-touch-startup-image" media="(device-width:320px) and (device-height:568px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="app/lance-320x568-2.png">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="app/lance-375x667-2.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="app/lance-414x736-3.png">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="app/lance-375x812-3.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="app/lance-414x896-2.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="app/lance-414x896-3.png">
+<link rel="apple-touch-startup-image" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="app/lance-390x844-3.png">
+<link rel="apple-touch-startup-image" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="app/lance-428x926-3.png">
+<link rel="apple-touch-startup-image" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="app/lance-393x852-3.png">
+<link rel="apple-touch-startup-image" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="app/lance-430x932-3.png">
+<link rel="apple-touch-startup-image" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="app/lance-402x874-3.png">
+<link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="app/lance-440x956-3.png">
+<link rel="apple-touch-startup-image" media="(device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="app/lance-420x912-3.png">
 <meta name="claude:search" content="Site de révision pour des concours : menu latéral bleu océan, séance du jour avec compte à rebours, épisodes audio avec forme d'onde, fiches Bristol recto verso, cartes mémoire à révision espacée, QCM, dates à trous, frise chronologique, QRC chronométrée, plans de dissertation et atelier d'analyse de dossier. Recherche universelle (Ctrl K), page par fiche avec anneau de maîtrise, carte de maîtrise colorée, révision éclair, historique jour par jour avec sauvegarde, barre d'onglets mobile. Schémas SVG à retrouver en mode quiz, vidéos YouTube résumées avec moments clés. Sous-titres qui défilent pendant l'écoute des podcasts, en plein écran façon paroles. Analyse de dossier en petites étapes : documents résumés à ranger, plan, introduction en briques, rédaction guidée. Tuiles arrondies colorées par rubrique, accent corail.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Kalam:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -394,6 +415,7 @@ if(changed)dispatchEvent(new HashChangeEvent('hashchange'))}catch(e){}})();}}
 <script src="ep1.js"></script>
 <script src="lyrics.js"></script>
 <script src="transfert.js"></script>
+<script src="app.js"></script>
 <script>
 {
 const P1=[0.72,0.59,0.5,0.61,0.73,0.61,0.61,0.74,0.77,0.56,0.79,0.71,0.66,0.89,0.7,0.43,0.61,0.79,0.72,0.76,0.69,0.51,0.64,0.71,0.55,0.7,0.61,0.68,0.76,0.84,0.73,0.75,0.72,0.78,0.57,0.78,0.65,0.63,0.73,0.54,0.64,0.48,0.59,0.58,0.56,0.6,0.68,0.61,0.49,0.76,0.68,0.54,0.49,0.73,0.66,0.72,0.54,0.49,0.63,0.62,0.51,1.0,0.83,0.88,0.76,0.61,0.56,0.5,0.46,0.62,0.67,0.52,0.56,0.48,0.5,0.58,0.57,0.56,0.62,0.67,0.84,0.71,0.98,0.61,0.76,0.65,0.55,0.9,0.7,0.74,0.63,0.57,0.73,0.75,0.61,0.67,0.71,0.73,0.83,0.79,0.83,0.66,0.66,0.62,0.75,0.59,0.7,0.55,0.54,0.59,0.77,0.59,0.51,0.69,0.71,0.52,0.58,0.48,0.62,0.78];

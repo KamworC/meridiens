@@ -290,7 +290,7 @@ b16|Quel est le solde migratoire de la France en 2025 ?|+176 000|
 b16|Quel est l'indice de fécondité en France ?|1,56 enfant par femme|
 b16|Quelle est l'espérance de vie des femmes en France ?|85,9 ans|
 b16|Quelle est l'espérance de vie des hommes en France ?|80,3 ans|
-b16|Quelle part de la population a 65 ans ou plus ?|22,5 %|
+b16|Quelle part de la population a 65 ans ou plus ?|22,2 %|
 b16|Quelle est la densité moyenne de la France ?|120 hab./km²|
 b16|Depuis quelle année la France n'avait-elle pas connu un solde naturel négatif ?|1945|
 b16|En quelle année commence le baby-boom ?|1946|Début du baby-boom
@@ -668,7 +668,7 @@ b16|Combien d'habitants compte la France au 1er janvier 2026 ?|69,1 millions : 6
 b16|Quelle différence entre solde naturel et solde migratoire ?|Solde naturel : naissances moins décès // Solde migratoire : entrées moins sorties du territoire
 b16|Pourquoi 2025 est-elle une année tournant ?|645 000 naissances pour 651 000 décès : solde naturel négatif, une première depuis 1945
 b16|Quelle est la fécondité en France ?|1,56 enfant par femme (contre 2 en 2010) : la fin de l'exception française
-b16|Quels chiffres montrent le vieillissement ?|22,5 % de 65 ans et plus // Espérance de vie : 85,9 ans (femmes), 80,3 ans (hommes)
+b16|Quels chiffres montrent le vieillissement ?|22,2 % de 65 ans et plus // Espérance de vie : 85,9 ans (femmes), 80,3 ans (hommes)
 b16|Quel est aujourd'hui le moteur de la croissance de la population ?|L'immigration : solde migratoire de +176 000 en 2025
 b16|Qu'est-ce que la diagonale des faibles densités ?|Une bande de campagnes peu peuplées qui traverse la France de la Meuse aux Landes
 b16|Où se concentre la population ?|Métropoles, littoraux, grandes vallées, Sud et Ouest // Densité moyenne : environ 120 hab./km²

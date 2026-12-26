@@ -254,7 +254,7 @@ verso:{t:"LA RÉPONSE EN 5 IDÉES",bl:[
 recto:{t:"La population de la France : peuplement et répartition",bl:[
 ["{R|Effectif :} {k|69,1 millions} d'habitants ({k|1er janv. 2026})","{k|66,8 M} en métropole, {k|2,3 M} dans les DROM"],
 ["{R|Dynamique :} {k|2025}, un tournant","{k|645 000} naissances, {k|651 000} décès","Solde naturel négatif : une première depuis {k|1945}","Solde migratoire : {k|+176 000}, seul moteur de la croissance"],
-["{R|Fécondité et âge :}","{k|1,56} enfant par femme ({k|2} en {k|2010})","Espérance de vie : {k|85,9} ans (F), {k|80,3} ans (H)","{k|65 ans et +} : {k|22,5 %} de la population"],
+["{R|Fécondité et âge :}","{k|1,56} enfant par femme ({k|2} en {k|2010})","Espérance de vie : {k|85,9} ans (F), {k|80,3} ans (H)","{k|65 ans et +} : {k|22,2 %} de la population"],
 ["{R|Répartition :} très inégale","Densité moyenne : environ {k|120} hab./km²","Littoraux, vallées, métropoles ≠ « diagonale des faibles densités »"],
 ["{r|Solde naturel :} naissances − décès"],
 ["{r|Solde migratoire :} entrées − sorties du territoire"]
@@ -263,7 +263,7 @@ verso:{t:"LA RÉPONSE EN 5 IDÉES",bl:[
 ["{R|Question :} quelles sont les dynamiques de la population française ?"],
 ["{R|1. Une croissance qui ralentit :} {k|69,1 M} d'habitants","Baby-boom ({k|1946-1964}) puis ralentissement"],
 ["{R|2. La fin de l'exception française :} fécondité {k|1,56}","{k|2025} : plus de décès que de naissances"],
-["{R|3. Un vieillissement rapide :} {k|22,5 %} de {k|65 ans et +}","Papy-boom → retraites, dépendance"],
+["{R|3. Un vieillissement rapide :} {k|22,2 %} de {k|65 ans et +}","Papy-boom → retraites, dépendance"],
 ["{R|4. L'immigration, moteur de la croissance :} {k|+176 000} en {k|2025}"],
 ["{R|5. Une répartition inégale :} métropoles, littoraux, Sud et Ouest","Diagonale des faibles densités ({v|Meuse} → {v|Landes})"],
 ["{R|Mais :} la France reste plus féconde que l'{v|Italie} ou l'{v|Allemagne}"],

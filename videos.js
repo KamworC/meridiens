@@ -2230,7 +2230,128 @@ window.VIDEOS=[
 "cat": 7
 }
 ];
-window.VIDEOS_CATS=[["1789-1914 : révolutions et industrie", "1789-1914"], ["1914-1945 : guerres et totalitarismes", "1914-1945"], ["1945-1991 : guerre froide et décolonisation", "1945-1991"], ["La France depuis 1945", "France depuis 1945"], ["Europe et migrations", "Europe et migrations"], ["États-Unis, Chine, Inde", "États-Unis, Chine, Inde"], ["Mers, énergie et commerce", "Mers, énergie, commerce"], ["Conflits d'aujourd'hui", "Conflits d'aujourd'hui"]];
+window.VIDEOS_CATS=[["1789-1914 : révolutions et industrie", "1789-1914", "1789-1914", "De la Bastille à la Belle Époque : révolutions, nations, République et naissance de l'industrie."], ["1914-1945 : guerres et totalitarismes", "1914-1945", "1914-1945", "Les deux guerres mondiales, la crise de 1929, les régimes totalitaires et Vichy."], ["1945-1991 : guerre froide et décolonisation", "1945-1991", "1945-1991", "Deux blocs face à face, du mur de Berlin à la fin de l'URSS, et la fin de l'Algérie française."], ["La France depuis 1945", "France depuis 1945", "france", "La Ve République, les villes et les outre-mer."], ["Europe et migrations", "Europe et migrations", "europe", "La construction européenne, ses crises, son lien avec les États-Unis et les migrations."], ["États-Unis, Chine, Inde", "États-Unis, Chine, Inde", "puissances", "Les grandes puissances et leurs rivalités, de l'économie de Trump aux puces de Taïwan."], ["Mers, énergie et commerce", "Mers, énergie, commerce", "mers", "Mondialisation, détroits, gaz, câbles sous-marins et petits colis."], ["Conflits d'aujourd'hui", "Conflits d'aujourd'hui", "conflits", "Ukraine, Proche-Orient et Sahel."]];
+(function(){
+/* Une scène dessinée et animée par catégorie (SVG, dessinées de x=-200 à 1000 ; le sujet tient entre 220 et 580). */
+const SCENES=(()=>{
+const n=(k,f)=>Array.from({length:k},(_,i)=>f(i)).join('');
+const R=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const C=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const D=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`;
+const L=(d,s,w,o='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
+const ciel=(id,a,b)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>${R(-200,0,1200,450,`url(#${id})`)}`;
+const an=(nom,s,o='')=>`style="animation:${nom} ${s}s ${o||'linear infinite'}"`;
+/* 1789-1914 : usines au couchant, train à vapeur sur un viaduc */
+const c0=u=>{
+ const fum=(x,y,r,d)=>n(4,i=>C(x,y,r,'#ffe3c4',`opacity="0" style="animation:vs-fum ${d}s linear ${-i*d/4}s infinite"`));
+ const roue=(x,r)=>`<g transform="translate(${x} 318)"><g ${an('vs-tour',1.6)}>${C(0,0,r,'#2a1220')}${C(0,0,r-4,'#d2503a')}${L(`M${-r+5} 0H${r-5}M0 ${-r+5}V${r-5}`,'#2a1220',3)}</g></g>`;
+ const wag=x=>R(x,268,84,42,'#5b2130')+R(x,268,84,8,'#7d3040')+n(4,i=>R(x+8+i*19,282,12,13,'#ffd48a'))+roue(x+18,10)+roue(x+66,10);
+ return ciel(u,'#a93a2c','#f7b56a')+C(470,250,74,'#ffdf9e')+C(470,250,104,'#ffdf9e','opacity=".22"')
+ +D('M-200 300Q-60 230 90 280T360 262T640 285T1000 250V450H-200Z','#c65a3f')
+ +[[250,170,18],[290,198,16],[548,186,18],[590,212,15],[700,190,18],[60,196,18]].map(([x,y,w],i)=>D(`M${x} ${y}H${x+w}L${x+w+5} 330H${x-5}Z`,'#8c3331')+D(`M${x} ${y}h6L${x+3} 330h-8Z`,'#b14a3b')+fum(x+w/2,y-6,11,6+i*.7)).join('')
+ +D('M200 330V268l30-18v18l30-18v18l30-18v18h50v62ZM520 330V276l28-16v16l28-16v16l28-16v16h44v54Z','#74272c')
+ +D('M-200 372Q100 330 400 356T1000 340V450H-200Z','#5b2130')
+ +R(-200,328,1200,14,'#3b1626')+n(13,i=>D(`M${-200+i*96} 342h96v108h-20v-50a28 28 0 0 0-56 0v50h-20Z`,'#4a1b2b'))
+ +`<g ${an('vs-train',13)}><g transform="translate(-60 0)">${wag(20)}${wag(114)}${wag(208)}<g transform="translate(300 0)">${fum(100,224,9,2.4)}${R(4,250,46,60,'#2a1220')}${R(0,244,56,8,'#43203a')}${R(14,262,24,18,'#ffd48a')}${D('M50 272h66a18 18 0 0 1 18 19v19H50Z','#2a1220')}${D('M50 272h66a18 18 0 0 1 12 5H50Z','#57304a')}${D('M92 272l-4-34h24l-4 34Z','#2a1220')}${R(64,262,14,10,'#d2503a')}${D('M130 306l20 14h-20Z','#d2503a')}${C(134,286,5,'#fff1c2')}${roue(26,12)}${roue(68,12)}${roue(106,12)}</g></g></g>`};
+/* 1914-1945 : projecteurs au-dessus d'une ville éteinte */
+const c1=u=>{
+ const f=(x,a,b,s)=>`<g transform="translate(${x} 400)"><g style="animation:vs-proj ${s}s ease-in-out infinite alternate;--a:${a}deg;--b:${b}deg">${D('M-7 0L-52-470H52L7 0Z','#ffe9a8','opacity=".26"')}${D('M-4 0L-22-470H22L4 0Z','#fff4cf','opacity=".25"')}</g></g>`;
+ const av=(x,y,s,d,t)=>`<g ${an('vs-avion',d,`linear ${t}s infinite`)}><g transform="translate(${x} ${y}) scale(${s})">${D('M-34 0Q0-9 38-2L44 0L38 4Q0 8-34 4Z','#0c151d')}${D('M-6 0L-22 26h12L14 2ZM-4 0L-16-20h10L12 0ZM-32 0l-10-14h9l9 13Z','#0c151d')}</g></g>`;
+ const im=[[-200,90,70],[-130,60,104],[-70,84,62],[20,70,120],[92,56,78],[150,74,98],[226,52,132],[280,66,84],[348,60,110],[410,84,70],[496,50,126],[548,74,88],[624,60,118],[686,90,72],[778,60,130],[840,84,86],[926,80,108]];
+ return ciel(u,'#121d29','#5a6d76')+n(26,i=>C(-180+i*47,20+(i*67)%150,1.6,'#fff','opacity=".5"'))
+ +D('M-200 330Q0 290 200 318T600 306T1000 322V450H-200Z','#33444e')
+ +f(250,-32,18,7)+f(420,20,-26,9)+f(560,-14,34,8)+f(780,-36,8,10)+f(40,-6,30,9)
+ +av(0,150,1,26,0)+av(-70,184,.8,26,0)+av(-60,122,.8,26,0)
+ +im.map(([x,w,h],i)=>R(x,450-h,w,h,'#101a23')+R(x,450-h,5,h,'#22323d')+(i%3==1?D(`M${x} ${450-h}l${w*.3} -16l${w*.2} 12l${w*.25} -20l${w*.25} 24Z`,'#101a23'):R(x+w*.6,436-h,9,16,'#101a23'))).join('')
+ +[[238,350],[366,366],[510,344],[640,362],[30,362]].map(([x,y],i)=>R(x,y,8,11,'#ffc65c',`style="animation:vs-lum ${5+i}s ease-in-out ${-i*1.7}s infinite"`)).join('')+D('M-200 432H1000V450H-200Z','#0a1118')};
+/* 1945-1991 : un monde coupé en deux, un satellite autour */
+const c2=u=>ciel(u,'#08202b','#1c5560')+n(40,i=>C(-190+i*30,(i*97)%330+10,1+(i%3)*.6,'#fff',`style="animation:vs-lum ${3+i%4}s ease-in-out ${-i}s infinite"`))
+ +`<g transform="translate(400 352)">${C(0,0,164,'#fff','opacity=".06"')}${D('M0-140A140 140 0 0 0 0 140Z','#2f86bd')}${D('M0-140A140 140 0 0 1 0 140Z','#d0402f')}
+ ${D('M-118-46q26-30 60-34l22 20-18 26 10 22-26 26-14 34-22-20-16-30Z','#8fd0ea')}${D('M-52 62l26-8 14 24-10 36-26-8Z','#8fd0ea')}${D('M12-104l44-8 40 34 28 40-16 26-34-8-22 18-28-30-12-34Z','#f58a6d')}${D('M22 34l42-6 22 26-24 36-30-16Z','#f58a6d')}
+ ${D('M0-140A140 140 0 0 1 0 140A178 178 0 0 0 40-134Z','#000','opacity=".12"')}
+ <path d="M0-148L-9-104L8-60L-8-14L9 34L-7 82L0 148" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/></g>`
+ +`<g transform="translate(400 330) rotate(-16)"><ellipse rx="212" ry="58" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="3 8"/><g class="vs-orb"><g transform="scale(1.15)">${L('M4 2L-46-14M4 6L-46 8M4-2L-38-30','#e8f2f4',2)}${C(4,2,14,'#f3f7f8')}${D('M-6 12A14 14 0 0 0 16-6A22 22 0 0 1-6 12Z','#9db5bd')}</g></g></g>`;
+/* La France depuis 1945 : la tour Eiffel, les toits et un TGV */
+const c3=u=>{
+ const nu=(x,y,s,d)=>`<g ${an('vs-nuage',d)}><g transform="translate(${x} ${y}) scale(${s})">${D('M0 30a18 18 0 0 1 6-35a30 30 0 0 1 56-8a22 22 0 0 1 34 14a16 16 0 0 1 0 29Z','#fff','opacity=".85"')}</g></g>`;
+ const toit=(x,w,h,i)=>R(x,398-h,w,h,i%2?'#f2dfc2':'#fbeed8')+D(`M${x-4} ${398-h}l10-24h${w-12}l10 24Z`,'#4c6478')+D(`M${x-4} ${398-h}l10-24h9l-7 24Z`,'#7089a0')+R(x+w*.7,358-h,9,18,'#c76a4a')+n(Math.floor(w/22),k=>n(Math.floor(h/28),j=>R(x+8+k*21,408-h+j*27,9,15,'#5b8aa6')));
+ return ciel(u,'#17639a','#a9dcec')+C(240,250,40,'#ffe9a6')+nu(0,150,1,60)+nu(420,200,.8,46)+nu(700,130,1.1,70)
+ +D('M-200 360Q100 300 400 334T1000 316V450H-200Z','#6fb0c6')
+ +`<g transform="translate(410 0)">${D('M-6 150L-3 118H3L6 150L14 236L30 300L66 392H40Q30 340 0 340T-40 392H-66L-30 300L-14 236Z','#b5603c')}${D('M0 118H3L6 150L14 236L30 300L66 392H52L18 300L6 236Z','#8d4229')}${D('M-7 258H7L15 292H-15Z','#74b7cd')}${D('M-19 230H19V240H-19ZM-37 296H37V308H-37Z','#74331f')}${L('M-12 236L10 200M12 236L-10 200M-8 200L6 160M8 200L-6 160','#f0a878',2)}<g transform="translate(0 122)"><g ${an('vs-tour',9)}>${D('M0 0L-330-30V8Z','#fff6cf','opacity=".45"')}</g></g></g>`
+ +[[-190,70,60],[-116,60,78],[-50,84,54],[40,66,72],[112,60,56],[178,78,74],[262,60,50],[500,70,58],[574,62,80],[642,84,56],[732,64,74],[802,76,60],[884,70,78]].map((t,i)=>toit(...t,i)).join('')
+ +R(-200,396,1200,54,'#33506a')+R(-200,424,1200,5,'#a9bccb')
+ +`<g ${an('vs-tgv',9)}>${D('M0 424V390H300Q352 390 386 416Q388 424 376 424Z','#f4f7fa')}${D('M0 414H384Q388 424 376 424H0Z','#c23b2e')}${D('M318 393Q344 397 360 408H322Z','#1d3448')}${n(12,i=>R(12+i*24,397,15,9,'#1d3448'))}</g>`};
+/* Europe et migrations : le cercle d'étoiles, un pont, des voyageurs */
+const c4=u=>{
+ const et=`M0-15L4-5H15L6 2L9 13L0 6L-9 13L-6 2L-15-5H-4Z`;
+ const p=(x,c,s,sac)=>`<g transform="translate(${x} 330) scale(${s})"><g style="animation:vs-pas .7s ease-in-out ${-x/90}s infinite alternate">${L('M-1-18L-8 0M1-18L8 0','#0a1e4c',6)}${D('M-9-44Q0-52 9-44L8-16H-8Z',c)}${C(0,-57,7.5,'#ffd9b0')}${sac==1?R(9,-24,16,18,'#ffcc33','rx="2"')+L('M17-24V-32L6-34','#ffd9b0',3):sac==2?D('M-9-44h-9q-5 14 0 24h10Z','#e85d3f'):''}</g></g>`;
+ return ciel(u,'#0d2b7e','#3f7fdc')+`<g transform="translate(400 196)"><g ${an('vs-tour',60)}>${n(12,i=>`<g transform="rotate(${i*30}) translate(0 -78) rotate(${-i*30})"><g style="transform:scale(1);animation:vs-et 3.6s ease-in-out ${i*.3}s infinite">${D(et,'#ffcc33')}</g></g>`)}</g></g>`
+ +D('M-200 340Q-40 262 120 312T440 300T760 318T1000 280V450H-200Z','#255bb8')+D('M-200 372H1000V450H-200Z','#0f3a94')
+ +`<g ${an('vs-vague',5)}>${n(16,i=>L(`M${-280+i*90} ${402+(i%3)*14}q11-7 22 0t22 0`,'#6fa5ef',3,'opacity=".7"'))}</g>`
+ +R(-200,330,1200,14,'#eef3ff')+R(-200,340,1200,6,'#9fb7e8')+n(6,i=>D(`M${-200+i*200} 346h200v104h-16q-4-78-84-78t-84 78h-16Z`,'#cfdcf8'))
+ +`<g ${an('vs-marche',30)}>${n(3,k=>`<g transform="translate(${-200+k*400} 0)">${p(20,'#e85d3f',.95,1)}${p(66,'#f7f2e6',.7)}${p(102,'#ffcc33',1,2)}${p(170,'#7fd1c7',.92,1)}${p(222,'#f7f2e6',1)}${p(300,'#e85d3f',.98,2)}${p(338,'#7fd1c7',.66)}</g>`)}</g>`};
+/* États-Unis, Chine, Inde : trois silhouettes face au soleil */
+const c5=u=>{
+ const fen=(x,y,w,h,k)=>n(Math.floor(w/11),i=>n(Math.floor(h/15),j=>(i*7+j*5+k)%3?R(x+3+i*11,y+4+j*15,5,8,'#ffdf9a',(i+j+k)%5==0?`style="animation:vs-lum ${3+(i+j)%4}s ease-in-out ${-i-j}s infinite"`:'opacity=".85"'):''));
+ const t=(x,w,h,k,f='#5c1838')=>R(x,410-h,w,h,f)+R(x,410-h,4,h,'#8b2c4c')+fen(x+3,412-h,w-4,h-14,k);
+ return ciel(u,'#8a2048','#ff9d78')+`<g ${an('vs-lever',14,'ease-in-out infinite alternate')}>${C(420,292,92,'#ffd9a0')}${C(420,292,122,'#ffd9a0','opacity=".25"')}</g>`
+ +`<g ${an('vs-nuage',70)}>${n(5,i=>R(-300+i*230,190+(i%2)*44,120,9,'#ffc3a0','rx="5" opacity=".6"'))}</g>`
+ +D('M-200 372V340h50v-30h40v46h60v-34h44v50h70v-62h38v40h60v-24h44v46h500v-30h60v-26h40v56h60v-40h50v40h84v50H-200Z','#c04a5c')
+ +t(200,36,108,1)+D('M246 410V250h8v-24h10v-24h6l3-46 3 46h6v24h10v24h8V410Z','#4a1230')+D('M246 410V250h4V410Z','#8b2c4c')+fen(248,254,50,140,2)+t(170,28,74,3)+t(120,42,126,2)+t(76,38,84,5)
+ +`<g transform="translate(352 0)">${L('M0 168V200','#4a1230',4)}${C(0,216,13,'#4a1230')}${D('M-5 226H5L8 300H-8Z','#4a1230')}${C(0,310,22,'#4a1230')}${C(-6,303,6,'#8b2c4c')}${D('M-8 328L-34 410H-24L0 346L24 410H34L8 328Z','#4a1230')}</g>`+D('M392 410V244q14-22 32-26v192Z','#5c1838')+D('M392 410V244l5-7V410Z','#8b2c4c')+fen(398,250,26,150,3)
+ +`<g transform="translate(503 0)">${D('M-52 410V350H52V410Z','#fff0dc')}${D('M-28 352Q-40 316 0 290Q40 316 28 352Z','#fff0dc')}${D('M0 290Q40 316 28 352H10Q22 320 0 290Z','#e7bfa6')}${L('M0 290V274','#fff0dc',4)}${D('M-13 410V376Q0 356 13 376V410ZM-42 410V384q8-12 16 0v26ZM26 410V384q8-12 16 0v26Z','#a63a56')}${[-70,70].map(x=>D(`M${x-5} 410V316h10V410Z`,'#fff0dc')+D(`M${x-7} 316Q${x} 296 ${x+7} 316Z`,'#fff0dc')).join('')}${[-38,38].map(x=>D(`M${x-9} 350Q${x} 326 ${x+9} 350Z`,'#fff0dc')).join('')}</g>`
+ +t(604,30,84,5)+t(650,34,96,2)+t(690,46,130,1)+t(744,34,80,4)+D('M-200 408H1000V450H-200Z','#3a0d27')};
+/* Mers, énergie, commerce : un porte-conteneurs dans la houle */
+const c6=u=>{
+ const K=['#e4572e','#ffc145','#f4f1e8','#2f6f8f','#e4572e','#f4f1e8','#ffc145'];
+ const vg=(y,f,s,o)=>`<g ${an('vs-vague',s)} ><path d="M-380 ${y}${n(16,()=>'q22.5-15 45 0t45 0')}V460H-380Z" fill="${f}" ${o||''}/></g>`;
+ return ciel(u,'#075a68','#8fdccd')+C(560,236,46,'#fff0b8')+`<g ${an('vs-nuage',64)}>${[[-20,160],[380,204],[760,150]].map(([x,y])=>D(`M${x} ${y}a14 14 0 0 1 4-27a26 26 0 0 1 48-6a18 18 0 0 1 30 12a11 11 0 0 1 0 21Z`,'#fff','opacity=".7"')).join('')}</g>`
+ +`<g ${an('vs-mouette',18)}>${L('M0 226q10-12 20 0q10-12 20 0M56 204q8-10 16 0q8-10 16 0','#fff',3.5)}</g>`
+ +vg(338,'#4fb9b2',11)
+ +`<g transform="translate(404 356) scale(.84)"><g ${an('vs-houle',6,'ease-in-out infinite')}>
+ ${n(4,j=>n(7,i=>i>6-(j==3?2:0)?'':R(-122+i*35,-42-j*22,33,20,K[(i*3+j*2)%7])+R(-122+i*35,-26-j*22,33,4,'#000','opacity=".14"')))}
+ ${D('M-178-42V-134H-132V-42Z','#fdfaf2')}${D('M-144-134h12v92h-12Z','#cfd8d4')}${R(-186,-142,62,10,'#fdfaf2')}${n(3,i=>R(-172,-124+i*22,30,8,'#12444f'))}${R(-170,-164,16,22,'#e4572e')}
+ ${D('M-196-22H176L148 44H-176Z','#c03a2b')}${D('M-196-22H176L170-6H-192Z','#e6e9e2')}${D('M-180 26H156L148 44H-176Z','#8d241c')}${L('M130-22V-60','#fdfaf2',4)}</g></g>`
+ +vg(378,'#1f9399',7)+vg(402,'#0f6f7b',5)+vg(426,'#074a58',4)};
+/* Conflits d'aujourd'hui : une carte en relief et ses points chauds */
+const c7=u=>{
+ const pt=(x,y,d)=>`<g transform="translate(${x} ${y})">${n(2,i=>C(0,0,34,'none',`stroke="#ff7a45" stroke-width="3" opacity="0" style="animation:vs-onde 3.2s ease-out ${d+i*1.6}s infinite"`))}${C(0,0,9,'#ff7a45')}${C(-2.5,-2.5,3,'#ffe0cc')}</g>`;
+ return ciel(u,'#20302b','#4a6455')+n(9,i=>L(`M${-200+i*150} 0V450`,'#fff',1,'opacity=".09"'))+n(5,i=>L(`M-200 ${60+i*90}H1000`,'#fff',1,'opacity=".09"'))
+ +D('M-200 250Q-120 190-20 214T150 184Q230 176 262 214T372 226Q420 180 508 190T690 168T1000 190V330Q880 350 800 330T640 372Q596 420 548 388T470 330Q430 300 392 322T300 340Q320 400 280 450H40Q60 380 0 340T-200 340Z','#8fa888')
+ +D('M-200 270Q-110 214-10 236T160 208Q226 200 250 236T360 252Q420 214 500 212T690 192T1000 214V306Q880 324 800 306T640 340Q590 380 556 356T480 306Q430 276 380 300T270 318Q284 390 250 450H70Q84 372 14 318T-200 316Z','#a9bf9b')
+ +D('M430 256Q480 230 560 238T700 226Q660 290 600 296T430 256ZM-120 270Q-40 244 40 262T180 250Q140 300 60 296T-120 270Z','#c5d3ae')
+ +L('M262 214Q270 270 250 318M508 190Q500 260 556 356M690 168Q670 260 640 372M100 188Q120 280 60 330','#4a6455',2.5,'stroke-dasharray="8 7"')
+ +`<g transform="translate(400 280)" opacity=".5"><g ${an('vs-tour',9)}>${D('M0 0L0-330A330 330 0 0 1 160-289Z','#dfffcf','opacity=".22"')}${L('M0 0V-330','#dfffcf',2.5)}</g></g>`
+ +pt(318,268,0)+pt(470,232,.7)+pt(536,312,1.4)+pt(250,362,2.1)+pt(690,240,.4)+pt(60,280,1.1)};
+const F=[c0,c1,c2,c3,c4,c5,c6,c7];let k=0;
+return (i,hero)=>F[i]?`<svg class="vs" viewBox="${hero==2?'-200 165 1000 240':hero?'-200 40 1000 410':'0 0 800 450'}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">${F[i]('vsg'+(++k))}</svg>`:'';
+})();
+const SCSS=`
+.vs{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vs g{transform-box:view-box}
+@keyframes vs-tour{to{transform:rotate(360deg)}}
+@keyframes vs-fum{0%{transform:translate(0,0) ;opacity:0}15%{opacity:.75}100%{transform:translate(-46px,-92px);opacity:0}}
+@keyframes vs-train{from{transform:translateX(-620px)}to{transform:translateX(1060px)}}
+@keyframes vs-proj{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+@keyframes vs-avion{from{transform:translateX(-280px)}to{transform:translateX(1120px)}}
+@keyframes vs-lum{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes vs-nuage{0%{transform:translateX(-90px)}50%{transform:translateX(90px)}100%{transform:translateX(-90px)}}
+@keyframes vs-tgv{0%{transform:translateX(-620px)}55%,100%{transform:translateX(1040px)}}
+@keyframes vs-et{0%,100%{transform:scale(1)}50%{transform:scale(.68)}}
+@keyframes vs-pas{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-4px) rotate(2deg)}}
+@keyframes vs-marche{from{transform:translateX(-400px)}to{transform:translateX(0)}}
+@keyframes vs-vague{from{transform:translateX(0)}to{transform:translateX(90px)}}
+@keyframes vs-houle{0%,100%{transform:translateY(-3px) rotate(-1.4deg)}50%{transform:translateY(6px) rotate(1.4deg)}}
+@keyframes vs-mouette{from{transform:translateX(-180px)}to{transform:translate(1000px,-40px)}}
+@keyframes vs-lever{from{transform:translateY(26px)}to{transform:translateY(-22px)}}
+@keyframes vs-onde{0%{transform:scale(.25);opacity:.95}100%{transform:scale(1.7);opacity:0}}
+.vs-orb{offset-path:path("M-212 0A212 58 0 1 1 212 0A212 58 0 1 1 -212 0");offset-rotate:0deg;animation:vs-orb 11s linear infinite}
+@keyframes vs-orb{from{offset-distance:0%}to{offset-distance:100%}}
+.vs-off .vs *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.vs *{animation:none!important}}
+`;
+
+window.MER_SCENES=[SCENES,SCSS];})();
 (function(){
 if(!window.EXO||!window.EXO.H)return;
 const X=window.EXO,H=X.H,{S,esc,refLab,act}=H;
@@ -2245,9 +2366,7 @@ const seen=()=>S.get('meridiens-videos',{});
 const EMB=!!window.MER_HORS,NEW='https://kamworc.github.io/meridiens/';
 const css=`
 .vd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:18px}
-.vd-h{font-size:21px;margin:30px 0 0}.vd-h small{font:600 14px Inter,sans-serif;color:var(--muted)}.vd-h+.vd-grid{margin-top:12px}
 .vd-card{display:flex;flex-direction:column;background:var(--soft);border-radius:16px;overflow:hidden;color:var(--ink);text-decoration:none}
-.vd-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.08)}
 .vd-pos{position:relative;aspect-ratio:16/9;display:flex;align-items:flex-end;padding:14px 16px;color:#fff;background:linear-gradient(135deg,var(--a,#0b3954),var(--b,#1d4e89))}
 .vd-pos .pl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center}
 .vd-pos .pl::after{content:"";border-left:18px solid #e8543a;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
@@ -2270,7 +2389,7 @@ body.vd-wide .x-wrap{max-width:1240px}
 .vd-live{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start;margin-top:16px}
 .vd-stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden}
 .vd-stage iframe,.vd-stage>div{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vd-fail{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
+.vd-fail{background:rgba(6,18,27,.8);display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
 .vd-fail a{color:#fff;font-weight:700}
 .vd-side{background:var(--soft);border-radius:16px;padding:14px 12px;display:flex;flex-direction:column}
 .vd-side h2{font-size:18px;margin:2px 8px 6px}
@@ -2288,21 +2407,159 @@ body.vd-wide .x-wrap{max-width:1240px}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const PAL=[['#0b3954','#1d4e89'],['#7c2d12','#c2410c'],['#3b0764','#7c3aed'],['#064e3b','#059669'],['#831843','#db2777'],['#1e3a8a','#0891b2']];
-const pal=i=>`--a:${PAL[i%PAL.length][0]};--b:${PAL[i%PAL.length][1]}`;
 let flt='all';
+const [SCENE,SCSS]=window.MER_SCENES||[()=>'',''];
+/* deux couleurs par catégorie : fond des vignettes et voile sous les titres */
+const PALC=[['#8f2f28','#d9793f'],['#16222d','#4b5e68'],['#08202b','#1c6470'],['#17639a','#4f9fc4'],['#0d2b7e','#2f66c8'],['#7a1c42','#d9596a'],['#075a68','#2fa3a3'],['#20302b','#5d7a62']];
+const catPal=c=>{const p=PALC[c]||PAL[0];return `--a:${p[0]};--b:${p[1]}`};
+const MOVE=matchMedia('(prefers-reduced-motion: reduce)'),HOV=matchMedia('(hover:hover)');
+st.textContent+=SCSS+`
+.x-wrap.vd-w{max-width:1160px}
+.vd-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 22px}.vd-top .x-chips{margin:0}
+.vd-top .x-btn{margin:0;min-height:40px}
+.vd-cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.vd-cat{position:relative;display:block;aspect-ratio:4/5;border-radius:22px;overflow:hidden;color:#fff;text-decoration:none;background:var(--a);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;-webkit-tap-highlight-color:transparent;isolation:isolate}
+.vd-sc{position:absolute;inset:0;overflow:hidden;background:var(--a)}
+.vd-sc .vs{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.vd-cat .vd-sc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--a) 0,transparent 46%)}
+.vd-cat .tt{position:absolute;left:18px;right:14px;top:16px;font:800 21px/1.14 Plus Jakarta Sans,system-ui,sans-serif;letter-spacing:-.015em}
+.vd-cat .tt small{display:block;font:600 14px/1.3 Inter,sans-serif;letter-spacing:0;margin-top:6px;opacity:.92}
+.vd-prog{display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.3);overflow:hidden}
+.vd-prog i{display:block;height:100%;border-radius:9px;background:#fff;transform-origin:0 50%;animation:vd-plein .9s cubic-bezier(.2,.8,.2,1) .25s backwards}
+.vd-cat .vd-prog{position:absolute;left:16px;right:16px;bottom:14px}
+.vd-cat:focus-visible,.vd-card:focus-visible,.vd-next:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.vd-cat:active{transform:scale(.97)}
+.vd-back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink);text-decoration:none}
+.vd-back:hover{text-decoration:underline}
+.vd-tete{position:relative;border-radius:24px;overflow:hidden;height:360px;color:#fff;background:var(--a);isolation:isolate}
+.vd-tete .vd-sc::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--a) 4%,transparent 56%)}
+.vd-tete .in{position:absolute;left:32px;top:30px;width:min(46%,430px)}
+.vd-tete h1{color:#fff;font-size:clamp(30px,3.4vw,42px);line-height:1.06;margin:0 0 12px}
+.vd-tete p{margin:0 0 18px;font-size:17px;line-height:1.45}
+.vd-tete .in small{display:block;font:600 14px Inter,sans-serif;margin-top:8px}
+.vd-strip{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 12px;scrollbar-width:none;margin:0 0 6px}.vd-strip::-webkit-scrollbar{display:none}
+.vd-strip a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:999px;background:var(--soft);color:var(--ink);font:600 14px Inter,sans-serif;text-decoration:none;transition:background .2s}
+.vd-strip a[aria-current]{background:var(--ink);color:var(--bg)}
+.vd-card{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;-webkit-tap-highlight-color:transparent}
+.vd-card:active{transform:scale(.98)}
+.vd-pos{overflow:hidden}
+.vd-pos img{transition:opacity .5s}
+.vd-pos .pl{transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .3s}
+.vd-pos .av{position:absolute;inset:0;opacity:0;transition:opacity .45s}
+.vd-pos .av.on{opacity:1}
+.vd-pos .av img{animation:vd-zoom 4s linear both}
+.vd-pos .fil{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.3);z-index:2;opacity:0;transition:opacity .3s}
+.vd-pos .fil i{display:block;height:100%;background:#ff6b4a;transform-origin:0 50%;transform:scaleX(0)}
+.vd-pos.vif .pl{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+.vd-pos.vif .fil{opacity:1}.vd-pos.vif .fil i{animation:vd-plein 4.8s linear infinite}
+.vd-pos b,.vd-pos .pl,.vd-pos .ok{z-index:3}
+.vd-in{animation:vd-in .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*50ms)}
+.vd-next{position:relative;display:block;height:210px;margin-top:34px;border-radius:22px;overflow:hidden;color:#fff;text-decoration:none;background:var(--a);isolation:isolate}
+.vd-next .vd-sc::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--a) 10%,transparent 62%)}
+.vd-next .tt{position:absolute;left:24px;top:24px;width:min(38%,420px);font:800 25px/1.15 Plus Jakarta Sans,system-ui,sans-serif}
+.vd-next .tt small{display:block;font:600 14px Inter,sans-serif;margin-bottom:6px}
+.vd-h2{font-size:22px;margin:30px 0 14px}
+@media(hover:hover){.vd-cat:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(6,24,36,.26)}.vd-cat:hover .vs,.vd-next:hover .vs{transform:scale(1.06)}.vd-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(6,24,36,.16)}.vd-strip a:not([aria-current]):hover{background:var(--line)}}
+@media(max-width:1180px){.vd-cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.vd-cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vd-cat{aspect-ratio:3/4;border-radius:18px}.vd-cat .tt{font-size:17px;left:14px;top:14px}.vd-cat .tt small{font-size:13px}.vd-cat .vd-prog{left:14px;right:14px;bottom:12px}
+ .vd-tete{height:auto;aspect-ratio:1/1.06;max-height:470px;width:100%}.vd-tete .vd-sc::after{background:linear-gradient(180deg,var(--a) 12%,transparent 62%)}.vd-tete .in{left:18px;right:18px;top:18px;width:auto}.vd-tete h1{font-size:27px;margin-bottom:8px}.vd-tete p{font-size:15px;margin-bottom:12px}
+ .vd-next .tt{width:58%;font-size:22px}.vd-strip{margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}}
+@keyframes vd-in{from{opacity:0;transform:translateY(26px) scale(.97)}}
+@keyframes vd-plein{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes vd-zoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+.vd-tete,.vd-stage{view-transition-name:vd-scene}
+::view-transition-group(vd-scene){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.8,.2,1);border-radius:22px;overflow:hidden}
+::view-transition-old(vd-scene),::view-transition-new(vd-scene){height:100%;width:100%;object-fit:cover;animation-duration:.35s}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+@media(prefers-reduced-motion:reduce){.vd-in,.vd-prog i,.vd-pos .av img{animation:none}.vd-cat,.vd-card,.vd-sc .vs{transition:none}}
+`;
+const fr=t=>esc(t).replace(/ ([?!:;»])/g,'\u00a0$1');
+const catHash=c=>'#videos-'+CT[c][2];
+const garde=v=>flt==='all'||v.refs.some(r=>r[0]===flt);
+const vues=L=>{const A=seen();return L.filter(v=>A[v.id]&&A[v.id].vu).length};
+const scene=(c,hero)=>`<span class="vd-sc">${SCENE(c,hero)}</span>`;
+const prog=(n,t)=>`<span class="vd-prog"><i style="width:${t?100*n/t:0}%"></i></span>`;
+const pl=(n,m)=>n+' '+m+(n>1?'s':'');
+const thumb=(v,n)=>`https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/${n}.jpg`;
+function card(v,i,SN){const vu=SN[v.id]&&SN[v.id].vu;return `<a class="vd-card vd-in" data-v="${esc(v.id)}" style="--i:${Math.min(i,9)}" href="#video-${key(v)}"><div class="vd-pos" style="${catPal(v.cat)}">${EMB?`<img src="${thumb(v,'hqdefault')}" alt="" loading="lazy" onerror="this.remove()">`:''}<span class="pl" aria-hidden="true"></span><b>${esc(v.type)}${v.duree?' · '+esc(v.duree):''}</b>${vu?'<span class="ok">✓ Vue</span>':''}<span class="fil" aria-hidden="true"><i></i></span></div><div class="tx"><span class="t">${fr(v.titre)}</span><span class="m">${esc(v.chaine)} · ${v.refs.map(r=>esc(refLab(r))).join(', ')}</span></div></a>`}
+const chips=()=>`<div class="x-chips" role="group" aria-label="Choisir un concours">${[['all','Tout'],['b','DGFiP'],['j','Douanes']].map(o=>`<button class="x-chip" data-f="${o[0]}" aria-pressed="${flt===o[0]}">${o[1]}</button>`).join('')}</div>`;
+/* ---------- passages d'une page à l'autre : l'affiche s'agrandit et devient le bandeau ---------- */
+const POS={};let ici='';
+function va(h,el,retour){
+ const de=location.hash;if(!retour){POS[de]=scrollY;delete POS[h]}
+ const nom=(e,n)=>{if(e)e.style.viewTransitionName=n},fixe=()=>view().querySelectorAll('.vd-tete,.vd-stage').forEach(e=>nom(e,'none'));
+ if(!document.startViewTransition||MOVE.matches||de===h){location.hash=h;return}
+ if(el){fixe();nom(el,'vd-scene')}
+ let cible=null;
+ const t=document.startViewTransition(()=>new Promise(ok=>{
+  const f=()=>setTimeout(()=>{if(retour){cible=view().querySelector(retour);if(cible){fixe();nom(cible,'vd-scene')}}ok()},0);
+  addEventListener('hashchange',f,{once:true});setTimeout(ok,700);location.hash=h}));
+ t.finished.catch(()=>{}).then(()=>{nom(cible,'');view().querySelectorAll('.vd-tete,.vd-stage').forEach(e=>nom(e,''))});
+}
+function lien(a,h,el,retour){if(a)a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();va(h,el&&el(),retour)})}
+/* ---------- vignettes vivantes : au survol, ou au milieu de l'écran sur téléphone ---------- */
+let vif=null,vifT=0,obs=[];
+function eteint(){clearInterval(vifT);if(vif){vif.classList.remove('vif');vif.querySelectorAll('.av').forEach(x=>{x.classList.remove('on');setTimeout(()=>x.remove(),450)});vif=null}}
+function anime(pos){
+ if(pos===vif)return;eteint();if(!pos||MOVE.matches)return;vif=pos;
+ const v=V.find(x=>x.id===pos.closest('.vd-card').dataset.v),couche=h=>{const d=document.createElement('span');d.className='av';d.innerHTML=h;pos.appendChild(d);return d};
+ if(!pos.querySelector(':scope>img')){const d=couche(SCENE(v.cat));pos.classList.add('vif');requestAnimationFrame(()=>d.classList.add('on'));return}
+ if(navigator.connection&&navigator.connection.saveData)return;
+ /* trois images prises par YouTube au quart, à la moitié et aux trois quarts de la vidéo */
+ let k=0;const F=[];['hq1','hq2','hq3'].forEach((q,i)=>{const im=new Image();im.alt='';im.onload=()=>{if(vif!==pos||im.naturalWidth<200)return;const d=couche('');d.appendChild(im);F[i]=d;if(!pos.classList.contains('vif')){pos.classList.add('vif');tour()}};im.src=thumb(v,q)});
+ function tour(){const L=F.filter(Boolean);if(!L.length)return;const d=L[k++%L.length],im=d.firstChild;im.style.animation='none';im.offsetWidth;im.style.animation='';L.forEach(x=>x.classList.toggle('on',x===d))}
+ vifT=setInterval(()=>{if(!pos.isConnected)return eteint();tour()},1600);
+}
+function vie(){
+ obs.forEach(o=>o.disconnect());obs=[];eteint();
+ if(!('IntersectionObserver' in window))return;
+ const o=new IntersectionObserver(E=>E.forEach(e=>e.target.classList.toggle('vs-off',!e.isIntersecting)));obs.push(o);view().querySelectorAll('.vd-sc').forEach(x=>o.observe(x));
+ const P=[...view().querySelectorAll('.vd-card .vd-pos')];
+ if(HOV.matches){P.forEach(p=>{const c=p.closest('.vd-card');c.addEventListener('pointerenter',()=>anime(p));c.addEventListener('pointerleave',eteint);c.addEventListener('focus',()=>{if(c.matches(':focus-visible'))anime(p)});c.addEventListener('blur',eteint)});return}
+ let t=0;const m=new IntersectionObserver(E=>{E.forEach(e=>{e.target.mid=e.isIntersecting});clearTimeout(t);t=setTimeout(()=>{const c=innerHeight/2,L=P.filter(p=>p.mid&&p.isConnected).map(p=>{const r=p.getBoundingClientRect();return [Math.abs((r.top+r.bottom)/2-c),p]}).sort((a,b)=>a[0]-b[0]);anime(L.length?L[0][1]:null)},300)},{rootMargin:'-30% 0px -30% 0px',threshold:.3});
+ obs.push(m);P.forEach(p=>m.observe(p));
+}
+function pose(h){
+ const y=/^#video/.test(ici)?POS[h]:0;ici=h;if(y)setTimeout(()=>scrollTo(0,y),0);
+ view().querySelectorAll('.vd-card').forEach(a=>lien(a,a.getAttribute('href'),()=>{eteint();return a.querySelector('.vd-pos')}));
+ vie();
+}
+/* ---------- les huit affiches ---------- */
 function listPage(){
  stop();document.body.classList.remove('vd-wide');
  document.title='Vidéos · Méridiens';
- const SN=seen(),L=V.map((v,i)=>[v,i]).filter(([v])=>flt==='all'||(flt[0]==='c'?v.cat===+flt.slice(1):flt==='b'?v.refs.some(r=>r[0]==='b'):v.refs.some(r=>r[0]==='j')));
- const nv=V.filter(v=>SN[v.id]&&SN[v.id].vu).length;
- const card=([v,i])=>`<a class="vd-card" href="#video-${key(v)}"><div class="vd-pos" style="${pal(i)}">${EMB?`<img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`:''}<span class="pl" aria-hidden="true"></span><b>${esc(v.type)}${v.duree?' · '+esc(v.duree):''}</b>${SN[v.id]&&SN[v.id].vu?'<span class="ok">✓ Vue</span>':''}</div><div class="tx"><span class="t">${esc(v.titre)}</span><span class="m">${esc(v.chaine)} · ${v.refs.map(r=>esc(refLab(r))).join(', ')}</span></div></a>`;
- view().innerHTML=`<div class="x-wrap"><p class="meta"><b>Écouter</b> · ${V.length} vidéos · ${nv} vue${nv>1?'s':''}</p><h1>Vidéos</h1>
- <p class="x-intro">Uniquement des documentaires, des enquêtes et des archives, sur des chaînes officielles : Le Dessous des cartes, ARTE, l'INA, Le Monde. Chaque vidéo a son résumé ou ses repères, et les plus détaillées ont aussi des moments clés et des questions.</p>
- ${EMB?'<p class="vd-tip">Les vidéos se lisent ici, avec tes notes à côté. La lecture reprend là où tu t\'es arrêté.</p>':`<p class="vd-tip"><b>Le lecteur intégré est sur <a href="${NEW}#videos" target="_blank" rel="noopener">le nouveau Méridiens</a>.</b> Même site, avec la vidéo, les moments clés et tes notes sur la même page. Pour y emmener tes scores et tes notes : <a href="#transfert">transférer ma progression</a>.</p>`}
- <div class="x-chips" role="group" aria-label="Filtrer">${[['all','Toutes'],['b','Fiches bleues · DGFiP'],['j','Fiches jaunes · douanes'],...CT.map((c,i)=>['c'+i,c[1]])].map(o=>`<button class="x-chip" data-f="${o[0]}" aria-pressed="${flt===o[0]}">${o[1]}</button>`).join('')}</div>
- ${CT.map((c,n)=>[c,L.filter(([v])=>v.cat===n)]).concat([[['Autres'],L.filter(([v])=>!CT[v.cat])]]).filter(g=>g[1].length).map(g=>`<h2 class="vd-h">${esc(g[0][0])} <small>${g[1].length}</small></h2><div class="vd-grid">${g[1].map(card).join('')}</div>`).join('')}</div>`;
+ const SN=seen(),T=S.get('meridiens-videos-temps',{}),L=V.filter(garde),R=EMB?V.filter(v=>T[v.id]>20&&!(SN[v.id]&&SN[v.id].vu)).slice(0,3):[];
+ view().innerHTML=`<div class="x-wrap vd-w"><p class="meta"><b>Écouter</b> · ${pl(L.length,'vidéo')} · ${pl(vues(L),'vue')}</p><h1>Vidéos</h1>
+ <p class="x-intro">Des documentaires, des reportages et des archives, rangés par époque et par thème. Choisis une affiche.</p>
+ ${EMB?'':`<p class="vd-tip" style="margin-bottom:18px"><b>Le lecteur intégré est sur <a href="${NEW}#videos" target="_blank" rel="noopener">le nouveau Méridiens</a>.</b> Même site, avec la vidéo et tes notes sur la même page. Pour y emmener tes scores et tes notes : <a href="#transfert">transférer ma progression</a>.</p>`}
+ <div class="vd-top">${chips()}<button class="x-btn alt" id="vdhasard">Une vidéo au hasard</button></div>
+ <div class="vd-cats">${CT.map((c,n)=>[c,n,L.filter(v=>v.cat===n)]).filter(g=>g[2].length).map(([c,n,G],i)=>`<a class="vd-cat vd-in" data-c="${n}" style="--i:${i};${catPal(n)}" href="${catHash(n)}">${scene(n)}<span class="tt">${esc(c[1])}<small>${pl(G.length,'vidéo')}${vues(G)?' · '+pl(vues(G),'vue'):''}</small></span>${vues(G)?prog(vues(G),G.length):''}</a>`).join('')}</div>
+ ${R.length?`<h2 class="vd-h2">Reprendre où tu t'es arrêté</h2><div class="vd-grid" style="margin-top:0">${R.map((v,i)=>card(v,i,SN)).join('')}</div>`:''}</div>`;
  oldNotes();
  view().querySelectorAll('.x-chip').forEach(b=>b.onclick=()=>{flt=b.dataset.f;listPage()});
+ view().querySelectorAll('.vd-cat').forEach(a=>lien(a,a.getAttribute('href'),()=>a));
+ $('vdhasard').onclick=()=>{const N=L.filter(v=>!(SN[v.id]&&SN[v.id].vu)),Z=N.length?N:L,v=Z[Math.floor(Math.random()*Z.length)];va('#video-'+key(v),view().querySelector(`.vd-cat[data-c="${v.cat}"]`))};
+ pose('#videos');
+}
+/* ---------- une catégorie ---------- */
+function catPage(slug){
+ const n=CT.findIndex(c=>c[2]===slug);if(n<0){listPage();return}
+ stop();document.body.classList.remove('vd-wide');
+ const c=CT[n],SN=seen(),T=V.filter(v=>v.cat===n);let L=T.filter(garde);if(!L.length){flt='all';L=T}
+ document.title=c[1]+' · Vidéos · Méridiens';
+ const w=(n+1)%CT.length,petit=innerWidth<=760;
+ view().innerHTML=`<div class="x-wrap vd-w" style="padding-top:18px"><a class="vd-back" href="#videos">← Toutes les catégories</a>
+ <header class="vd-tete" style="${catPal(n)}">${scene(n,!petit)}<div class="in"><h1>${fr(c[0])}</h1><p>${esc(c[3])}</p>${vues(L)?prog(vues(L),L.length):''}<small>${pl(vues(L),'vue')} sur ${L.length}</small></div></header>
+ <nav class="vd-strip" aria-label="Catégories">${CT.map((x,i)=>`<a href="${catHash(i)}"${i===n?' aria-current="page"':''}>${esc(x[1])}</a>`).join('')}</nav>
+ <div class="vd-top" style="margin-bottom:0">${chips()}</div>
+ <div class="vd-grid">${L.map((v,i)=>card(v,i,SN)).join('')}</div>
+ <a class="vd-next" style="${catPal(w)}" href="${catHash(w)}">${scene(w,petit?0:2)}<span class="tt"><small>Catégorie suivante</small>${esc(CT[w][1])}</span></a></div>`;
+ view().querySelectorAll('.x-chip').forEach(b=>b.onclick=()=>{flt=b.dataset.f;const y=scrollY;catPage(slug);scrollTo(0,y)});
+ lien(view().querySelector('.vd-back'),'#videos',null,`.vd-cat[data-c="${n}"]`);
+ const s=view().querySelector('.vd-strip'),k=s.querySelector('[aria-current]');s.scrollLeft=k.offsetLeft-(s.clientWidth-k.offsetWidth)/2;
+ s.querySelectorAll('a').forEach(a=>lien(a,a.getAttribute('href')));
+ const x=view().querySelector('.vd-next');lien(x,catHash(w),()=>x);
+ pose(catHash(n));
 }
 /* Notes prises sur des vidéos retirées du choix : jamais perdues, affichées en bas de la liste. */
 const OLD={'mBdBXYJlo-M':'La guerre froide (Guillaume Cuvelier)','Mk-toR-CJfA':'Firmes transnationales (digiSchool)','NYyUVQShzgU':'La métropolisation (Lelivrescolaire.fr)','-NH7OdqbJ-M':"L'histoire de l'Union européenne (Toute l'Europe)",'hFyb9uPsdn8':'La Ve République (Mr EDO)','rPwnd3-9P8o':'Vichy, collaboration, Résistance (Salle104)','Xka-uYMIfj4':"La décolonisation (J't'explique)",'qVLFPHmdiHI':'Première Guerre mondiale (Les Bons Profs)','ikD0yE-XC7M':'Les Trente Glorieuses (Histoire & histoires)','aIelAksOrX4':'La crise de 1929 (Cliolix)','utK-jg5eOU0':"La métropolisation (Quoi de neuf dans l'urba ?)"};
@@ -2342,12 +2599,12 @@ function onePage(k){
  document.title=v.titre+' · Méridiens';
  const SN=seen(),me=SN[v.id]||{};const nk='meridiens-videonote-'+key(v);
  const prev=V[(i-1+V.length)%V.length],next=V[(i+1)%V.length];
- view().innerHTML=`<div class="x-wrap"><p class="meta"><b>Vidéo</b> · <a href="#videos" style="color:inherit">toutes les vidéos</a></p><h1 style="max-width:760px">${esc(v.titre)}</h1>
+ view().innerHTML=`<div class="x-wrap"><p class="meta"><b>Vidéo</b> · <a class="vd-ret" href="${CT[v.cat]?catHash(v.cat):'#videos'}" style="color:inherit">${CT[v.cat]?esc(CT[v.cat][1]):'toutes les vidéos'}</a></p><h1 style="max-width:760px">${esc(v.titre)}</h1>
  <p class="x-muted" style="margin-top:-6px">${esc(v.chaine)}${v.duree?' · '+esc(v.duree):''}${v.annee?" · "+esc(v.annee):""} · ${v.refs.map(r=>`<a href="#f-${r}">${esc(refLab(r))}</a>`).join(', ')}</p>
- ${EMB?`<div class="vd-live"><div class="vd-stick"><div class="vd-stage" id="vdstage"><div id="vdplayer"></div></div></div>
+ ${EMB?`<div class="vd-live"><div class="vd-stick"><div class="vd-stage" id="vdstage" style="background:#000 url(${thumb(v,'hqdefault')}) center/cover"><div id="vdplayer"></div></div></div>
  <aside class="vd-side">${v.moments.length?`<h2>Moments clés</h2><ul class="vd-mom">${v.moments.map(m=>`<li><button data-t="${m[0]}"><span class="tm">${mmss(m[0])}</span><span>${esc(m[1])}</span></button></li>`).join('')}</ul>`:''}
  <h2>Mes notes</h2><button class="x-btn alt" id="vdstamp">＋ Noter à 0:00</button><textarea class="vd-note" id="vdnote" placeholder="Écris pendant que la vidéo tourne…">${esc(localStorage.getItem(nk)||'')}</textarea></aside>`:`
- <a class="vd-hero" href="${NEW}#video-${key(v)}" target="_blank" rel="noopener"><div class="vd-pos" style="${pal(i)}"><span class="pl" aria-hidden="true"></span><b>▶ Regarder dans le nouveau Méridiens</b></div></a>`}
+ <a class="vd-hero" href="${NEW}#video-${key(v)}" target="_blank" rel="noopener"><div class="vd-pos" style="${catPal(v.cat)}">${scene(v.cat,innerWidth>760)}<span class="pl" aria-hidden="true"></span><b>▶ Regarder dans le nouveau Méridiens</b></div></a>`}
  <div class="vd-sec"><h2 style="margin-top:24px">${v.leger?'Le sujet et les repères':'Ce qui est dit'}</h2><p style="font-size:17px;line-height:1.6">${esc(v.resume)}</p>
  ${v.citation?`<p class="vd-cit">${esc(v.citation)}</p>`:''}
  ${v.attention?`<div class="vd-att"><b>Attention :</b> ${esc(v.attention)}</div>`:''}
@@ -2361,7 +2618,8 @@ function onePage(k){
  view().querySelectorAll('.p-facts .a').forEach(a=>{const t=()=>a.classList.toggle('v');a.onclick=t;a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
  let tm;$('vdnote').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(nk,e.target.value)}catch(_){}},400)};
  $('vdseen').onclick=()=>{const A=seen();if(A[v.id]&&A[v.id].vu){A[v.id].vu=false}else{A[v.id]={vu:true,d:Date.now()};act('video')}S.set('meridiens-videos',A);if(EMB){const m=A[v.id];$('vdseen').textContent=m.vu?'✓ Vue aujourd\'hui':'J\'ai regardé cette vidéo';$('vdseen').classList.toggle('alt',!!m.vu)}else onePage(k)};
- document.body.classList.toggle('vd-wide',EMB);
+ document.body.classList.toggle('vd-wide',EMB);ici='#video-'+k;vie();
+ if(CT[v.cat])lien(view().querySelector('.vd-ret'),catHash(v.cat),null,`.vd-card[data-v="${v.id}"] .vd-pos`);
  if(EMB){
   view().querySelectorAll('.vd-side .vd-mom button').forEach(b=>b.onclick=()=>{if(P&&P.seekTo){P.seekTo(+b.dataset.t,true);P.playVideo()}});
   $('vdstamp').onclick=()=>{const t=P&&P.getCurrentTime?P.getCurrentTime():0,n=$('vdnote');n.value+=(n.value&&!n.value.endsWith('\n')?'\n':'')+'['+mmss(t)+'] ';n.focus();n.setSelectionRange(n.value.length,n.value.length);n.dispatchEvent(new Event('input'))};
@@ -2369,6 +2627,7 @@ function onePage(k){
  }
 }
 X.add(/^#videos$/,'videos',listPage);
+X.add(/^#videos-([a-z0-9-]+)$/,'videos',m=>catPage(m[1]));
 X.add(/^#video-([A-Za-z0-9-]+)$/,'videos',m=>onePage(m[1]));
 function nav(){const d=$('nv-pq');if(!d||$('nv-videos'))return;const a=document.createElement('a');a.className='navl';a.id='nv-videos';a.href='#videos';a.style.setProperty('--g','var(--c1)');
  a.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Vidéos <small>nouveau</small>';

@@ -448,13 +448,14 @@ function charge(el,c,joue){if(!el||c.ty!=='court')return;CT=CT||new Map();let t=
  if(!t){const v=c.v,p=cs(),avec=!!p.s&&!podJoue();t={el,c,yt:v.s==='yt',muet:!avec,joue:false,pret:false,veut:false,ds:avec&&!!p.d};
   const fr=document.createElement('iframe');fr.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';fr.title=v.t;fr.referrerPolicy='strict-origin-when-cross-origin';
   fr.src=t.yt?`https://www.youtube.com/embed/${v.id}?start=${v.a}&end=${v.b}&autoplay=${joue?1:0}&mute=${avec?0:1}&controls=1&playsinline=1&rel=0&fs=0&enablejsapi=1&cc_load_policy=1&hl=fr&origin=${encodeURIComponent(location.origin)}`
-   :`https://www.tiktok.com/player/v1/${v.id}?autoplay=${joue?1:0}&muted=${avec?0:1}&loop=1&rel=0&description=0&music_info=0&native_context_menu=0&timestamp=0`;
-  t.fr=fr;t.aut=joue;const b=el.querySelector('.ct-v');b.textContent='';b.appendChild(fr);CT.set(c.k,t);
+   :`https://www.tiktok.com/player/v1/${v.id}?autoplay=1&muted=${avec?0:1}&loop=1&rel=0&description=0&music_info=0&native_context_menu=0&timestamp=0`;
+  t.fr=fr;/* TikTok : avec autoplay=0 le lecteur ne répond jamais ; avec 1 il attend d'être à l'écran pour partir */t.aut=joue;const b=el.querySelector('.ct-v');b.textContent='';b.appendChild(fr);CT.set(c.k,t);
   fr.onload=()=>{t.charge=1;if(t.yt)t.fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:c.k,channel:'widget'}),'https://www.youtube.com')}}
  if(joue){t.veut=true;if(t.pret&&!t.joue&&!t.pause)dis(t,'play');touche(t);bouton(t);
   /* rien ne démarre : on repasse en muet, puis on dit pourquoi */
-  clearTimeout(t.att);t.att=setTimeout(()=>{if(CT&&CT.get(c.k)===t&&t.veut&&!t.joue&&!t.pause){if(!t.ds){if(!t.muet){t.muet=true;dis(t,'mute')}dis(t,'play');bouton(t)}
-    b2(t)}},3500)}}
+  secours(t,3500)}}
+const secours=(t,ms)=>{clearTimeout(t.att);t.att=setTimeout(()=>{if(CT&&CT.get(t.c.k)===t&&t.veut&&!t.joue&&!t.pause){if(!t.ds){if(!t.muet){t.muet=true;dis(t,'mute')}dis(t,'play');bouton(t)}
+    b2(t)}},ms)};
 const b2=t=>{clearTimeout(t.att2);t.att2=setTimeout(()=>{if(CT&&CT.get(t.c.k)===t&&t.veut&&!t.pret)panne(t,navigator.onLine===false?'Pas de connexion : la vidéo attendra. Glisse pour continuer.':'La vidéo tarde à venir. Glisse pour continuer.')},6000)};
 function panne(t,m){if(t.el.querySelector('.ct-m'))return;const p=document.createElement('p');p.className='ct-m';p.textContent=m;t.el.querySelector('.ct-v').after(p)}
 /* mode « touche directe » : le voile qui sert à glisser s'efface jusqu'au son */
@@ -464,7 +465,7 @@ function son(t){const a=$('audio');if(podJoue())a.pause();const p=cs();p.s=1;S.s
  if(p.d){direct(t);return}
  t.essai=Date.now();dis(t,'unMute');dis(t,'play');t.muet=false;bouton(t);
  clearTimeout(t.ver);t.ver=setTimeout(()=>{if(CT&&CT.get(t.c.k)===t&&!t.pause&&(!t.joue||t.vm)){const p=cs();p.d=1;S.set(CKC,p);direct(t)}},1500)}
-function direct(t){const {el,c}=t;ote(c.k);charge(el,c,true)}
+function direct(t){const {el,c}=t;if(CT)[...CT.keys()].forEach(ote);/* la suivante aussi : préparée avec l'ancien réglage */charge(el,c,true)}
 function ote(k){const t=CT&&CT.get(k);if(!t)return;[t.att,t.att2,t.ver].forEach(clearTimeout);CT.delete(k);const b=t.el.querySelector('.ct-v');if(b){b.textContent='';b.classList.remove('on')}const m=t.el.querySelector('.ct-m');if(m)m.remove();const o=t.el.querySelector('.ct-o');if(o)o.classList.remove('pa')}
 /* carte n affichée : elle joue, la suivante se prépare, le reste s'arrête */
 let pre=0;
@@ -473,7 +474,9 @@ function joueC(box,n){clearTimeout(pre);const g=new Set([n,n+1].map(j=>L.C[j]&&L
  if(c.ty==='court')charge(box.children[n],c,true);
  pre=setTimeout(()=>{const d=L&&L.C[n+1],v=box.children[n+1];if(L&&L.i===n&&d&&d.ty==='court'&&v&&v.firstChild&&!cs().d)charge(v,d,false)},1400)}
 function etatC(t,e){const V=t.el.querySelector('.ct-v');
- if(e===1){t.joue=true;t.a1=1;clearTimeout(t.att2);const m=t.el.querySelector('.ct-m');if(m)m.remove();if(!t.veut){dis(t,'pause');return}V.classList.add('on');if(t.ds&&!t.vm){t.ds=false;t.muet=false;touche(t)}bouton(t)}
+ if(e===1){t.joue=true;t.a1=1;clearTimeout(t.att2);const m=t.el.querySelector('.ct-m');if(m)m.remove();if(!t.veut){dis(t,'pause');return}V.classList.add('on');if(t.ds&&!t.vm){t.ds=false;t.muet=false;touche(t)}
+  /* lancé avec le son mais le lecteur se dit muet : on le demande une fois */
+  else if(!t.yt&&(t.ds||!t.muet)&&t.vm&&!t.dem){t.dem=1;dis(t,'unMute');secours(t,1500)}bouton(t)}
  else if(e===2||e===-1){t.joue=false}
  else if(e===0){t.joue=false;if(t.veut){if(t.yt)dis(t,'seekTo',t.c.v.a);dis(t,'play')}}}
 const avance=(t,x)=>{const i=t.el.querySelector('.ct-p i');if(i)i.style.transform='scaleX('+Math.max(0,Math.min(1,x))+')'};

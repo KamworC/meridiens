@@ -72,7 +72,7 @@ function branche(h){
  view().querySelectorAll('.pod-play').forEach(b=>b.onclick=()=>{M().joue(+b.dataset.n)});
  const T=()=>view().querySelectorAll('.pod-c').forEach(c=>c.style.setProperty('--ph',c.querySelector('.pod-pos').offsetHeight+'px'));
  T();if(branche.o)branche.o.disconnect();if('ResizeObserver' in window){branche.o=new ResizeObserver(T);const g=view().querySelector('.vd-grid');if(g)branche.o.observe(g)}
- marque();pose(h);
+ marque();pose(h);if(window.MER_POD_PLUS)window.MER_POD_PLUS(h);
 }
 /* ---------- les affiches ---------- */
 function hub(f){
@@ -116,6 +116,7 @@ window.MER_ART=e=>{
  const A=$('podArt');if(!A)return;const n=cat(e),b=$('podBack');
  if(vu!==e.n){vu=e.n;A.setAttribute('style',catPal(CT[n]?n:0));A.querySelector('.bg').innerHTML=photo(e,true);A.querySelector('.ob').innerHTML=onde(e,innerWidth>760?90:46,1);$('podCred').textContent=EMB&&IMG[e.n]?IMG[e.n][1]:'';
   if(CT[n]){const c=b.cloneNode(true);c.href=hash(n);c.textContent='← '+CT[n][1];b.replaceWith(c);lien(c,hash(n),null,`.pod-c[data-n="${e.n}"] .pod-pos`)}}
+ if(window.MER_POD_PLUS)window.MER_POD_PLUS('episode',e);
 };
 const au=$('audio');['play','pause','ended'].forEach(t=>au.addEventListener(t,()=>{document.body.classList.toggle('pod-on',!au.paused&&!au.ended);marque()}));
 X.add(/^#podcasts$/,'podcasts',()=>hub());

@@ -532,6 +532,11 @@ function fil(){
   if(tp&&t.d-tp.d<320&&Math.hypot(t.x-tp.x,t.y-tp.y)<40){tp=null;const el=box.children[L.i],b=el&&el.querySelector('.co');if(!b)return;if(b.getAttribute('aria-pressed')!=='true')b.click();
    const h=new DOMParser().parseFromString(IC.co,'text/html').querySelector('svg');h.setAttribute('class','fil-co');h.style.left=t.x+'px';h.style.top=t.y+'px';document.querySelector('.fil').appendChild(h);setTimeout(()=>h.remove(),850)}
   else tp=t});box.addEventListener('pointercancel',()=>{tp=null});
+ /* molette : un geste = une carte. Sans cela, un cran ne dépasse pas la demi-carte et l'aimantation ramène en arrière.
+    Pavé tactile : l'élan envoie une longue suite d'événements, on attend un silence avant de repartir. */
+ let wf=0,wd=0,arme=true;box.addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;e.preventDefault();
+  const t=e.timeStamp,cran=e.deltaMode!==0||Math.abs(e.deltaY)>=100;if(t-wd>150)arme=true;wd=t;
+  if(t<wf||!(arme||cran)||Math.abs(e.deltaY)<4)return;arme=false;wf=t+650;va(e.deltaY>0?1:-1)},{passive:false});
  const N=view().querySelectorAll('.fil-n button');N[0].onclick=()=>va(-1);N[1].onclick=()=>va(1);
  view().querySelectorAll('.fl button').forEach(b=>b.onclick=()=>{const s=ls();s.f=b.dataset.f;S.set(LK,s);L=null;fil()});
  box.scrollTop=L.i*box.clientHeight;if(!box.children[L.i].firstChild)rend(box.children[L.i],L.C[L.i]);box.children[L.i].classList.add('on');box.focus({preventScroll:true})}

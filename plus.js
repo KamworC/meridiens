@@ -125,7 +125,7 @@ function hub(ref){
   <a class="p-act" style="--g:var(--c2)" href="${refHref(ref)}"><b>Relire la fiche</b><span>Recto et verso</span></a>
   ${qrc.map(q=>`<a class="p-act" style="--g:var(--c4)" href="#qrc-train-${q[0]}"><b>QRC en 20 min</b><span>${esc(q[2])}${(QT[q[0]]||[]).length?' · déjà faite':''}</span></a>`).join('')}
   ${eps.map(e=>`<a class="p-act" style="--g:var(--c1)" href="${epHref(e)}"><b>▶ ${esc(epLab(e))}</b><span>${esc(e.titre)}${localStorage.getItem('meridiens-'+e.n+'-done')?' · écouté':''}</span></a>`).join('')}
-  ${(window.VIDEOS||[]).filter(v=>v.refs.includes(ref)).map(v=>`<a class="p-act" style="--g:var(--c1)" href="#video-${v.id.replace(/[^A-Za-z0-9]/g,'-')}"><b>🎬 Vidéo · ${esc(v.duree)}</b><span>${esc(v.titre)}</span></a>`).join('')}
+  ${(window.VIDEOS||[]).filter(v=>v.refs.includes(ref)).map(v=>`<a class="p-act" style="--g:var(--c1)" href="#video-${v.id.replace(/[^A-Za-z0-9]/g,'-')}"><b>🎬 Vidéo${v.duree?' · '+esc(v.duree):''}</b><span>${esc(v.titre)}</span></a>`).join('')}
   ${(window.SCHEMAS||[]).filter(s=>s.refs.includes(ref)).map(s=>`<a class="p-act" style="--g:var(--c2)" href="#schema-${s.id}"><b>🗺️ Schéma</b><span>${esc(s.titre)}</span></a>`).join('')}
   ${suj.map(s=>`<a class="p-act" style="--g:var(--c4)" href="#sujet-${s.id}"><b>Dissertation</b><span>${esc(s.titre)}</span></a>`).join('')}
  </div>
@@ -359,7 +359,7 @@ function index(){
  D.defs.forEach(d=>I.push({g:'Définitions',t:d.term,s:d.def,h:'#f-'+d.ref,w:3}));
  D.trous.forEach(t=>I.push({g:'Faits et dates',t:t.q,a:t.ans,s:refLab(t.ref),h:'#f-'+t.ref,w:1}));
  D.cards.filter(c=>c.ans).forEach(c=>I.push({g:'Faits et dates',t:c.kw,a:c.ans.join(' · '),s:refLab(c.ref),h:'#f-'+c.ref,w:1}));
- (window.VIDEOS||[]).forEach(v=>I.push({g:'Podcasts',t:'Vidéo · '+v.titre,s:v.chaine+' · '+v.duree,h:'#video-'+v.id.replace(/[^A-Za-z0-9]/g,'-'),body:v.resume+' '+v.moments.map(m=>m[1]).join(' '),w:2}));
+ (window.VIDEOS||[]).forEach(v=>I.push({g:'Podcasts',t:'Vidéo · '+v.titre,s:v.chaine+(v.duree?' · '+v.duree:''),h:'#video-'+v.id.replace(/[^A-Za-z0-9]/g,'-'),body:v.resume+' '+v.moments.map(m=>m[1]).join(' '),w:2}));
  (window.SCHEMAS||[]).forEach(s=>I.push({g:'Pages',t:'Schéma · '+s.titre,s:s.sous,h:'#schema-'+s.id,body:s.retenir.join(' '),w:3}));
  (window.QRC_Q||[]).forEach(q=>I.push({g:'Sujets',t:q[2],s:'QRC · fiche bleue '+q[1],h:'#qrc-train-'+q[0],w:2}));
  (window.SUJETS||[]).forEach(s=>I.push({g:'Sujets',t:s.titre,s:'Dissertation · '+(s.src||''),h:'#sujet-'+s.id,w:2}));

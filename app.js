@@ -75,7 +75,7 @@ async function debut(){let s=null;try{s=sessionStorage.getItem('mer-suivi');sess
  bienvenue()}
 
 /* ---------- hors connexion ---------- */
-function images(){const P=Object.values(window.POD_IMG||{}).map(i=>i[0].replace(/\/330px-/,'/500px-')),V=(window.VIDEOS||[]).map(v=>v.img?v.img.replace('__SIZE__','620x350'):'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg');return P.concat(V)}
+function images(){const P=Object.values(window.POD_IMG||{}).map(i=>i[0].replace(/\/330px-/,'/500px-')),V=(window.VIDEOS||[]).filter(v=>!v.img).map(v=>'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg');return P.concat(V)}
 let bouge=false,vue=Date.now(),neuf=false;
 addEventListener('pointerdown',()=>{bouge=true},{capture:true,once:true});
 const joue=()=>[...document.querySelectorAll('audio,video')].some(a=>!a.paused)||[...document.querySelectorAll('iframe')].some(f=>f.offsetParent);

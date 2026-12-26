@@ -2,6 +2,26 @@
    GÉNÉRÉ par videos-src/build.py. Lecteur intégré seulement sur la version GitHub Pages (window.MER_HORS), lien YouTube sur claude.ai. */
 window.VIDEOS=[
 {
+"id": "arte-120441",
+"titre": "L'esclavage et ses réseaux",
+"chaine": "ARTE",
+"duree": "89 min",
+"refs": [
+"b13",
+"b15"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "La traite atlantique a enrichi l'Europe et façonné trois continents. Le film suit ce système jusqu'aux débats actuels sur la mémoire et les réparations. Repères : abolition en 1794, rétablissement en 1802, abolition définitive en 1848.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "120441-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/eaMFBT6RgNNSCmDKpz8NYg/__SIZE__",
+"fin": "2027-03-01",
+"cat": 0
+},
+{
 "id": "jfxkr0XgD5A",
 "titre": "20 juin 1789 : le serment du Jeu de paume",
 "chaine": "Quand l'histoire fait dates · ARTE",
@@ -14,6 +34,9 @@ window.VIDEOS=[
 "resume": "Comment une salle de jeu de Versailles devient un lieu fondateur. Le 20 juin 1789, trois jours après s'être proclamés Assemblée nationale, les députés du tiers état jurent de ne pas se séparer avant d'avoir donné une Constitution au royaume. La souveraineté commence à passer du roi à la nation.",
 "moments": [],
 "questions": [],
+"arte": "069117-007-A",
+"fin": "2027-12-31",
+"img": "https://api-cdn.arte.tv/img/v2/image/Uzk98F5mNxhYsb5QkNBKHd/__SIZE__",
 "cat": 0
 },
 {
@@ -30,6 +53,147 @@ window.VIDEOS=[
 "resume": "L'abolition est-elle seulement une victoire des idées ? L'émission confronte cette idée reçue à l'histoire. Repères français : première abolition en 1794, rétablissement par Bonaparte en 1802, abolition définitive le 27 avril 1848 avec Victor Schœlcher.",
 "moments": [],
 "questions": [],
+"arte": "123428-014-A",
+"fin": "2031-01-08",
+"img": "https://api-cdn.arte.tv/img/v2/image/hNtxwAQUEzpwBtkBNxxM2P/__SIZE__",
+"cat": 0
+},
+{
+"id": "arte-115019-012",
+"titre": "1er janvier 1804 : l'indépendance d'Haïti",
+"chaine": "Quand l'histoire fait dates · ARTE",
+"duree": "26 min",
+"refs": [
+"b13",
+"b15"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Saint-Domingue, la plus riche colonie française, devient le premier État né d'une révolte d'esclaves. Patrick Boucheron raconte une date longtemps passée sous silence en France.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "115019-012-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/3UwG6rSkWxLwey2q2E6mmP/__SIZE__",
+"fin": "2028-12-30",
+"cat": 0
+},
+{
+"id": "arte-086127-019",
+"titre": "7 septembre 1812 : Borodino, ou la Moskova",
+"chaine": "Quand l'histoire fait dates · ARTE",
+"duree": "26 min",
+"refs": [
+"b13"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "La même bataille porte deux noms, un russe et un français, et chaque camp la raconte comme une victoire. Une semaine plus tard, Napoléon entre dans Moscou, puis vient la retraite.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "086127-019-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/Ysg4ybEkKYNjZZdAp7RGKM/__SIZE__",
+"fin": "2027-12-31",
+"cat": 0
+},
+{
+"id": "arte-113570",
+"titre": "La locomotive du progrès : une histoire des chemins de fer",
+"chaine": "ARTE",
+"duree": "89 min",
+"refs": [
+"b10",
+"b21"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "Deux siècles de rail, de la machine à vapeur à la grande vitesse. Le train transporte le charbon, unifie les marchés et change l'idée même de distance : le cœur de l'industrialisation.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "113570-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/FeRaKbjqoPJDzzbXDenKiX/__SIZE__",
+"fin": "2027-04-09",
+"cat": 0
+},
+{
+"id": "-XSRGqzcaK4",
+"titre": "La machine à vapeur est-elle à l'origine de la révolution industrielle ?",
+"chaine": "Est-il vrai que… ? · ARTE",
+"duree": "23 min 47",
+"refs": [
+"b10"
+],
+"type": "Documentaire",
+"resume": "Une enquête d'historiens qui démonte une idée reçue. James Watt n'a pas inventé la machine à vapeur, il l'a perfectionnée : 80 ans avant lui, des inventeurs britanniques, dont Newcomen, s'en servaient pour vider l'eau des mines de charbon. Alors pourquoi la révolution industrielle naît-elle en Grande-Bretagne ? Le film compare avec la Chine, première économie mondiale jusqu'en 1800 : là-bas, le travail est bon marché et le charbon loin ; en Grande-Bretagne, c'est l'inverse, donc la machine devient rentable. S'y ajoutent la richesse de Londres, la maîtrise des mers et les colonies, qui fournissent le coton. Conclusion : pas une cause unique, mais un ensemble de facteurs.",
+"moments": [
+[
+70,
+"James Watt, le faux inventeur"
+],
+[
+131,
+"Les origines, dès l'Antiquité"
+],
+[
+318,
+"Pourquoi Londres passe au charbon"
+],
+[
+441,
+"L'énergie, facteur décisif"
+],
+[
+501,
+"Le charbon et les mines inondées"
+],
+[
+626,
+"Salaires élevés, énergie bon marché"
+],
+[
+687,
+"Pourquoi pas la Chine ?"
+],
+[
+874,
+"Une machine rentable en Grande-Bretagne seulement"
+],
+[
+999,
+"L'empire, les colonies et le coton"
+],
+[
+1125,
+"Un ensemble de facteurs, pas une cause unique"
+],
+[
+1187,
+"Les conséquences sur la planète"
+]
+],
+"questions": [
+[
+"À quoi servent les premières machines à vapeur britanniques ?",
+"À pomper l'eau des mines de charbon"
+],
+[
+"Qu'apporte James Watt ?",
+"Une machine perfectionnée et rotative, qui peut entraîner d'autres machines"
+],
+[
+"Pourquoi la machine est-elle rentable en Grande-Bretagne et pas en Chine ?",
+"Le travail y est cher et le charbon bon marché, l'inverse de la Chine"
+],
+[
+"Quel produit colonial nourrit l'industrie textile britannique ?",
+"Le coton"
+]
+],
+"arte": "123428-001-A",
+"fin": "2030-09-05",
+"img": "https://api-cdn.arte.tv/img/v2/image/BfqDWWmGGAFvaUJYmnigXo/__SIZE__",
 "cat": 0
 },
 {
@@ -120,97 +284,29 @@ window.VIDEOS=[
 "Metternich"
 ]
 ],
+"arte": "086127-010-A",
+"fin": "2027-12-31",
+"img": "https://api-cdn.arte.tv/img/v2/image/nHGSiRauePtsiee3TDGYkk/__SIZE__",
 "cat": 0
 },
 {
-"id": "-XSRGqzcaK4",
-"titre": "La machine à vapeur est-elle à l'origine de la révolution industrielle ?",
+"id": "arte-123428-024",
+"titre": "Le tourisme est-il né avec le chemin de fer ?",
 "chaine": "Est-il vrai que… ? · ARTE",
-"duree": "23 min 47",
+"duree": "21 min",
 "refs": [
+"b21",
 "b10"
 ],
-"type": "Documentaire",
-"resume": "Une enquête d'historiens qui démonte une idée reçue. James Watt n'a pas inventé la machine à vapeur, il l'a perfectionnée : 80 ans avant lui, des inventeurs britanniques, dont Newcomen, s'en servaient pour vider l'eau des mines de charbon. Alors pourquoi la révolution industrielle naît-elle en Grande-Bretagne ? Le film compare avec la Chine, première économie mondiale jusqu'en 1800 : là-bas, le travail est bon marché et le charbon loin ; en Grande-Bretagne, c'est l'inverse, donc la machine devient rentable. S'y ajoutent la richesse de Londres, la maîtrise des mers et les colonies, qui fournissent le coton. Conclusion : pas une cause unique, mais un ensemble de facteurs.",
-"moments": [
-[
-70,
-"James Watt, le faux inventeur"
-],
-[
-131,
-"Les origines, dès l'Antiquité"
-],
-[
-318,
-"Pourquoi Londres passe au charbon"
-],
-[
-441,
-"L'énergie, facteur décisif"
-],
-[
-501,
-"Le charbon et les mines inondées"
-],
-[
-626,
-"Salaires élevés, énergie bon marché"
-],
-[
-687,
-"Pourquoi pas la Chine ?"
-],
-[
-874,
-"Une machine rentable en Grande-Bretagne seulement"
-],
-[
-999,
-"L'empire, les colonies et le coton"
-],
-[
-1125,
-"Un ensemble de facteurs, pas une cause unique"
-],
-[
-1187,
-"Les conséquences sur la planète"
-]
-],
-"questions": [
-[
-"À quoi servent les premières machines à vapeur britanniques ?",
-"À pomper l'eau des mines de charbon"
-],
-[
-"Qu'apporte James Watt ?",
-"Une machine perfectionnée et rotative, qui peut entraîner d'autres machines"
-],
-[
-"Pourquoi la machine est-elle rentable en Grande-Bretagne et pas en Chine ?",
-"Le travail y est cher et le charbon bon marché, l'inverse de la Chine"
-],
-[
-"Quel produit colonial nourrit l'industrie textile britannique ?",
-"Le coton"
-]
-],
-"cat": 0
-},
-{
-"id": "DErhOhB0KjM",
-"titre": "Le 1er mai : histoire d'une date",
-"chaine": "Quand l'histoire fait dates · ARTE",
-"duree": "",
-"refs": [
-"b10"
-],
-"type": "Documentaire",
+"type": "Magazine",
 "leger": true,
-"resume": "D'où vient la fête des travailleurs ? De la grève de Chicago en 1886 à l'appel de l'Internationale ouvrière en 1889 pour la journée de huit heures, puis à la fusillade de Fourmies en 1891 : une date qui résume les luttes ouvrières de l'âge industriel.",
+"resume": "Avant le train, il y avait déjà les pèlerins et le goût romantique des paysages. L'émission montre ce que le rail a vraiment changé : le nombre de voyageurs et le prix du voyage.",
 "moments": [],
 "questions": [],
+"seul": true,
+"arte": "123428-024-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/9ChyQY63QZtx3NMaxv2q3f/__SIZE__",
+"fin": "2030-09-19",
 "cat": 0
 },
 {
@@ -227,6 +323,65 @@ window.VIDEOS=[
 "resume": "En octobre 1860, pendant la seconde guerre de l'opium, les troupes françaises et britanniques pillent le palais d'Été, puis les Britanniques l'incendient. Un épisode clé de ce que la Chine appelle le « siècle d'humiliation », toujours présent dans son discours de puissance.",
 "moments": [],
 "questions": [],
+"arte": "086127-004-A",
+"fin": "2027-12-31",
+"img": "https://api-cdn.arte.tv/img/v2/image/K7UuchR5tF3oCsKeMHz4PK/__SIZE__",
+"cat": 0
+},
+{
+"id": "arte-123428-009",
+"titre": "A-t-on toujours fait grève ?",
+"chaine": "Est-il vrai que… ? · ARTE",
+"duree": "23 min",
+"refs": [
+"b10"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "De l'Égypte ancienne aux usines, l'histoire d'une arme collective. Repères français : droit de grève en 1864, syndicats autorisés en 1884.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "123428-009-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/ySe5dPjvVh8pq3QB4CHRkW/__SIZE__",
+"fin": "2030-12-11",
+"cat": 0
+},
+{
+"id": "arte-103517-001",
+"titre": "Capitalisme américain : le culte de la richesse",
+"chaine": "ARTE",
+"duree": "3 épisodes",
+"refs": [
+"b23",
+"b14"
+],
+"type": "Série",
+"leger": true,
+"resume": "De la fortune des grands industriels après 1870 au krach de 1929 et au New Deal, puis au retour des milliardaires après 1980. L'histoire d'un pays et de son rapport à l'argent.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "103517-001-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/C7HdxbH7hSLQTVzwR6Rgb4/__SIZE__",
+"fin": "2028-08-23",
+"serie": [
+[
+"103517-001-A",
+"Le paradis des millionnaires (1870-1920)",
+57
+],
+[
+"103517-002-A",
+"Faire casquer les riches (1921-1946)",
+60
+],
+[
+"103517-003-A",
+"Qui veut gagner des milliards ? (1981 à aujourd'hui)",
+59
+]
+],
 "cat": 0
 },
 {
@@ -246,6 +401,25 @@ window.VIDEOS=[
 "cat": 0
 },
 {
+"id": "arte-115019-014",
+"titre": "24 septembre 1877 : la fin des samouraïs",
+"chaine": "Quand l'histoire fait dates · ARTE",
+"duree": "26 min",
+"refs": [
+"b23"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "À Shiroyama, l'armée moderne de l'empereur écrase les derniers samouraïs révoltés. Une bonne image pour raconter l'ère Meiji et la modernisation à marche forcée du Japon.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "115019-014-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/EVWJpzTfcEnmRMPTu9yd66/__SIZE__",
+"fin": "2028-12-30",
+"cat": 0
+},
+{
 "id": "nNEIrKw6xTU",
 "titre": "Toute l'Afrique a-t-elle été colonisée ?",
 "chaine": "Est-il vrai que… ? · ARTE",
@@ -259,6 +433,27 @@ window.VIDEOS=[
 "resume": "Une idée reçue passée au crible. Repères utiles : la conférence de Berlin (1884-1885) fixe les règles du partage entre Européens, l'Éthiopie bat l'Italie à Adoua en 1896, et le Liberia est indépendant depuis 1847.",
 "moments": [],
 "questions": [],
+"arte": "123428-022-A",
+"fin": "2031-05-21",
+"img": "https://api-cdn.arte.tv/img/v2/image/dXfryGjEDqNom2oKP6QRCW/__SIZE__",
+"cat": 0
+},
+{
+"id": "DErhOhB0KjM",
+"titre": "Le 1er mai : histoire d'une date",
+"chaine": "Quand l'histoire fait dates · ARTE",
+"duree": "",
+"refs": [
+"b10"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "D'où vient la fête des travailleurs ? De la grève de Chicago en 1886 à l'appel de l'Internationale ouvrière en 1889 pour la journée de huit heures, puis à la fusillade de Fourmies en 1891 : une date qui résume les luttes ouvrières de l'âge industriel.",
+"moments": [],
+"questions": [],
+"arte": "115019-001-A",
+"fin": "2028-12-30",
+"img": "https://api-cdn.arte.tv/img/v2/image/Tz9Ji6byynHWWUiD4MQtpe/__SIZE__",
 "cat": 0
 },
 {
@@ -277,6 +472,26 @@ window.VIDEOS=[
 "cat": 1
 },
 {
+"id": "arte-127020",
+"titre": "1914-1918 : des Indochinois au secours de la France",
+"chaine": "ARTE",
+"duree": "47 min",
+"refs": [
+"b12",
+"b15"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "Plus de 90 000 soldats et ouvriers viennent d'Indochine servir la France en guerre. Leurs espoirs déçus nourrissent ensuite le nationalisme vietnamien.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "127020-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/XjtDbFeD4XPAMBEmFrouK7/__SIZE__",
+"fin": "2027-03-14",
+"cat": 1
+},
+{
 "id": "VukC1czFnKU",
 "titre": "Deux poilus racontent l'armistice du 11 novembre 1918",
 "chaine": "INA Histoire",
@@ -289,6 +504,123 @@ window.VIDEOS=[
 "resume": "Deux anciens combattants se souviennent du 11 novembre 1918. L'armistice est signé à Rethondes et prend effet à 11 heures. La France compte environ 1,4 million de morts.",
 "moments": [],
 "questions": [],
+"cat": 1
+},
+{
+"id": "arte-067244-001",
+"titre": "1918-1939 : les rêves brisés de l'entre-deux-guerres",
+"chaine": "ARTE",
+"duree": "8 épisodes",
+"refs": [
+"b6",
+"b14"
+],
+"type": "Série",
+"leger": true,
+"resume": "L'entre-deux-guerres raconté par des vies réelles : la paix de Versailles, les révolutions, le krach, la montée du nazisme, puis la marche vers la guerre. Huit épisodes, à voir dans l'ordre.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "067244-001-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/sVCEyfynhiEdSZbDmKB7hR/__SIZE__",
+"fin": "2029-09-30",
+"serie": [
+[
+"067244-001-A",
+"Survivre",
+52
+],
+[
+"067244-002-A",
+"Paix",
+53
+],
+[
+"067244-003-A",
+"Décisions",
+52
+],
+[
+"067244-004-A",
+"Révolution",
+52
+],
+[
+"067244-005-A",
+"Crash",
+52
+],
+[
+"067244-006-A",
+"Promesses",
+52
+],
+[
+"067244-007-A",
+"Trahisons",
+52
+],
+[
+"067244-008-A",
+"À la vie, à la mort",
+53
+]
+],
+"cat": 1
+},
+{
+"id": "arte-080114-001",
+"titre": "Goulag, une histoire soviétique",
+"chaine": "ARTE",
+"duree": "3 épisodes",
+"refs": [
+"b6"
+],
+"type": "Série",
+"leger": true,
+"resume": "Le système des camps, de la révolution de 1917 à l'après-Staline, avec archives et témoins. À relier à la terreur et au travail forcé dans une copie sur le stalinisme.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "080114-001-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/fWBoFX5AkrKtXAjLVsobUV/__SIZE__",
+"fin": "2027-11-21",
+"serie": [
+[
+"080114-001-A",
+"Origines 1917-1933",
+53
+],
+[
+"080114-002-A",
+"Prolifération 1934-1945",
+57
+],
+[
+"080114-003-A",
+"Apogée et agonie 1945-1957",
+57
+]
+],
+"cat": 1
+},
+{
+"id": "arte-106130-003",
+"titre": "Dictateurs, mode d'emploi : Mussolini",
+"chaine": "ARTE",
+"duree": "54 min",
+"refs": [
+"b6"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "Comment l'inventeur du fascisme prend le pouvoir et le garde. Repères : marche sur Rome en octobre 1922, lois fascistissimes en 1925-1926.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "106130-003-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/qHhrDsRBaA6QZPFMA6NNpE/__SIZE__",
+"fin": "2028-07-26",
 "cat": 1
 },
 {
@@ -308,6 +640,26 @@ window.VIDEOS=[
 "cat": 1
 },
 {
+"id": "arte-120854-008",
+"titre": "Hitler a-t-il inventé l'autoroute ?",
+"chaine": "Est-il vrai que… ? · ARTE",
+"duree": "25 min",
+"refs": [
+"b6",
+"b21"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Non, et c'est tout l'intérêt : l'émission démonte un mythe fabriqué par la propagande nazie. Un exemple précis à citer sur l'encadrement des esprits.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "120854-008-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/RsUEKywZjUSukbPaPUnKeZ/__SIZE__",
+"fin": "2030-05-31",
+"cat": 1
+},
+{
 "id": "kzPMsi7w2Oc",
 "titre": "1934 : une année explosive",
 "chaine": "INA Histoire",
@@ -321,6 +673,25 @@ window.VIDEOS=[
 "resume": "En France, l'émeute du 6 février 1934 ébranle la République et pousse les gauches à se rapprocher. En Allemagne, la Nuit des longs couteaux élimine les rivaux de Hitler, qui cumule tous les pouvoirs en août à la mort de Hindenburg.",
 "moments": [],
 "questions": [],
+"cat": 1
+},
+{
+"id": "arte-086122",
+"titre": "La nuit des longs couteaux",
+"chaine": "ARTE",
+"duree": "89 min",
+"refs": [
+"b6"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "Été 1934 : Hitler fait assassiner les chefs de la SA et ses rivaux. En trois jours, le régime montre que la violence d'État est devenue sa règle.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "086122-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/jibxVhEroavGvvHT5DdFka/__SIZE__",
+"fin": "2027-12-31",
 "cat": 1
 },
 {
@@ -356,6 +727,26 @@ window.VIDEOS=[
 "cat": 1
 },
 {
+"id": "arte-106130-005",
+"titre": "Dictateurs, mode d'emploi : Franco",
+"chaine": "ARTE",
+"duree": "54 min",
+"refs": [
+"b14",
+"b6"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "Des méthodes de la guerre coloniale à la guerre d'Espagne (1936-1939), puis une dictature conservatrice qui dure jusqu'en 1975.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "106130-005-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/WxSxRsbG4DTMHTpaF4XkzQ/__SIZE__",
+"fin": "2028-07-26",
+"cat": 1
+},
+{
 "id": "OvBoNnd2qVc",
 "titre": "1938 : l'année où l'Europe a cédé face à Hitler",
 "chaine": "INA Histoire",
@@ -388,6 +779,64 @@ window.VIDEOS=[
 "cat": 1
 },
 {
+"id": "arte-040218",
+"titre": "Hitler-Staline : la diagonale de la haine",
+"chaine": "ARTE",
+"duree": "89 min",
+"refs": [
+"b6",
+"b7"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "Deux dictatures mises en parallèle, l'une fondée sur la race, l'autre sur la classe. Du pacte d'août 1939 à l'invasion de l'URSS en juin 1941.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "040218-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/EMeuv7kmQhFwuco9uTRcDn/__SIZE__",
+"fin": "2027-06-19",
+"cat": 1
+},
+{
+"id": "arte-089067",
+"titre": "Pologne 1939 : des soldats aux criminels de guerre",
+"chaine": "ARTE",
+"duree": "52 min",
+"refs": [
+"b7"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "Dès l'invasion du 1er septembre 1939, la Wehrmacht s'en prend aux civils. Le film montre que la guerre d'anéantissement commence bien avant 1941.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "089067-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/8gfWaQjcVLJvG8nUHaoJin/__SIZE__",
+"fin": "2027-08-31",
+"cat": 1
+},
+{
+"id": "arte-124379",
+"titre": "Les Noirs au temps des nazis",
+"chaine": "ARTE",
+"duree": "43 min",
+"refs": [
+"b7"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "À partir du destin d'un marin déporté à Mauthausen, une enquête sur des victimes longtemps oubliées de la persécution nazie.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "124379-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/o2xwQ68dnQtvhQ3d9Zy9fA/__SIZE__",
+"fin": "2028-05-04",
+"cat": 1
+},
+{
 "id": "8sG1UdfCpik",
 "titre": "1940 : la France vit son pire cauchemar",
 "chaine": "INA Histoire",
@@ -401,6 +850,108 @@ window.VIDEOS=[
 "resume": "L'offensive allemande du 10 mai, l'exode, l'appel du 18 juin, l'armistice du 22 juin, puis les pleins pouvoirs votés à Pétain le 10 juillet. En octobre, premier statut des Juifs et rencontre de Montoire.",
 "moments": [],
 "questions": [],
+"cat": 1
+},
+{
+"id": "arte-131011",
+"titre": "Churchill parie sur la France",
+"chaine": "ARTE",
+"duree": "47 min",
+"refs": [
+"b8",
+"b7"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "Juin 1940 : pour éviter la capitulation, Londres propose une union franco-britannique. Un projet étonnant qui échoue de peu, à la veille de l'armistice.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "131011-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/GJbNAnrNZAXWDbqEgZLkqd/__SIZE__",
+"fin": "2027-05-04",
+"cat": 1
+},
+{
+"id": "arte-127017-001",
+"titre": "Le Transsaharien, le chemin de fer de Vichy",
+"chaine": "ARTE",
+"duree": "2 épisodes",
+"refs": [
+"b8",
+"b15"
+],
+"type": "Série",
+"leger": true,
+"resume": "Vichy relance un vieux rêve colonial : relier la Méditerranée au Niger. Sur le chantier, internés et travailleurs forcés subissent la violence des camps du désert.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "127017-001-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/cXnFTr4tJCz6TDumC3afrf/__SIZE__",
+"fin": "2027-06-28",
+"serie": [
+[
+"127017-001-A",
+"La folie des grandeurs dans le désert",
+54
+],
+[
+"127017-002-A",
+"Des rails pour la guerre",
+53
+]
+],
+"cat": 1
+},
+{
+"id": "arte-127474-001",
+"titre": "La stratégie du tapis de bombes",
+"chaine": "ARTE",
+"duree": "2 épisodes",
+"refs": [
+"b7"
+],
+"type": "Série",
+"leger": true,
+"resume": "Des villes anglaises sous les bombes en 1940 aux villes allemandes détruites jusqu'en 1945 : comment les civils deviennent une cible de la guerre totale.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "127474-001-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/p7dSPWtMqJd9hsWqUuzo2k/__SIZE__",
+"fin": "2027-06-29",
+"serie": [
+[
+"127474-001-A",
+"Sous les bombes",
+45
+],
+[
+"127474-002-A",
+"Détruire les villes allemandes",
+50
+]
+],
+"cat": 1
+},
+{
+"id": "arte-117733",
+"titre": "U-Boot, la menace fantôme",
+"chaine": "ARTE",
+"duree": "52 min",
+"refs": [
+"b7"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "Les sous-marins allemands ont-ils vraiment dominé l'Atlantique ? Un épisode des Coulisses de l'histoire, qui confronte le mythe et les faits.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "117733-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/MQikDWWmYAMNqVvL8iEi3L/__SIZE__",
+"fin": "2027-05-29",
 "cat": 1
 },
 {
@@ -420,6 +971,26 @@ window.VIDEOS=[
 "cat": 1
 },
 {
+"id": "arte-131013",
+"titre": "L'Asie dans la Seconde Guerre mondiale",
+"chaine": "ARTE",
+"duree": "52 min",
+"refs": [
+"b7",
+"b15"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "Japon, Chine, Inde : la guerre vue d'Asie. Elle ruine la puissance britannique et ouvre la voie aux indépendances.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "131013-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/7UUGKE97XLJpcQXHxKfgG6/__SIZE__",
+"fin": "2027-05-07",
+"cat": 1
+},
+{
 "id": "VBRkv0d5ZfE",
 "titre": "1942 : l'année où Hitler commence à perdre la guerre",
 "chaine": "INA Histoire",
@@ -436,6 +1007,57 @@ window.VIDEOS=[
 "cat": 1
 },
 {
+"id": "arte-093662-001",
+"titre": "1942, l'année où la guerre devient mondiale",
+"chaine": "ARTE",
+"duree": "6 épisodes",
+"refs": [
+"b7"
+],
+"type": "Série",
+"leger": true,
+"resume": "Des civils de tous les continents racontent 1942, mois par mois : conquêtes japonaises, « Solution finale », Stalingrad, El Alamein. L'année du tournant, vue d'en bas.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "093662-001-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/jSNX5HttpAc77R43e448ia/__SIZE__",
+"fin": "2027-05-08",
+"serie": [
+[
+"093662-001-A",
+"Janvier",
+57
+],
+[
+"093662-002-A",
+"Janvier-mars",
+57
+],
+[
+"093662-003-A",
+"Mars-mai",
+55
+],
+[
+"093662-004-A",
+"Mai-août",
+60
+],
+[
+"093662-005-A",
+"Août-novembre",
+54
+],
+[
+"093662-006-A",
+"Novembre-décembre",
+51
+]
+],
+"cat": 1
+},
+{
 "id": "N5QXVVi2c8o",
 "titre": "1943 : Stalingrad, Milice, Jean Moulin",
 "chaine": "INA Histoire",
@@ -449,6 +1071,45 @@ window.VIDEOS=[
 "resume": "L'année où la guerre bascule. Capitulation allemande à Stalingrad le 2 février, création de la Milice en janvier, STO en février. Le 27 mai, Jean Moulin réunit le Conseil national de la Résistance ; il est arrêté le 21 juin à Caluire.",
 "moments": [],
 "questions": [],
+"cat": 1
+},
+{
+"id": "arte-125680",
+"titre": "Marseille 1943 : anatomie d'une rafle",
+"chaine": "ARTE",
+"duree": "62 min",
+"refs": [
+"b8",
+"b7"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "En janvier 1943, le quartier du Vieux-Port est vidé, puis détruit, avec l'aide active de la police de Vichy. Un exemple précis de la collaboration d'État.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "125680-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/Kag2Z9s6cWhuqWFDEhzo6W/__SIZE__",
+"fin": "2027-04-01",
+"cat": 1
+},
+{
+"id": "arte-105568",
+"titre": "Romanin, l'autre Jean Moulin",
+"chaine": "ARTE",
+"duree": "53 min",
+"refs": [
+"b8"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "Avant d'unifier la Résistance, Jean Moulin dessinait et collectionnait sous le nom de Romanin. Un portrait intime du fondateur du CNR (27 mai 1943).",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "105568-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/6Jo2avtD764Z26S9HwfPHE/__SIZE__",
+"fin": "2027-04-26",
 "cat": 1
 },
 {
@@ -512,6 +1173,9 @@ window.VIDEOS=[
 "resume": "Le premier bombardement atomique de l'histoire, suivi de celui de Nagasaki le 9 août. Une date qui clôt la Seconde Guerre mondiale et ouvre l'âge nucléaire, donc l'équilibre de la terreur de la guerre froide.",
 "moments": [],
 "questions": [],
+"arte": "069117-003-A",
+"fin": "2027-12-31",
+"img": "https://api-cdn.arte.tv/img/v2/image/FnQaoz77tQEgckNzb23X2T/__SIZE__",
 "cat": 1
 },
 {
@@ -545,6 +1209,26 @@ window.VIDEOS=[
 "cat": 1
 },
 {
+"id": "arte-122709-010",
+"titre": "Money : la monnaie coloniale",
+"chaine": "ARTE",
+"duree": "23 min",
+"refs": [
+"b15",
+"j19"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "Le franc CFA, né en 1945, survit aux indépendances. L'épisode pose la question de la souveraineté des anciennes colonies.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "122709-010-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/bhwC4DBmMxu5Gkt9kQz5yZ/__SIZE__",
+"fin": "2031-01-07",
+"cat": 2
+},
+{
 "id": "VIxCncBv8Js",
 "titre": "1947 : la naissance de l'État d'Israël",
 "chaine": "INA Histoire",
@@ -558,6 +1242,131 @@ window.VIDEOS=[
 "resume": "Le 29 novembre 1947, l'ONU vote le partage de la Palestine en deux États. L'État d'Israël est proclamé le 14 mai 1948, et la première guerre israélo-arabe commence aussitôt.",
 "moments": [],
 "questions": [],
+"cat": 2
+},
+{
+"id": "arte-116152",
+"titre": "Tito, le maître de la Yougoslavie",
+"chaine": "ARTE",
+"duree": "91 min",
+"refs": [
+"b5"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "Communiste mais en rupture avec Staline dès 1948, Tito est l'un des pères du non-alignement. Son pays se défait dix ans après sa mort.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "116152-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/WBkcTsZcL2jZdt4cJnvJm5/__SIZE__",
+"fin": "2027-05-26",
+"cat": 2
+},
+{
+"id": "arte-118179",
+"titre": "L'album photo de la RDA",
+"chaine": "ARTE",
+"duree": "52 min",
+"refs": [
+"b5"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "Des photographes d'Allemagne de l'Est montrent la vie derrière le mur, entre scènes de tous les jours et images voulues par le régime.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "118179-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/6qtf7rTZePd7m7DyhmhpX5/__SIZE__",
+"fin": "2028-03-31",
+"cat": 2
+},
+{
+"id": "arte-057385-001",
+"titre": "Vietnam, de Ken Burns et Lynn Novick",
+"chaine": "ARTE",
+"duree": "9 épisodes",
+"refs": [
+"b5",
+"b15"
+],
+"type": "Série",
+"leger": true,
+"resume": "La grande série sur la guerre du Vietnam, de la fin de l'Indochine française (1954) à la chute de Saïgon (1975). Archives et témoins des deux camps.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "057385-001-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/P8qzVtfMUacizBPjsMhjXQ/__SIZE__",
+"fin": "2028-09-30",
+"serie": [
+[
+"057385-001-A",
+"Indochine, la fin",
+55
+],
+[
+"057385-002-A",
+"Insurrection",
+52
+],
+[
+"057385-003-A",
+"Le bourbier",
+56
+],
+[
+"057385-004-A",
+"Le doute",
+58
+],
+[
+"057385-005-A",
+"Révoltes",
+51
+],
+[
+"057385-006-A",
+"Fantômes",
+53
+],
+[
+"057385-007-A",
+"Mer de feu",
+54
+],
+[
+"057385-008-A",
+"Guerre civile",
+55
+],
+[
+"057385-009-A",
+"L'effondrement",
+56
+]
+],
+"cat": 2
+},
+{
+"id": "arte-082738",
+"titre": "Camp Century, une base secrète sous la glace",
+"chaine": "ARTE",
+"duree": "53 min",
+"refs": [
+"b5",
+"j20"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "En 1959, les États-Unis creusent une base au Groenland et rêvent d'y cacher des missiles nucléaires. La guerre froide explique déjà l'intérêt actuel pour l'île.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "082738-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/vV9YMNnG32TBvwCJYpNPZC/__SIZE__",
+"fin": "2027-03-01",
 "cat": 2
 },
 {
@@ -749,6 +1558,109 @@ window.VIDEOS=[
 "L'Algérie française, par des attentats"
 ]
 ],
+"arte": "086127-011-A",
+"fin": "2027-12-31",
+"img": "https://api-cdn.arte.tv/img/v2/image/4sjxQu7QKW6xQgSkqa3kGJ/__SIZE__",
+"cat": 2
+},
+{
+"id": "arte-107608-003",
+"titre": "Pieds-noirs, les exilés d'Algérie",
+"chaine": "ARTE",
+"duree": "32 min",
+"refs": [
+"b15"
+],
+"type": "Reportage",
+"leger": true,
+"resume": "En 1962, près d'un million de Français quittent l'Algérie dans l'urgence. Des familles racontent un départ qui ne se referme pas.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "107608-003-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/daKmS47d76kqWUJQEwzmNn/__SIZE__",
+"fin": "2027-06-08",
+"cat": 2
+},
+{
+"id": "arte-122728-018",
+"titre": "France-Algérie, une relation piégée ?",
+"chaine": "ARTE",
+"duree": "14 min",
+"refs": [
+"b15"
+],
+"type": "Entretien",
+"leger": true,
+"resume": "Émilie Aubry et Akram Belkaïd expliquent pourquoi la relation reste si difficile, plus de soixante ans après les accords d'Évian.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "122728-018-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/vCDcPu723Bhy7UVsgwptZ8/__SIZE__",
+"fin": "2028-02-20",
+"cat": 2
+},
+{
+"id": "arte-128119-001",
+"titre": "Mobutu, maître du jeu",
+"chaine": "ARTE",
+"duree": "4 épisodes",
+"refs": [
+"b15",
+"b5"
+],
+"type": "Série",
+"leger": true,
+"resume": "Du Congo indépendant et de l'assassinat de Lumumba (1961) à la chute du dictateur (1997). Trente-deux ans de pouvoir, soutenus par l'Occident au nom de la guerre froide.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "128119-001-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/e9XEWeub4KsuGKgTinpnoS/__SIZE__",
+"fin": "2027-05-31",
+"serie": [
+[
+"128119-001-A",
+"L'ombre de Lumumba",
+57
+],
+[
+"128119-002-A",
+"Authenticité",
+55
+],
+[
+"128119-003-A",
+"Descente aux enfers",
+55
+],
+[
+"128119-004-A",
+"Après moi, le déluge",
+55
+]
+],
+"cat": 2
+},
+{
+"id": "arte-122709-004",
+"titre": "Money : le roi dollar",
+"chaine": "ARTE",
+"duree": "22 min",
+"refs": [
+"j1",
+"b20"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "En 1971, Nixon met fin à la convertibilité du dollar en or. Pourtant, le dollar reste la monnaie du monde : un tournant à connaître sur la fin des Trente Glorieuses.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "122709-004-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/QTpCjbNnXxtohZTikHpigc/__SIZE__",
+"fin": "2031-01-07",
 "cat": 2
 },
 {
@@ -764,6 +1676,47 @@ window.VIDEOS=[
 "resume": "L'autre 11 septembre. L'armée du général Pinochet renverse le président socialiste Salvador Allende. Un exemple de guerre froide en Amérique latine, dans la zone d'influence des États-Unis.",
 "moments": [],
 "questions": [],
+"arte": "086127-020-A",
+"fin": "2027-12-31",
+"img": "https://api-cdn.arte.tv/img/v2/image/yUqu9j9Jq8AULWd2ybpNuF/__SIZE__",
+"cat": 2
+},
+{
+"id": "arte-116865",
+"titre": "Willy Brandt et l'espion venu de l'Est",
+"chaine": "ARTE",
+"duree": "43 min",
+"refs": [
+"b5"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "En 1974, le père de l'Ostpolitik doit démissionner : son proche conseiller travaillait pour la Stasi. La détente et ses coulisses.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "116865-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/wpPhnh6KMDzT3gPCk7YNPB/__SIZE__",
+"fin": "2027-10-31",
+"cat": 2
+},
+{
+"id": "arte-127072",
+"titre": "Le Printemps de Pékin",
+"chaine": "ARTE",
+"duree": "53 min",
+"refs": [
+"j10"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "De 1978 à 1981, des artistes et des citoyens réclament la liberté, au moment où Deng Xiaoping ouvre l'économie. L'ouverture économique, sans l'ouverture politique.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "127072-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/qW27zdm4cideNt35Ky4oTh/__SIZE__",
+"fin": "2027-08-31",
 "cat": 2
 },
 {
@@ -779,6 +1732,28 @@ window.VIDEOS=[
 "resume": "L'été 1989 en Allemagne de l'Est, juste avant la fin. La Hongrie ouvre sa frontière avec l'Autriche, les départs se multiplient, puis viennent les manifestations. Le Mur tombe le 9 novembre 1989, et l'Allemagne est réunifiée le 3 octobre 1990.",
 "moments": [],
 "questions": [],
+"arte": "118617-000-A",
+"fin": "2029-03-31",
+"img": "https://api-cdn.arte.tv/img/v2/image/kV9YvrtA629jYZ5r4hzaXf/__SIZE__",
+"cat": 2
+},
+{
+"id": "arte-069117-008",
+"titre": "11 février 1990 : Nelson Mandela est libre",
+"chaine": "Quand l'histoire fait dates · ARTE",
+"duree": "26 min",
+"refs": [
+"j19"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Après 27 ans de prison, Mandela sort et l'apartheid s'effondre peu à peu. Il est élu président en 1994.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "069117-008-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/5c6KiRhV9RNVDrhh2wHBN3/__SIZE__",
+"fin": "2027-12-31",
 "cat": 2
 },
 {
@@ -900,6 +1875,22 @@ window.VIDEOS=[
 "cat": 3
 },
 {
+"id": "HTmt6TqoW5s",
+"titre": "Mai 68 en images",
+"chaine": "INA Politique",
+"duree": "",
+"refs": [
+"b9",
+"b20"
+],
+"type": "Archives",
+"leger": true,
+"resume": "La révolte étudiante, la grève générale et la crise du pouvoir. Les accords de Grenelle datent du 27 mai, et de Gaulle dissout l'Assemblée le 30 mai 1968. Il quitte le pouvoir l'année suivante, après le référendum perdu d'avril 1969.",
+"moments": [],
+"questions": [],
+"cat": 3
+},
+{
 "id": "8F8dfNNC7pE",
 "titre": "1964 : la vie des travailleurs étrangers en France",
 "chaine": "INA Société",
@@ -916,19 +1907,22 @@ window.VIDEOS=[
 "cat": 3
 },
 {
-"id": "HTmt6TqoW5s",
-"titre": "Mai 68 en images",
-"chaine": "INA Politique",
-"duree": "",
+"id": "arte-126244-008",
+"titre": "Pourquoi dit-on « les Trente Glorieuses » ?",
+"chaine": "ARTE",
+"duree": "11 min",
 "refs": [
-"b9",
 "b20"
 ],
-"type": "Archives",
+"type": "Magazine",
 "leger": true,
-"resume": "La révolte étudiante, la grève générale et la crise du pouvoir. Les accords de Grenelle datent du 27 mai, et de Gaulle dissout l'Assemblée le 30 mai 1968. Il quitte le pouvoir l'année suivante, après le référendum perdu d'avril 1969.",
+"resume": "Karambolage raconte avec humour l'origine de l'expression de Jean Fourastié (1979). Dix minutes légères, la première séquence suffit.",
 "moments": [],
 "questions": [],
+"seul": true,
+"arte": "126244-008-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/jpJFtNN5Pyp7TfCAFTz7W9/__SIZE__",
+"fin": "2035-09-04",
 "cat": 3
 },
 {
@@ -961,6 +1955,26 @@ window.VIDEOS=[
 "resume": "En 1973, des agriculteurs voient la ville avancer sur leurs terres. Un document pour illustrer l'étalement urbain, la périurbanisation et le recul des terres agricoles.",
 "moments": [],
 "questions": [],
+"cat": 3
+},
+{
+"id": "arte-130515-001",
+"titre": "Comment réconcilier les villes et les campagnes ?",
+"chaine": "ARTE",
+"duree": "20 min",
+"refs": [
+"b11",
+"b19"
+],
+"type": "Entretien",
+"leger": true,
+"resume": "L'historien Sébastien Marot refuse l'opposition entre ville et campagne et imagine d'autres liens. Des idées pour conclure une copie sur l'aménagement.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "130515-001-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/Ev8jLRcrVQe9Z48GQNVH6Z/__SIZE__",
+"fin": "2032-04-23",
 "cat": 3
 },
 {
@@ -1060,6 +2074,9 @@ window.VIDEOS=[
 "Les accords de Matignon"
 ]
 ],
+"arte": "119961-016-A",
+"fin": "2032-03-26",
+"img": "https://api-cdn.arte.tv/img/v2/image/hA8jMBizxVVkX5dd99fx8k/__SIZE__",
 "cat": 3
 },
 {
@@ -1077,6 +2094,45 @@ window.VIDEOS=[
 "moments": [],
 "questions": [],
 "attention": "Vidéo d'actualité : elle montre la situation au jour de sa sortie. Vérifie les faits récents avant de les citer.",
+"cat": 3
+},
+{
+"id": "arte-125533-012",
+"titre": "Villes : face aux canicules",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"b24",
+"b11"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Les villes chauffent plus que les campagnes. Végétaliser, repeindre, isoler : tour du monde des réponses à un risque qui touche aussi la France.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "125533-012-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/sDBV5ytHzWBoWrN3gyJPiX/__SIZE__",
+"fin": "2032-12-30",
+"cat": 3
+},
+{
+"id": "arte-100296",
+"titre": "Tourisme de masse : faut-il arrêter de voyager ?",
+"chaine": "ARTE",
+"duree": "52 min",
+"refs": [
+"b21"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "Le tourisme fait vivre des régions entières et les abîme en même temps. Des sites saturés et des pistes pour voyager autrement.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "100296-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/NygZabo3xrw4WRrvFNsBPf/__SIZE__",
+"fin": "2027-09-30",
 "cat": 3
 },
 {
@@ -1200,23 +2256,6 @@ window.VIDEOS=[
 "cat": 4
 },
 {
-"id": "LQ4MdD5A2Lw",
-"titre": "Allemagne : changement d'époque",
-"chaine": "Le Dessous des cartes · ARTE",
-"duree": "",
-"refs": [
-"j9",
-"b1"
-],
-"type": "Documentaire",
-"leger": true,
-"resume": "La première économie de l'Union européenne face à la fin de son modèle : gaz russe bon marché, exportations vers la Chine et protection américaine. Le sujet « Allemagne » est tombé aux douanes en 2024.",
-"moments": [],
-"questions": [],
-"attention": "Vidéo d'actualité : elle montre la situation au jour de sa sortie. Vérifie les faits récents avant de les citer.",
-"cat": 4
-},
-{
 "id": "MsoDV4mXhPg",
 "titre": "Union européenne et Ukraine : l'élargissement en question",
 "chaine": "Le Dessous des cartes · ARTE",
@@ -1231,6 +2270,125 @@ window.VIDEOS=[
 "moments": [],
 "questions": [],
 "attention": "Vidéo d'actualité : elle montre la situation au jour de sa sortie. Vérifie les faits récents avant de les citer.",
+"cat": 4
+},
+{
+"id": "arte-132157",
+"titre": "La question de la Sarre",
+"chaine": "ARTE",
+"duree": "53 min",
+"refs": [
+"b1"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "De 1947 à 1957, une région allemande sous contrôle français devait devenir un territoire européen. Un compromis méconnu, aux origines de la réconciliation franco-allemande.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "132157-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/xLeefhnk5X6gEBh3ebqEyA/__SIZE__",
+"fin": "2027-05-06",
+"cat": 4
+},
+{
+"id": "arte-114573-019",
+"titre": "L'Union européenne penche-t-elle vers l'Est ?",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"b1",
+"b2"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Depuis l'élargissement de 2004 et la guerre en Ukraine, la Pologne et ses voisins pèsent davantage. Le centre de gravité de l'Union se déplace.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "114573-019-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/UYZfaAb43hjgpVSR4apLSg/__SIZE__",
+"fin": "2031-03-29",
+"cat": 4
+},
+{
+"id": "arte-132779-005",
+"titre": "L'Union peut-elle s'élargir sans éclater ?",
+"chaine": "ARTE",
+"duree": "9 min",
+"refs": [
+"b1",
+"b2"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Neuf minutes sur les prochains élargissements et sur les règles de vote qu'il faudrait changer pour que l'Union fonctionne à plus de trente.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "132779-005-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/6wu9jcCQgGUc83GyGxPFaS/__SIZE__",
+"fin": "2027-10-05",
+"cat": 4
+},
+{
+"id": "arte-122709-008",
+"titre": "Money : l'euro, monnaie incomplète",
+"chaine": "ARTE",
+"duree": "22 min",
+"refs": [
+"b1",
+"b2"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "Une monnaie commune sans budget commun : l'épisode explique la fragilité de la zone euro, née à Maastricht en 1992.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "122709-008-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/yczCUe8soD9ctCH8JDD6VB/__SIZE__",
+"fin": "2031-01-07",
+"cat": 4
+},
+{
+"id": "arte-125533-007",
+"titre": "Européens et Britanniques : quelles retrouvailles ?",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"b1",
+"b2"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Le Royaume-Uni est sorti de l'Union le 31 janvier 2020, mais les liens se renouent, surtout pour la défense.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "125533-007-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/uzASWEKf2sBAtnBVFnXUTG/__SIZE__",
+"fin": "2032-10-15",
+"cat": 4
+},
+{
+"id": "LQ4MdD5A2Lw",
+"titre": "Allemagne : changement d'époque",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "",
+"refs": [
+"j9",
+"b1"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "La première économie de l'Union européenne face à la fin de son modèle : gaz russe bon marché, exportations vers la Chine et protection américaine. Le sujet « Allemagne » est tombé aux douanes en 2024.",
+"moments": [],
+"questions": [],
+"attention": "Vidéo d'actualité : elle montre la situation au jour de sa sortie. Vérifie les faits récents avant de les citer.",
+"arte": "119961-017-A",
+"fin": "2032-03-19",
+"img": "https://api-cdn.arte.tv/img/v2/image/X2r6WqDrw8RZNVuADnoSdP/__SIZE__",
 "cat": 4
 },
 {
@@ -1314,6 +2472,26 @@ window.VIDEOS=[
 "Le RGPD"
 ]
 ],
+"arte": "133177-001-A",
+"fin": "2033-07-20",
+"img": "https://api-cdn.arte.tv/img/v2/image/AjaSrcwCwES3pLaXBwUaiY/__SIZE__",
+"cat": 4
+},
+{
+"id": "RLiRq84p58U",
+"titre": "Face à Trump, l'Union cherche d'autres voies",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "",
+"refs": [
+"j6",
+"b2"
+],
+"type": "Format court",
+"leger": true,
+"resume": "Comment l'Union européenne tente de diversifier ses partenaires commerciaux face aux droits de douane américains.",
+"moments": [],
+"questions": [],
+"attention": "Vidéo d'actualité : elle montre la situation au jour de sa sortie. Vérifie les faits récents avant de les citer.",
 "cat": 4
 },
 {
@@ -1334,20 +2512,42 @@ window.VIDEOS=[
 "cat": 4
 },
 {
-"id": "RLiRq84p58U",
-"titre": "Face à Trump, l'Union cherche d'autres voies",
+"id": "arte-125533-002",
+"titre": "Défense européenne : le grand réarmement",
 "chaine": "Le Dessous des cartes · ARTE",
-"duree": "",
+"duree": "12 min",
 "refs": [
-"j6",
-"b2"
+"b2",
+"j14"
 ],
-"type": "Format court",
+"type": "Magazine",
 "leger": true,
-"resume": "Comment l'Union européenne tente de diversifier ses partenaires commerciaux face aux droits de douane américains.",
+"resume": "Entre la guerre de la Russie en Ukraine et le retour de Donald Trump, l'Europe doit penser seule sa sécurité.",
 "moments": [],
 "questions": [],
-"attention": "Vidéo d'actualité : elle montre la situation au jour de sa sortie. Vérifie les faits récents avant de les citer.",
+"seul": true,
+"arte": "125533-002-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/3PUHPenoBpLWeSirLnJU86/__SIZE__",
+"fin": "2032-09-16",
+"cat": 4
+},
+{
+"id": "arte-133177-010",
+"titre": "Extrême droite : une tendance européenne",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"b2"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Italie, France, Allemagne : d'où viennent ces partis, ce qui les rapproche et ce qui les sépare, carte à l'appui.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "133177-010-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/HeUG9W3PWRw9vs6tVunLcF/__SIZE__",
+"fin": "2033-11-17",
 "cat": 4
 },
 {
@@ -1411,6 +2611,9 @@ window.VIDEOS=[
 "resume": "Une idée reçue sur les migrations passée au crible de l'histoire. Repère utile : des dizaines de millions d'Européens partent vers l'Amérique entre le milieu du XIXe siècle et les années 1920.",
 "moments": [],
 "questions": [],
+"arte": "123428-020-A",
+"fin": "2031-01-16",
+"img": "https://api-cdn.arte.tv/img/v2/image/QLaaqnraAJSbES95XEEW7b/__SIZE__",
 "cat": 4
 },
 {
@@ -1428,6 +2631,9 @@ window.VIDEOS=[
 "moments": [],
 "questions": [],
 "attention": "Vidéo d'actualité : elle montre la situation au jour de sa sortie. Vérifie les faits récents avant de les citer.",
+"arte": "125533-021-A",
+"fin": "2033-04-02",
+"img": "https://api-cdn.arte.tv/img/v2/image/vX58mpcehov5kV3NCWRpLM/__SIZE__",
 "cat": 4
 },
 {
@@ -1514,6 +2720,9 @@ window.VIDEOS=[
 "La « ceinture de rouille », vieille région industrielle des Grands Lacs"
 ]
 ],
+"arte": "125533-020-A",
+"fin": "2033-02-25",
+"img": "https://api-cdn.arte.tv/img/v2/image/ANiwXhXHGPtyq9frP2tTfa/__SIZE__",
 "cat": 5
 },
 {
@@ -1621,6 +2830,62 @@ window.VIDEOS=[
 "cat": 5
 },
 {
+"id": "arte-125682-001",
+"titre": "États-Unis : la révolution conservatrice",
+"chaine": "ARTE",
+"duree": "3 épisodes",
+"refs": [
+"j17"
+],
+"type": "Série",
+"leger": true,
+"resume": "Entre 1960 et 1980, une minorité conservatrice conquiert le Parti républicain, jusqu'à l'élection de Reagan. Utile pour comprendre l'Amérique de Trump.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "125682-001-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/8tpxadgEkkPwbHpAiVX6TP/__SIZE__",
+"fin": "2027-05-04",
+"serie": [
+[
+"125682-001-A",
+"Épisode 1",
+52
+],
+[
+"125682-002-A",
+"Épisode 2",
+54
+],
+[
+"125682-003-A",
+"Épisode 3",
+53
+]
+],
+"cat": 5
+},
+{
+"id": "arte-127410-030",
+"titre": "La guerre des puces, au-delà du duel États-Unis-Chine",
+"chaine": "ARTE",
+"duree": "16 min",
+"refs": [
+"j17",
+"j12"
+],
+"type": "Entretien",
+"leger": true,
+"resume": "Pourquoi les semi-conducteurs sont devenus une arme économique, et quels pays comptent dans cette chaîne de production.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "127410-030-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/b68xSRNBNWVyPWAwmekX8Q/__SIZE__",
+"fin": "2029-12-12",
+"cat": 5
+},
+{
 "id": "6aDvVxKdUdM",
 "titre": "Spécial Chine",
 "chaine": "Le Dessous des cartes · ARTE",
@@ -1635,6 +2900,104 @@ window.VIDEOS=[
 "moments": [],
 "questions": [],
 "attention": "Vidéo d'actualité : elle montre la situation au jour de sa sortie. Vérifie les faits récents avant de les citer.",
+"cat": 5
+},
+{
+"id": "arte-119961-023",
+"titre": "Chine : la grande panne",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j10"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Crise immobilière, consommation faible, population qui vieillit : les fragilités de la deuxième économie du monde.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "119961-023-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/ETTpa6dYytMHEi3EgSPuYN/__SIZE__",
+"fin": "2032-07-10",
+"cat": 5
+},
+{
+"id": "arte-119961-014",
+"titre": "Chine : puissance de guerre ou de paix ?",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j10",
+"j18"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Pékin se présente comme une puissance pacifique. L'émission confronte ce discours à l'histoire et à la situation autour de Taïwan.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "119961-014-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/xPAGCwoD4o2YwwJ9vA9wcC/__SIZE__",
+"fin": "2032-02-06",
+"cat": 5
+},
+{
+"id": "arte-133177-003",
+"titre": "Shanghai : la vitrine d'une Chine puissante",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j10",
+"j4"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Port géant, place financière, tours de Pudong : une ville mondiale idéale comme exemple de métropolisation.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "133177-003-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/UZDsYHEUYoMQuQ6nojJpc3/__SIZE__",
+"fin": "2033-07-20",
+"cat": 5
+},
+{
+"id": "arte-114573-026",
+"titre": "Voitures électriques : qui peut arrêter la Chine ?",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j10",
+"j5"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Batteries, métaux, usines : comment la Chine a pris de l'avance dans une industrie clé, et comment l'Europe réagit.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "114573-026-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/JXUyCGEjGp8GJT4neGKvAN/__SIZE__",
+"fin": "2031-05-29",
+"cat": 5
+},
+{
+"id": "arte-127410-017",
+"titre": "Chine : en position de force en 2026 ?",
+"chaine": "ARTE",
+"duree": "14 min",
+"refs": [
+"j10"
+],
+"type": "Entretien",
+"leger": true,
+"resume": "Le sinologue Jean-Pierre Cabestan fait le point sur la place de Pékin dans le jeu diplomatique de 2026.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "127410-017-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/eXE6CnTha8PMggNzvjx5YS/__SIZE__",
+"fin": "2029-06-06",
 "cat": 5
 },
 {
@@ -1721,6 +3084,126 @@ window.VIDEOS=[
 "Environ 10,2 millions de km²"
 ]
 ],
+"arte": "114573-004-A",
+"fin": "2030-09-10",
+"img": "https://api-cdn.arte.tv/img/v2/image/Bczpj2phiM9n7sfTmVHPyi/__SIZE__",
+"cat": 5
+},
+{
+"id": "arte-125533-022",
+"titre": "Inde-UE : une amitié parmi d'autres ?",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j11"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Le 27 janvier 2026, l'Inde et l'Union signent un accord commercial et de sécurité. New Delhi garde pourtant tous ses partenaires : c'est le multi-alignement.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "125533-022-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/hVc7zGeg2Z3ew9TYZxTEXe/__SIZE__",
+"fin": "2033-04-09",
+"cat": 5
+},
+{
+"id": "arte-133177-011",
+"titre": "Pakistan : une puissance montante",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j11"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Cinquième pays le plus peuplé du monde et puissance nucléaire, voisin rival de l'Inde et proche de la Chine.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "133177-011-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/RFxopZiEQrEdHpKHqsg9rd/__SIZE__",
+"fin": "2033-10-28",
+"cat": 5
+},
+{
+"id": "arte-125533-006",
+"titre": "Intelligence artificielle : une compétition mondiale",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j12",
+"j17"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "États-Unis et Chine investissent des sommes colossales. Où sont les puces, les données et les centres de calcul ?",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "125533-006-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/AnHfKdYScLYFjVix8uxDqK/__SIZE__",
+"fin": "2032-10-08",
+"cat": 5
+},
+{
+"id": "arte-131582",
+"titre": "Jeu de puissances : la montée de l'intelligence artificielle",
+"chaine": "ARTE",
+"duree": "76 min",
+"refs": [
+"j12"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "Des experts, des militaires et des philosophes simulent les dix prochaines années de l'intelligence artificielle. Un jeu de rôle qui fait réfléchir.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "131582-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/ZgRJTENPvuXVhALX5q6yFD/__SIZE__",
+"fin": "2027-08-31",
+"cat": 5
+},
+{
+"id": "arte-119961-015",
+"titre": "Smartphones : un enjeu de pouvoir",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j12",
+"j17"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Derrière un objet banal, une chaîne de production mondiale et une bataille entre géants américains et chinois.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "119961-015-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/XL2Z4hGbFYkzyG5grb32G/__SIZE__",
+"fin": "2032-03-17",
+"cat": 5
+},
+{
+"id": "arte-126184",
+"titre": "Les BRICS, nouveaux maîtres du monde ?",
+"chaine": "ARTE",
+"duree": "91 min",
+"refs": [
+"j22",
+"j11"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "Brésil, Russie, Inde, Chine, Afrique du Sud et leurs nouveaux partenaires contestent l'ordre occidental. Le film mesure leur poids et leurs divisions.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "126184-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/RadwV92uKTCpM8mYMkYYLW/__SIZE__",
+"fin": "2027-03-21",
 "cat": 5
 },
 {
@@ -1812,6 +3295,64 @@ window.VIDEOS=[
 "Les États-Unis puis la France"
 ]
 ],
+"arte": "114573-025-A",
+"fin": "2031-05-23",
+"img": "https://api-cdn.arte.tv/img/v2/image/E75239pNrg3araFssKyaG6/__SIZE__",
+"cat": 6
+},
+{
+"id": "ja-_dc3Id6s",
+"titre": "Les détroits : un enjeu stratégique",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "",
+"refs": [
+"j8"
+],
+"type": "Format court",
+"leger": true,
+"resume": "Ormuz, Malacca, Bab el-Mandeb, Gibraltar… Ces passages étroits concentrent le trafic maritime mondial, donc les tensions. À relier au fait que plus de 80 % du commerce mondial, en volume, passe par la mer.",
+"moments": [],
+"questions": [],
+"attention": "Vidéo d'actualité : elle montre la situation au jour de sa sortie. Vérifie les faits récents avant de les citer.",
+"cat": 6
+},
+{
+"id": "arte-114573-018",
+"titre": "Océan Indien : New Delhi et la mer",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j8",
+"j11"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Entre le Golfe et Malacca, l'océan Indien voit passer une grande part du pétrole mondial. L'Inde veut y rester chez elle face à la Chine.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "114573-018-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/Sezk7ST6mq4uSveBM9dgpm/__SIZE__",
+"fin": "2031-02-15",
+"cat": 6
+},
+{
+"id": "arte-114573-016",
+"titre": "Malaisie : l'enjeu de Malacca",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j8"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "L'un des détroits les plus fréquentés du monde, vital pour la Chine. L'exemple à placer sur les routes maritimes.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "114573-016-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/2zYbWuXh9T2rStNjZfJXGa/__SIZE__",
+"fin": "2031-01-25",
 "cat": 6
 },
 {
@@ -1919,19 +3460,42 @@ window.VIDEOS=[
 "cat": 6
 },
 {
-"id": "ja-_dc3Id6s",
-"titre": "Les détroits : un enjeu stratégique",
-"chaine": "Le Dessous des cartes · ARTE",
-"duree": "",
+"id": "arte-124068",
+"titre": "Chine-Philippines : la bataille de la mer",
+"chaine": "ARTE",
+"duree": "37 min",
 "refs": [
-"j8"
+"j18",
+"j20"
 ],
-"type": "Format court",
+"type": "Reportage",
 "leger": true,
-"resume": "Ormuz, Malacca, Bab el-Mandeb, Gibraltar… Ces passages étroits concentrent le trafic maritime mondial, donc les tensions. À relier au fait que plus de 80 % du commerce mondial, en volume, passe par la mer.",
+"resume": "À bord, en mer de Chine méridionale, face aux navires chinois. Des images concrètes sur les ZEE contestées.",
 "moments": [],
 "questions": [],
-"attention": "Vidéo d'actualité : elle montre la situation au jour de sa sortie. Vérifie les faits récents avant de les citer.",
+"seul": true,
+"arte": "124068-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/JSrrnMKHsjJ8BJgTYnHTGB/__SIZE__",
+"fin": "2029-01-07",
+"cat": 6
+},
+{
+"id": "arte-119961-008",
+"titre": "Mer du Japon : zone sensible",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j18"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Russie, Japon et les deux Corées se partagent une mer dont même le nom fait débat.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "119961-008-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/G3nj6zQqzU9TSJVxu33FD3/__SIZE__",
+"fin": "2031-12-12",
 "cat": 6
 },
 {
@@ -2034,6 +3598,26 @@ window.VIDEOS=[
 "cat": 6
 },
 {
+"id": "arte-114573-021",
+"titre": "Le golfe Persique, la mer du Moyen-Orient",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j15",
+"j8"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Une petite mer presque fermée, d'immenses réserves de pétrole et de gaz, et une seule porte : le détroit d'Ormuz.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "114573-021-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/DpT5SM8cR8MyUW2QM4dxrk/__SIZE__",
+"fin": "2031-04-05",
+"cat": 6
+},
+{
 "id": "4FTIVJEBkNY",
 "titre": "Du détroit de Béring à l'Arctique : les ambitions russes",
 "chaine": "Le Dessous des cartes · ARTE",
@@ -2047,6 +3631,28 @@ window.VIDEOS=[
 "moments": [],
 "questions": [],
 "attention": "Vidéo d'actualité : elle montre la situation au jour de sa sortie. Vérifie les faits récents avant de les citer.",
+"arte": "119961-007-A",
+"fin": "2031-11-12",
+"img": "https://api-cdn.arte.tv/img/v2/image/C3nfdJVymbDZwKDJ4354ZE/__SIZE__",
+"cat": 6
+},
+{
+"id": "arte-114573-002",
+"titre": "L'Atlantique, géopolitique d'un océan",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j20"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Routes, câbles, ressources : l'océan qui relie l'Europe et l'Amérique depuis cinq siècles.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "114573-002-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/7jct2oL9echq73FbCxMA2F/__SIZE__",
+"fin": "2030-09-03",
 "cat": 6
 },
 {
@@ -2064,6 +3670,28 @@ window.VIDEOS=[
 "moments": [],
 "questions": [],
 "attention": "Vidéo d'actualité : elle montre la situation au jour de sa sortie. Vérifie les faits récents avant de les citer.",
+"arte": "125533-017-A",
+"fin": "2033-02-04",
+"img": "https://api-cdn.arte.tv/img/v2/image/rQJDxV5RmEZnKZB8n2GuDW/__SIZE__",
+"cat": 6
+},
+{
+"id": "arte-114573-029",
+"titre": "Éolien et solaire : une révolution ?",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j9"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Où s'installent les énergies renouvelables, qui fabrique les panneaux et quelles nouvelles dépendances apparaissent.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "114573-029-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/VFMnANjTYAsJePupCYiv6Y/__SIZE__",
+"fin": "2031-07-17",
 "cat": 6
 },
 {
@@ -2081,6 +3709,180 @@ window.VIDEOS=[
 "moments": [],
 "questions": [],
 "attention": "Vidéo d'actualité : elle montre la situation au jour de sa sortie. Vérifie les faits récents avant de les citer.",
+"cat": 6
+},
+{
+"id": "arte-123938-003",
+"titre": "Le commerce mondial nous enrichit-il ?",
+"chaine": "Est-il vrai que… ? · ARTE",
+"duree": "25 min",
+"refs": [
+"j6",
+"j1"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Mercantilisme, libre-échange, protectionnisme : l'histoire longue d'un débat toujours actuel. Parfait pour une introduction.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "123938-003-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/Zmkq4XSxhpRPiWvYUSd4Lk/__SIZE__",
+"fin": "2028-03-18",
+"cat": 6
+},
+{
+"id": "arte-114573-010",
+"titre": "Commerce mondial : crises et fragmentations",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j6"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "La pandémie, puis la guerre en Ukraine, ont montré la fragilité des chaînes de production et poussé à relocaliser.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "114573-010-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/q7by922q3TmFwgmFrNsWxf/__SIZE__",
+"fin": "2030-10-26",
+"cat": 6
+},
+{
+"id": "arte-121326-007",
+"titre": "La mondialisation a-t-elle échoué ?",
+"chaine": "ARTE",
+"duree": "28 min",
+"refs": [
+"j1"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Crises, tensions et relocalisations : la mondialisation recule-t-elle ou change-t-elle de forme ? La question posée dans presque tous les sujets.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "121326-007-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/rHtGGueytxZdnPo2QkDCWB/__SIZE__",
+"fin": "2028-12-21",
+"cat": 6
+},
+{
+"id": "arte-119068-005",
+"titre": "De quoi le « Sud global » est-il le nom ?",
+"chaine": "ARTE",
+"duree": "29 min",
+"refs": [
+"j22"
+],
+"type": "Entretien",
+"leger": true,
+"resume": "Qui en fait partie, et ces pays ont-ils des intérêts communs ? La chercheuse Aude Darnal discute une expression très utilisée.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "119068-005-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/WLNjnjr3ckHkuCX7g8ELBg/__SIZE__",
+"fin": "2029-05-29",
+"cat": 6
+},
+{
+"id": "arte-123428-013",
+"titre": "Les matières premières enrichissent-elles les pays ?",
+"chaine": "Est-il vrai que… ? · ARTE",
+"duree": "22 min",
+"refs": [
+"j22",
+"j9"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "De l'argent de Potosí au pétrole du Venezuela, une richesse qui se change souvent en piège : la malédiction des ressources.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "123428-013-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/JHZf5pcZ47QYwvCkWizymJ/__SIZE__",
+"fin": "2031-02-13",
+"cat": 6
+},
+{
+"id": "arte-128630",
+"titre": "Chili : asséché par les data centers",
+"chaine": "ARTE",
+"duree": "25 min",
+"refs": [
+"j12"
+],
+"type": "Reportage",
+"leger": true,
+"resume": "Le numérique a besoin de terre, d'électricité et d'eau. Près de Santiago, des habitants en paient le prix.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "128630-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/GXALYdkXfQn2fY9veAH73/__SIZE__",
+"fin": "2028-11-01",
+"cat": 6
+},
+{
+"id": "arte-114573-007",
+"titre": "La Méditerranée, une mer en danger",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"b24",
+"b21"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Littoraux bétonnés, déchets, trafic maritime : les pressions humaines sur un milieu fragile.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "114573-007-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/FvWVftRUMU5X5Fdt8pXLgg/__SIZE__",
+"fin": "2030-11-05",
+"cat": 6
+},
+{
+"id": "arte-119961-011",
+"titre": "Quand la mer monte : un enjeu mondial",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"b24"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Digues, reculs, îles menacées : comment les pays s'adaptent à la montée des eaux.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "119961-011-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/ozeNdwAg2EAVBXY2iMoGXK/__SIZE__",
+"fin": "2031-12-23",
+"cat": 6
+},
+{
+"id": "arte-118265-020",
+"titre": "Vivre avec les inondations",
+"chaine": "ARTE",
+"duree": "30 min",
+"refs": [
+"b24"
+],
+"type": "Reportage",
+"leger": true,
+"resume": "En Europe, des habitants rehaussent les digues et adaptent leurs maisons. Un bon exemple d'aléa, de vulnérabilité et de prévention.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "118265-020-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/HMySr45NWxVJNGtBwtYBL7/__SIZE__",
+"fin": "2031-02-11",
 "cat": 6
 },
 {
@@ -2113,6 +3915,68 @@ window.VIDEOS=[
 "moments": [],
 "questions": [],
 "attention": "Vidéo d'actualité : elle montre la situation au jour de sa sortie. Vérifie les faits récents avant de les citer.",
+"arte": "114573-015-A",
+"fin": "2031-01-18",
+"img": "https://api-cdn.arte.tv/img/v2/image/Vo8RLJkfUAuRa97LiKdqjS/__SIZE__",
+"cat": 7
+},
+{
+"id": "arte-119961-009",
+"titre": "Le Dniepr, un fleuve dans la guerre",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j14"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "De la centrale de Zaporijjia au barrage de Kakhovka, le fleuve explique une partie de la guerre en Ukraine.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "119961-009-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/fGscVVu3yFFAMXq39YhSc7/__SIZE__",
+"fin": "2031-12-19",
+"cat": 7
+},
+{
+"id": "arte-125533-027",
+"titre": "Russie-UE : la guerre hybride est déclarée",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j14",
+"b2"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Cyberattaques, sabotages, désinformation : une guerre sans front, menée contre les pays européens.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "125533-027-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/RwunF4GMVjKqr4CiqrZjyX/__SIZE__",
+"fin": "2033-06-16",
+"cat": 7
+},
+{
+"id": "arte-114573-027",
+"titre": "XXIe siècle : combien de guerres ?",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j14",
+"j16"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Ukraine, Gaza et tous les conflits dont on parle moins : une carte d'ensemble de la guerre aujourd'hui.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "114573-027-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/sj4qhuGzoDjXxVjwQyB5HA/__SIZE__",
+"fin": "2031-06-10",
 "cat": 7
 },
 {
@@ -2164,6 +4028,44 @@ window.VIDEOS=[
 "cat": 7
 },
 {
+"id": "arte-132649",
+"titre": "Palestine, le pouvoir en ruines",
+"chaine": "ARTE",
+"duree": "57 min",
+"refs": [
+"j16"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "À Gaza et en Cisjordanie, des responsables tentent de faire tourner des villes en pleine guerre.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "132649-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/exidzGCDGooTttLXeKEch3/__SIZE__",
+"fin": "2027-11-23",
+"cat": 7
+},
+{
+"id": "arte-125533-003",
+"titre": "Syrie : quel avenir après Assad ?",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j16"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "La dictature tombe en décembre 2024. Que devient un pays brisé par plus de treize ans de guerre ?",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "125533-003-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/ct4JxCYdfWj9HM7R5Xpthm/__SIZE__",
+"fin": "2032-09-03",
+"cat": 7
+},
+{
 "id": "GDNWYRVQc4g",
 "titre": "Yémen : un nouveau front au Moyen-Orient ?",
 "chaine": "Le Dessous des cartes · ARTE",
@@ -2178,6 +4080,105 @@ window.VIDEOS=[
 "moments": [],
 "questions": [],
 "attention": "Vidéo d'actualité : elle montre la situation au jour de sa sortie. Vérifie les faits récents avant de les citer.",
+"cat": 7
+},
+{
+"id": "arte-119961-005",
+"titre": "Les milices de l'Iran : qui sont les « proxys » ?",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j15",
+"j16"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Hezbollah, Houthis, milices irakiennes : comment Téhéran agit à travers d'autres.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "119961-005-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/zAkfJ9EefqvKkfVNSjbSaV/__SIZE__",
+"fin": "2031-10-18",
+"cat": 7
+},
+{
+"id": "arte-119961-002",
+"titre": "Iran et Arabie saoudite : portraits croisés",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j15"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Une république islamique chiite face à une monarchie sunnite : les deux rivaux du Golfe, point par point.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "119961-002-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/DUUy4KgqYj5KqybT58dDA4/__SIZE__",
+"fin": "2031-07-23",
+"cat": 7
+},
+{
+"id": "arte-133177-009",
+"titre": "Émirats et Arabie saoudite : alliés ou rivaux ?",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j15"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Deux monarchies riches du pétrole qui préparent l'après-pétrole, chacune à sa façon.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "133177-009-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/C7bXHHQnbgFmxhCFdufE9X/__SIZE__",
+"fin": "2033-10-14",
+"cat": 7
+},
+{
+"id": "arte-114616-001",
+"titre": "L'Iran raconté par ses femmes",
+"chaine": "ARTE",
+"duree": "4 épisodes",
+"refs": [
+"j15"
+],
+"type": "Série",
+"leger": true,
+"resume": "Du dernier shah au soulèvement récent, soixante ans d'histoire de l'Iran racontés par des Iraniennes. Repère : révolution islamique en 1979.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "114616-001-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/RYz72iYN9Cy7hjdjfXRRcH/__SIZE__",
+"fin": "2027-12-08",
+"serie": [
+[
+"114616-001-A",
+"L'époque du dernier shah",
+52
+],
+[
+"114616-002-A",
+"La révolution",
+52
+],
+[
+"114616-003-A",
+"La république islamique",
+53
+],
+[
+"114616-004-A",
+"Le soulèvement",
+53
+]
+],
 "cat": 7
 },
 {
@@ -2213,6 +4214,121 @@ window.VIDEOS=[
 "cat": 7
 },
 {
+"id": "arte-121274",
+"titre": "Poutine et l'Afrique : la Russie à la conquête du Sahel",
+"chaine": "ARTE",
+"duree": "52 min",
+"refs": [
+"j19",
+"j14"
+],
+"type": "Documentaire",
+"leger": true,
+"resume": "Mali, Burkina Faso, Niger : trois juntes ont tourné le dos à la France et choisi Moscou. Un grand reportage sur place.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "121274-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/ne99WVmPNTQqv5R8wMyDBF/__SIZE__",
+"fin": "2030-02-27",
+"cat": 7
+},
+{
+"id": "arte-119961-021",
+"titre": "Afrique : la France en berne",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j19"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Du Mali au Niger, les soldats français ont dû partir. Que reste-t-il de l'influence française ?",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "119961-021-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/J5r7bKZ5rxUroCz9sTby7k/__SIZE__",
+"fin": "2032-05-23",
+"cat": 7
+},
+{
+"id": "arte-114573-006",
+"titre": "Afrique : quelle influence russe ?",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j19"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Du soutien de l'URSS aux décolonisations jusqu'aux paramilitaires d'aujourd'hui, une présence ancienne qui revient.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "114573-006-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/8Hpo3GbtpwgHres6LezhGf/__SIZE__",
+"fin": "2030-09-14",
+"cat": 7
+},
+{
+"id": "arte-126769",
+"titre": "Mali : les combattants de l'Azawad",
+"chaine": "ARTE",
+"duree": "25 min",
+"refs": [
+"j19"
+],
+"type": "Reportage",
+"leger": true,
+"resume": "Dans le Nord, les indépendantistes affrontent la junte et ses alliés russes. Une guerre peu montrée.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "126769-000-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/YYJ8X4ZprnHrsGLuoERcsV/__SIZE__",
+"fin": "2028-06-21",
+"cat": 7
+},
+{
+"id": "arte-125533-005",
+"titre": "Soudan : la guerre oubliée",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j19"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Deux généraux rivaux, des millions de déplacés : l'une des pires crises humanitaires du monde.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "125533-005-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/4FfKkkZZ6rMZAYojZViwuR/__SIZE__",
+"fin": "2032-09-22",
+"cat": 7
+},
+{
+"id": "arte-125533-025",
+"titre": "RDC-Rwanda : la guerre sans fin ?",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j19"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "Autour du lac Kivu, minerais, frontières et mémoire du génocide de 1994 nourrissent le conflit.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "125533-025-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/RwKGn4AxEvonZnyFX3x5UG/__SIZE__",
+"fin": "2033-04-15",
+"cat": 7
+},
+{
 "id": "w_I3QXZ5674",
 "titre": "L'ONU a-t-elle déjà arrêté des guerres ?",
 "chaine": "Le Dessous des cartes · ARTE",
@@ -2227,6 +4343,26 @@ window.VIDEOS=[
 "moments": [],
 "questions": [],
 "attention": "Vidéo d'actualité : elle montre la situation au jour de sa sortie. Vérifie les faits récents avant de les citer.",
+"cat": 7
+},
+{
+"id": "arte-133177-004",
+"titre": "Asie-Afrique : forces et faiblesses",
+"chaine": "Le Dessous des cartes · ARTE",
+"duree": "12 min",
+"refs": [
+"j22",
+"j19"
+],
+"type": "Magazine",
+"leger": true,
+"resume": "L'Afrique pourrait croître plus vite que l'Asie en 2026. Comparaison de deux continents en développement.",
+"moments": [],
+"questions": [],
+"seul": true,
+"arte": "133177-004-A",
+"img": "https://api-cdn.arte.tv/img/v2/image/9E5Q2WzVQk2K8kbQG6H8Gg/__SIZE__",
+"fin": "2033-07-22",
 "cat": 7
 }
 ];
@@ -2357,7 +4493,11 @@ if(!window.EXO||!window.EXO.H)return;
 const X=window.EXO,H=X.H,{S,esc,refLab,act}=H;
 const $=id=>document.getElementById(id);
 const view=()=>$('exView');
-const V=window.VIDEOS||[],CT=window.VIDEOS_CATS||[];
+/* v.fin = dernier jour en ligne chez ARTE : ensuite la vidéo repasse sur YouTube, ou disparaît si elle n'y est pas. */
+const JOUR=new Date().toISOString().slice(0,10);
+window.VIDEOS=(window.VIDEOS||[]).filter(v=>!(v.fin&&v.fin<JOUR&&v.seul));
+window.VIDEOS.forEach(v=>{if(v.fin&&v.fin<JOUR){delete v.arte;delete v.img}});
+const V=window.VIDEOS,CT=window.VIDEOS_CATS||[];
 const yt=(id,t)=>'https://www.youtube.com/watch?v='+encodeURIComponent(id)+(t?'&t='+Math.floor(t)+'s':'');
 const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const key=v=>v.id.replace(/[^A-Za-z0-9]/g,'-');
@@ -2471,18 +4611,36 @@ st.textContent+=SCSS+`
 ::view-transition-group(vd-scene){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.8,.2,1);border-radius:22px;overflow:hidden}
 ::view-transition-old(vd-scene),::view-transition-new(vd-scene){height:100%;width:100%;object-fit:cover;animation-duration:.35s}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+.vd-card .np{display:inline-block;margin-top:8px;font:600 13px Inter,sans-serif;color:var(--vert,#15803d)}.vd-ser .tm{min-width:20px!important}.vd-src a,.vd-w .x-muted a,.x-wrap>.x-muted a{color:var(--red)}.vd-ser small{color:var(--muted);font-size:13px;white-space:nowrap}.vd-side .vd-ser{max-height:320px}
+.vd-src{font:500 14px/1.4 Inter,sans-serif;color:var(--muted);margin:10px 2px 0}.vd-src button{border:0;background:none;padding:6px 0;font:inherit;color:var(--red);font-weight:600;cursor:pointer;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){.vd-in,.vd-prog i,.vd-pos .av img{animation:none}.vd-cat,.vd-card,.vd-sc .vs{transition:none}}
 `;
 const fr=t=>esc(t).replace(/ ([?!:;»])/g,'\u00a0$1');
 const catHash=c=>'#videos-'+CT[c][2];
-const garde=v=>flt==='all'||v.refs.some(r=>r[0]===flt);
+let net=EMB&&S.get('meridiens-sanspub',false)===true;
+const garde=v=>(!net||v.arte)&&(flt==='all'||v.refs.some(r=>r[0]===flt));
 const vues=L=>{const A=seen();return L.filter(v=>A[v.id]&&A[v.id].vu).length};
 const scene=(c,hero)=>`<span class="vd-sc">${SCENE(c,hero)}</span>`;
 const prog=(n,t)=>`<span class="vd-prog"><i style="width:${t?100*n/t:0}%"></i></span>`;
 const pl=(n,m)=>n+' '+m+(n>1?'s':'');
-const thumb=(v,n)=>`https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/${n}.jpg`;
-function card(v,i,SN){const vu=SN[v.id]&&SN[v.id].vu;return `<a class="vd-card vd-in" data-v="${esc(v.id)}" style="--i:${Math.min(i,9)}" href="#video-${key(v)}"><div class="vd-pos" style="${catPal(v.cat)}">${EMB?`<img src="${thumb(v,'hqdefault')}" alt="" loading="lazy" onerror="this.remove()">`:''}<span class="pl" aria-hidden="true"></span><b>${esc(v.type)}${v.duree?' · '+esc(v.duree):''}</b>${vu?'<span class="ok">✓ Vue</span>':''}<span class="fil" aria-hidden="true"><i></i></span></div><div class="tx"><span class="t">${fr(v.titre)}</span><span class="m">${esc(v.chaine)} · ${v.refs.map(r=>esc(refLab(r))).join(', ')}</span></div></a>`}
-const chips=()=>`<div class="x-chips" role="group" aria-label="Choisir un concours">${[['all','Tout'],['b','DGFiP'],['j','Douanes']].map(o=>`<button class="x-chip" data-f="${o[0]}" aria-pressed="${flt===o[0]}">${o[1]}</button>`).join('')}</div>`;
+const thumb=(v,n)=>v.img?v.img.replace('__SIZE__','940x530'):`https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/${n==='grand'?'hqdefault':n}.jpg`;
+/* ARTE limite le nombre d'images par seconde et envoie alors une image « 429 » (640 px de large), que le navigateur garde :
+   on la cache et on redemande la photo dans une autre taille. */
+const TAILLES=['940x530','720x406','1280x720','400x225','620x350'];
+document.addEventListener('load',e=>{const i=e.target;if(i.tagName!=='IMG'||!/^https:\/\/api-cdn\.arte\.tv\//.test(i.src))return;
+ const t=i.src.split('/').pop();if(i.naturalWidth===parseInt(t)){i.style.visibility='';return}
+ i.style.visibility='hidden';const n=TAILLES.indexOf(t)+1;if(!TAILLES[n]){i.remove();return}
+ setTimeout(()=>{i.src=i.src.replace(/[^/]+$/,TAILLES[n])},1500*n+Math.random()*2000)},true);
+/* v.arte = numéro du programme : lecteur d'arte.tv, sans publicité. v.seul = pas de version YouTube. */
+const lecteur=v=>!v.arte?'yt':v.seul?'arte':S.get('meridiens-lecteur',{})[v.id]||'arte';
+const arte=v=>'https://www.arte.tv/fr/videos/'+prgm(v)+'/';
+function card(v,i,SN){const vu=SN[v.id]&&SN[v.id].vu;return `<a class="vd-card vd-in" data-v="${esc(v.id)}" style="--i:${Math.min(i,9)}" href="#video-${key(v)}"><div class="vd-pos" style="${catPal(v.cat)}">${EMB?`<img src="${thumb(v,'hqdefault')}" alt="" loading="lazy" onerror="this.remove()">`:''}<span class="pl" aria-hidden="true"></span><b>${esc(v.type)}${v.duree?' · '+esc(v.duree):''}</b>${vu?'<span class="ok">✓ Vue</span>':v.serie&&suivi(v).vu.length?`<span class="ok">✓ ${suivi(v).vu.length} sur ${v.serie.length}</span>`:''}<span class="fil" aria-hidden="true"><i></i></span></div><div class="tx"><span class="t">${fr(v.titre)}</span><span class="m">${esc(v.chaine)} · ${v.refs.map(r=>esc(refLab(r))).join(', ')}</span>${EMB&&v.arte?'<span class="np">Sans publicité</span>':''}</div></a>`}
+const chips=()=>`<div class="x-chips" role="group" aria-label="Choisir un concours">${[['all','Tout'],['b','DGFiP'],['j','Douanes']].map(o=>`<button class="x-chip" data-f="${o[0]}" aria-pressed="${flt===o[0]}">${o[1]}</button>`).join('')}${EMB?`<button class="x-chip" data-net aria-pressed="${net}">Sans publicité</button>`:''}</div>`;
+const puces=f=>view().querySelectorAll('.x-chip').forEach(b=>b.onclick=()=>{if('net' in b.dataset){net=!net;S.set('meridiens-sanspub',net)}else flt=b.dataset.f;f()});
+/* séries d'ARTE : v.serie = [[programme, titre, minutes]…] ; meridiens-serie = {id:{e:épisode choisi, vu:[épisodes vus]}} */
+const suivi=v=>{const x=S.get('meridiens-serie',{})[v.id]||{};return {e:Math.min(x.e||0,v.serie.length-1),vu:x.vu||[]}};
+const suit=(v,x)=>{const A=S.get('meridiens-serie',{});A[v.id]=x;S.set('meridiens-serie',A)};
+const prgm=v=>v.serie?v.serie[suivi(v).e][0]:v.arte;
 /* ---------- passages d'une page à l'autre : l'affiche s'agrandit et devient le bandeau ---------- */
 const POS={};let ici='';
 function va(h,el,retour){
@@ -2506,6 +4664,7 @@ function anime(pos){
  if(!pos.querySelector(':scope>img')){const d=couche(SCENE(v.cat));pos.classList.add('vif');requestAnimationFrame(()=>d.classList.add('on'));return}
  if(navigator.connection&&navigator.connection.saveData)return;
  /* trois images prises par YouTube au quart, à la moitié et aux trois quarts de la vidéo */
+ if(v.img){pos.classList.add('vif');return}
  let k=0;const F=[];['hq1','hq2','hq3'].forEach((q,i)=>{const im=new Image();im.alt='';im.onload=()=>{if(vif!==pos||im.naturalWidth<200)return;const d=couche('');d.appendChild(im);F[i]=d;if(!pos.classList.contains('vif')){pos.classList.add('vif');tour()}};im.src=thumb(v,q)});
  function tour(){const L=F.filter(Boolean);if(!L.length)return;const d=L[k++%L.length],im=d.firstChild;im.style.animation='none';im.offsetWidth;im.style.animation='';L.forEach(x=>x.classList.toggle('on',x===d))}
  vifT=setInterval(()=>{if(!pos.isConnected)return eteint();tour()},1600);
@@ -2536,7 +4695,7 @@ function listPage(){
  <div class="vd-cats">${CT.map((c,n)=>[c,n,L.filter(v=>v.cat===n)]).filter(g=>g[2].length).map(([c,n,G],i)=>`<a class="vd-cat vd-in" data-c="${n}" style="--i:${i};${catPal(n)}" href="${catHash(n)}">${scene(n)}<span class="tt">${esc(c[1])}<small>${pl(G.length,'vidéo')}${vues(G)?' · '+pl(vues(G),'vue'):''}</small></span>${vues(G)?prog(vues(G),G.length):''}</a>`).join('')}</div>
  ${R.length?`<h2 class="vd-h2">Reprendre où tu t'es arrêté</h2><div class="vd-grid" style="margin-top:0">${R.map((v,i)=>card(v,i,SN)).join('')}</div>`:''}</div>`;
  oldNotes();
- view().querySelectorAll('.x-chip').forEach(b=>b.onclick=()=>{flt=b.dataset.f;listPage()});
+ puces(listPage);
  view().querySelectorAll('.vd-cat').forEach(a=>lien(a,a.getAttribute('href'),()=>a));
  $('vdhasard').onclick=()=>{const N=L.filter(v=>!(SN[v.id]&&SN[v.id].vu)),Z=N.length?N:L,v=Z[Math.floor(Math.random()*Z.length)];va('#video-'+key(v),view().querySelector(`.vd-cat[data-c="${v.cat}"]`))};
  pose('#videos');
@@ -2545,7 +4704,7 @@ function listPage(){
 function catPage(slug){
  const n=CT.findIndex(c=>c[2]===slug);if(n<0){listPage();return}
  stop();document.body.classList.remove('vd-wide');
- const c=CT[n],SN=seen(),T=V.filter(v=>v.cat===n);let L=T.filter(garde);if(!L.length){flt='all';L=T}
+ const c=CT[n],SN=seen(),T=V.filter(v=>v.cat===n);let L=T.filter(garde);if(!L.length){flt='all';L=T.filter(garde);if(!L.length){net=false;L=T}}
  document.title=c[1]+' · Vidéos · Méridiens';
  const w=(n+1)%CT.length,petit=innerWidth<=760,np=Object.values(window.POD_CATS||{}).filter(x=>x[0]===n).length;
  view().innerHTML=`<div class="x-wrap vd-w" style="padding-top:18px"><a class="vd-back" href="#videos">← Toutes les catégories</a>
@@ -2555,7 +4714,7 @@ function catPage(slug){
  <div class="vd-grid">${L.map((v,i)=>card(v,i,SN)).join('')}</div>
  ${np?`<p style="margin:22px 0 0"><a class="pod-voir" href="#podcasts-${c[2]}">Écouter aussi ${np>1?'les '+np+' podcasts':'le podcast'} de cette catégorie →</a></p>`:''}
  <a class="vd-next" style="${catPal(w)}" href="${catHash(w)}">${scene(w,petit?0:2)}<span class="tt"><small>Catégorie suivante</small>${esc(CT[w][1])}</span></a></div>`;
- view().querySelectorAll('.x-chip').forEach(b=>b.onclick=()=>{flt=b.dataset.f;const y=scrollY;catPage(slug);scrollTo(0,y)});
+ puces(()=>{const y=scrollY;catPage(slug);scrollTo(0,y)});
  lien(view().querySelector('.vd-back'),'#videos',null,`.vd-cat[data-c="${n}"]`);
  const s=view().querySelector('.vd-strip'),k=s.querySelector('[aria-current]');s.scrollLeft=k.offsetLeft-(s.clientWidth-k.offsetWidth)/2;
  s.querySelectorAll('a').forEach(a=>lien(a,a.getAttribute('href')));
@@ -2578,9 +4737,11 @@ addEventListener('pagehide',()=>save());
 let cur=null;
 function save(){if(!P||!cur||!P.getCurrentTime)return;try{const t=Math.floor(P.getCurrentTime()||0),d=P.getDuration()||0;if(t<3)return;const A=S.get('meridiens-videos-temps',{});if(d&&t>d-20)delete A[cur.id];else A[cur.id]=t;S.set('meridiens-videos-temps',A)}catch(_){}}
 function loadApi(){return api||(api=new Promise((ok,ko)=>{if(window.YT&&YT.Player)return ok();const to=setTimeout(()=>{api=null;ko()},12000);window.onYouTubeIframeAPIReady=()=>{clearTimeout(to);ok()};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{clearTimeout(to);api=null;ko()};document.head.appendChild(s)}))}
-function fail(v){const b=$('vdstage');if(b)b.innerHTML=`<div class="vd-fail"><span>La vidéo ne se lance pas ici.</span><a href="${yt(v.id)}" target="_blank" rel="noopener">L'ouvrir sur YouTube</a></div>`}
+function fail(v){const b=$('vdstage');if(b)b.innerHTML=`<div class="vd-fail"><span>La vidéo ne se lance pas ici.</span><a href="${v.seul?arte(v):yt(v.id)}" target="_blank" rel="noopener">L'ouvrir ${v.seul?'sur arte.tv':'sur YouTube'}</a></div>`}
 function live(v,k){
  stop();cur=v;let marked=false;
+ if(lecteur(v)==='arte'){const a=document.getElementById('audio');if(a&&!a.paused)a.pause();
+  $('vdstage').innerHTML=`<iframe src="https://www.arte.tv/embeds/fr/${encodeURIComponent(prgm(v))}?autoplay=false" title="${esc(v.titre)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;return}
  loadApi().then(()=>{if(!$('vdplayer')||cur!==v)return;
   const from=(S.get('meridiens-videos-temps',{})[v.id])||0;
   P=new YT.Player('vdplayer',{width:'100%',height:'100%',videoId:v.id,playerVars:{playsinline:1,rel:0,hl:'fr',start:from,origin:location.origin},events:{
@@ -2602,9 +4763,9 @@ function onePage(k){
  const prev=V[(i-1+V.length)%V.length],next=V[(i+1)%V.length];
  view().innerHTML=`<div class="x-wrap"><p class="meta"><b>Vidéo</b> · <a class="vd-ret" href="${CT[v.cat]?catHash(v.cat):'#videos'}" style="color:inherit">${CT[v.cat]?esc(CT[v.cat][1]):'toutes les vidéos'}</a></p><h1 style="max-width:760px">${esc(v.titre)}</h1>
  <p class="x-muted" style="margin-top:-6px">${esc(v.chaine)}${v.duree?' · '+esc(v.duree):''}${v.annee?" · "+esc(v.annee):""} · ${v.refs.map(r=>`<a href="#f-${r}">${esc(refLab(r))}</a>`).join(', ')}</p>
- ${EMB?`<div class="vd-live"><div class="vd-stick"><div class="vd-stage" id="vdstage" style="background:#000 url(${thumb(v,'hqdefault')}) center/cover"><div id="vdplayer"></div></div></div>
- <aside class="vd-side">${v.moments.length?`<h2>Moments clés</h2><ul class="vd-mom">${v.moments.map(m=>`<li><button data-t="${m[0]}"><span class="tm">${mmss(m[0])}</span><span>${esc(m[1])}</span></button></li>`).join('')}</ul>`:''}
- <h2>Mes notes</h2><button class="x-btn alt" id="vdstamp">＋ Noter à 0:00</button><textarea class="vd-note" id="vdnote" placeholder="Écris pendant que la vidéo tourne…">${esc(localStorage.getItem(nk)||'')}</textarea></aside>`:`
+ ${EMB?`<div class="vd-live"><div class="vd-stick"><div class="vd-stage" id="vdstage" style="background:#000 url(${thumb(v,'grand')}) center/cover"><div id="vdplayer"></div></div>${v.arte?`<p class="vd-src">${lecteur(v)==='arte'?`Lecteur d'ARTE, sans publicité. ${v.seul?`<a href="${arte(v)}" target="_blank" rel="noopener">Ouvrir sur arte.tv</a>`:`<button type="button" id="vdautre">Passer à YouTube${v.moments.length?', avec les moments clés':''}</button>`}`:'<button type="button" id="vdautre">Revenir au lecteur sans publicité</button>'}</p>`:''}</div>
+ <aside class="vd-side">${v.serie?`<h2>Les ${v.serie.length} épisodes</h2><ul class="vd-mom vd-ser">${v.serie.map((x,j)=>`<li><button data-e="${j}"${j===suivi(v).e?' class="on" aria-current="true"':''}><span class="tm">${suivi(v).vu.includes(j)?'✓':j+1}</span><span>${esc(x[1])} <small>${x[2]} min</small></span></button></li>`).join('')}</ul>`:''}${v.moments.length&&lecteur(v)==='yt'?`<h2>Moments clés</h2><ul class="vd-mom">${v.moments.map(m=>`<li><button data-t="${m[0]}"><span class="tm">${mmss(m[0])}</span><span>${esc(m[1])}</span></button></li>`).join('')}</ul>`:''}
+ <h2>Mes notes</h2>${lecteur(v)==='yt'?'<button class="x-btn alt" id="vdstamp">＋ Noter à 0:00</button>':''}<textarea class="vd-note" id="vdnote" placeholder="Écris pendant que la vidéo tourne…">${esc(localStorage.getItem(nk)||'')}</textarea></aside>`:`
  <a class="vd-hero" href="${NEW}#video-${key(v)}" target="_blank" rel="noopener"><div class="vd-pos" style="${catPal(v.cat)}">${scene(v.cat,innerWidth>760)}<span class="pl" aria-hidden="true"></span><b>▶ Regarder dans le nouveau Méridiens</b></div></a>`}
  <div class="vd-sec"><h2 style="margin-top:24px">${v.leger?'Le sujet et les repères':'Ce qui est dit'}</h2><p style="font-size:17px;line-height:1.6">${esc(v.resume)}</p>
  ${v.citation?`<p class="vd-cit">${esc(v.citation)}</p>`:''}
@@ -2614,16 +4775,20 @@ function onePage(k){
  ${v.questions.length?`<h2 style="margin-top:24px">As-tu bien retenu ?</h2><p class="x-muted">Réponds de tête, puis touche la réponse floutée pour vérifier.</p>
  <ul class="p-facts">${v.questions.map(q=>`<li><span>${esc(q[0])}</span><span class="a" tabindex="0" role="button" aria-label="Afficher la réponse">${esc(q[1])}</span></li>`).join('')}</ul>`:''}
  ${EMB?'':`<h2 style="margin-top:24px">Mes notes</h2><textarea class="vd-note" id="vdnote" placeholder="Ce que tu veux garder pour ta fiche verte…">${esc(localStorage.getItem(nk)||'')}</textarea>`}
- <div class="x-row" style="margin-top:14px"><button class="x-btn${me.vu?' alt':''}" id="vdseen">${me.vu?'✓ Vue le '+esc(new Date(me.d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}))+' · annuler':'J\'ai regardé cette vidéo'}</button></div>
+ <div class="x-row" style="margin-top:14px"><button class="x-btn${(v.serie?suivi(v).vu.includes(suivi(v).e):me.vu)?' alt':''}" id="vdseen">${v.serie?(suivi(v).vu.includes(suivi(v).e)?'✓ Épisode vu · annuler':'J\'ai regardé cet épisode'):me.vu?'✓ Vue le '+esc(new Date(me.d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}))+' · annuler':'J\'ai regardé cette vidéo'}</button></div>
  <div class="sch-nav" style="max-width:760px;margin-left:0"><a class="x-btn alt" href="#video-${key(prev)}">← Précédente</a><a class="x-btn" href="#video-${key(next)}">Suivante →</a></div></div>${EMB?"</div>":""}</div>`;
+ /* série : remet à jour la liste et le bouton sans toucher au lecteur */
+ const peint=()=>{const x=suivi(v);view().querySelectorAll('.vd-ser button').forEach((b,j)=>{b.classList.toggle('on',j===x.e);if(j===x.e)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');b.firstChild.textContent=x.vu.includes(j)?'✓':j+1});const o=x.vu.includes(x.e);$('vdseen').textContent=o?'✓ Épisode vu · annuler':"J'ai regardé cet épisode";$('vdseen').classList.toggle('alt',o);const a=view().querySelector('.vd-src a');if(a)a.href=arte(v)};
  view().querySelectorAll('.p-facts .a').forEach(a=>{const t=()=>a.classList.toggle('v');a.onclick=t;a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
  let tm;$('vdnote').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(nk,e.target.value)}catch(_){}},400)};
- $('vdseen').onclick=()=>{const A=seen();if(A[v.id]&&A[v.id].vu){A[v.id].vu=false}else{A[v.id]={vu:true,d:Date.now()};act('video')}S.set('meridiens-videos',A);if(EMB){const m=A[v.id];$('vdseen').textContent=m.vu?'✓ Vue aujourd\'hui':'J\'ai regardé cette vidéo';$('vdseen').classList.toggle('alt',!!m.vu)}else onePage(k)};
+ $('vdseen').onclick=()=>{const A=seen();if(v.serie){const x=suivi(v),y=scrollY;if(x.vu.includes(x.e))x.vu=x.vu.filter(j=>j!==x.e);else{x.vu.push(x.e);act('video')}suit(v,x);const tout=x.vu.length===v.serie.length;if(tout!==!!(A[v.id]&&A[v.id].vu)){A[v.id]={vu:tout,d:Date.now()};S.set('meridiens-videos',A)}peint();return}if(A[v.id]&&A[v.id].vu){A[v.id].vu=false}else{A[v.id]={vu:true,d:Date.now()};act('video')}S.set('meridiens-videos',A);if(EMB){const m=A[v.id];$('vdseen').textContent=m.vu?'✓ Vue aujourd\'hui':'J\'ai regardé cette vidéo';$('vdseen').classList.toggle('alt',!!m.vu)}else onePage(k)};
  document.body.classList.toggle('vd-wide',EMB);ici='#video-'+k;vie();
  if(CT[v.cat])lien(view().querySelector('.vd-ret'),catHash(v.cat),null,`.vd-card[data-v="${v.id}"] .vd-pos`);
  if(EMB){
   view().querySelectorAll('.vd-side .vd-mom button').forEach(b=>b.onclick=()=>{if(P&&P.seekTo){P.seekTo(+b.dataset.t,true);P.playVideo()}});
-  $('vdstamp').onclick=()=>{const t=P&&P.getCurrentTime?P.getCurrentTime():0,n=$('vdnote');n.value+=(n.value&&!n.value.endsWith('\n')?'\n':'')+'['+mmss(t)+'] ';n.focus();n.setSelectionRange(n.value.length,n.value.length);n.dispatchEvent(new Event('input'))};
+  if($('vdstamp'))$('vdstamp').onclick=()=>{const t=P&&P.getCurrentTime?P.getCurrentTime():0,n=$('vdnote');n.value+=(n.value&&!n.value.endsWith('\n')?'\n':'')+'['+mmss(t)+'] ';n.focus();n.setSelectionRange(n.value.length,n.value.length);n.dispatchEvent(new Event('input'))};
+  view().querySelectorAll('.vd-ser button').forEach(b=>b.onclick=()=>{const x=suivi(v);if(x.e===+b.dataset.e)return;x.e=+b.dataset.e;suit(v,x);peint();live(v,k)});
+  if($('vdautre'))$('vdautre').onclick=()=>{const M=S.get('meridiens-lecteur',{});M[v.id]=lecteur(v)==='arte'?'yt':'arte';S.set('meridiens-lecteur',M);save();const y=scrollY;onePage(k);scrollTo(0,y)};
   live(v,k);
  }
 }

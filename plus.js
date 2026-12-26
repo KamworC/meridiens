@@ -40,6 +40,7 @@ const css=`
 .p-ring b small{font:500 11px Inter,sans-serif;color:var(--muted)}
 .p-acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:16px 0 8px}
 .p-act{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:14px;background:var(--soft);color:var(--ink);text-decoration:none;border:0;text-align:left;font:inherit;cursor:pointer;border-top:4px solid var(--g,var(--red))}
+.p-plus summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--red)}.p-acts:empty,.p-acts:not(:has(*)){display:none}
 .p-act:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
 .p-act b{font:700 16px Plus Jakarta Sans,system-ui,sans-serif}.p-act span{font-size:13.5px;color:var(--muted)}
 .p-act[disabled]{opacity:.5;cursor:default;transform:none;box-shadow:none}
@@ -113,6 +114,9 @@ function hub(ref){
  const suj=!isB?(window.SUJETS||[]).filter(s=>(s.fiches||[]).includes(n)):[];
  const lvl=!st.worked?'Pas encore travaillée':st.m>=80?'Bien maîtrisée':st.m>=50?'En bonne voie':'À consolider';
  const QT=S.get('meridiens-qrctrain',{});
+ /* vidéos de la fiche : celles qui traitent d'abord ce sujet, puis les autres ; sans publicité en premier */
+ const VID=(window.VIDEOS||[]).filter(v=>v.refs.includes(ref)).map((v,i)=>[(v.refs[0]===ref?0:2)+(v.arte?0:1),i,v]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
+ const vidA=v=>`<a class="p-act" style="--g:var(--c1)" href="#video-${v.id.replace(/[^A-Za-z0-9]/g,'-')}"><b>🎬 Vidéo${v.duree?' · '+esc(v.duree):''}</b><span>${esc(v.titre)}</span></a>`;
  view().innerHTML=`<div class="x-wrap"><p class="meta"><b>${isB?'Fiche bleue · DGFiP':'Fiche jaune · douanes'}</b> · <a href="#maitrise" style="color:inherit">Carte de maîtrise</a></p>
  <div class="p-hub-h"><div class="p-ring">${ring(st.m,112,mColor(st.m).replace(/ \d+(\.\d+)?%\)$/,' 45%)'))}<b>${st.m}%<small>maîtrise</small></b></div>
  <div style="flex:1 1 280px"><h1 style="margin:0 0 6px">${esc(f.titre.replace(/^Géopolitique : /,''))}</h1><p class="x-muted" style="margin:0">${esc(refLab(ref))} · ${lvl}</p>
@@ -125,7 +129,8 @@ function hub(ref){
   <a class="p-act" style="--g:var(--c2)" href="${refHref(ref)}"><b>Relire la fiche</b><span>Recto et verso</span></a>
   ${qrc.map(q=>`<a class="p-act" style="--g:var(--c4)" href="#qrc-train-${q[0]}"><b>QRC en 20 min</b><span>${esc(q[2])}${(QT[q[0]]||[]).length?' · déjà faite':''}</span></a>`).join('')}
   ${eps.map(e=>`<a class="p-act" style="--g:var(--c1)" href="${epHref(e)}"><b>▶ ${esc(epLab(e))}</b><span>${esc(e.titre)}${localStorage.getItem('meridiens-'+e.n+'-done')?' · écouté':''}</span></a>`).join('')}
-  ${(window.VIDEOS||[]).filter(v=>v.refs.includes(ref)).map(v=>`<a class="p-act" style="--g:var(--c1)" href="#video-${v.id.replace(/[^A-Za-z0-9]/g,'-')}"><b>🎬 Vidéo${v.duree?' · '+esc(v.duree):''}</b><span>${esc(v.titre)}</span></a>`).join('')}
+  ${VID.slice(0,VID.length>8?6:8).map(vidA).join('')}
+ </div>${VID.length>8?`<details class="p-plus"><summary>Voir ${VID.length-6} autres vidéos sur ce sujet</summary><div class="p-acts">${VID.slice(6).map(vidA).join('')}</div></details>`:''}<div class="p-acts">
   ${(window.SCHEMAS||[]).filter(s=>s.refs.includes(ref)).map(s=>`<a class="p-act" style="--g:var(--c2)" href="#schema-${s.id}"><b>🗺️ Schéma</b><span>${esc(s.titre)}</span></a>`).join('')}
   ${suj.map(s=>`<a class="p-act" style="--g:var(--c4)" href="#sujet-${s.id}"><b>Dissertation</b><span>${esc(s.titre)}</span></a>`).join('')}
  </div>

@@ -1,8 +1,8 @@
 f8615fc35d2db14a65e78467bac6fdfa56c89ffb 6949 tv/index.html
 2543d42866a878a25174632ee0876597ebeb7a44 20665 tv/tv.js
-0d976e18f4be8526857fc89b8cb91a34b47ef4bc 50201 tv/data.js
+59c97475fa6e53472ac08a88fbb35821e925b461 50558 tv/data.js
 e61941dffb4966bc6584e958509c1d3a7c613e54 55617 tv/intro.js
-0dffed972de8fa39fd0c1c7c13d4d5d838017077 9031 tv/images.js
+f88b4f899423030398e2f3be1229a4bc905d330b 9272 tv/images.js
 cac544ef0234704db79e7a1a1de512955e0ffbe6 35231 lyrics/episode-1-demondialisation-v2.js
 b8d1a7eaaa3d29d46959f26fd057d149fd42c052 28049 lyrics/episode-2-detroits.js
 bd85feb54264db73f31e9a18f4409b9f1cb5eba8 19035 lyrics/episode-3-gnl.js
@@ -26,6 +26,7 @@ ff2acbf6ab4d08850a9bbe464896946edbb2863a 21579 lyrics/qrc-15-decolonisation.js
 29caf6e39d718f5550e910d01ca4327718b3de78 17489 lyrics/qrc-19-espace-economique.js
 4be6fcee4607be251be32931742f0d2103dee811 5548 lyrics/qrc-2-guerre-froide.js
 fb27f452a4eb22e34aff9a8a5eb781ed46887d08 29556 lyrics/qrc-20-territoires.js
+4f77787450c1e534b510bb849e8ee305a689949b 15101 lyrics/qrc-21-transports.js
 e7f634ec1300a317b6a9c4f1cb0dbf36911c9256 17815 lyrics/qrc-22-outre-mer.js
 8dca8bbdbd15df7a42f8f7e0be9735665994172c 30338 lyrics/qrc-24-migrations.js
 01bad5123a80a93576552cc701533c6c684936de 17260 lyrics/qrc-25-ukraine.js
@@ -33,7 +34,7 @@ ee922f5610a949490b60307dd98f9e9ea32ef865 8521 lyrics/qrc-3-totalitarismes.js
 21328e5e36662a8124e38bcebc3f38fcdf096671 26079 lyrics/qrc-4-republique-1870-1905.js
 0ef838fdeb6e4c73a85b71257d5cb64dbbef4c61 6253 lyrics/qrc-5-urbanisation.js
 1f8a1eceb834cba876f6f973738c2c57a96c16fd 6191 lyrics/qrc-6-industrialisation.js
-07f6ecb100bb01c8bea40e030211a5140a1d87e0 29274 lyrics/qrc-7-bastille-waterloo-v2.js
+f5e719a866bd7726e4c9038ae2468adb6434ee6d 29273 lyrics/qrc-7-bastille-waterloo-v2.js
 b7f1887dba5638f00079af6de24ad9e585eeae52 22441 lyrics/qrc-8-republique-1792-1870.js
 b60b67b617da48c5fa1f2307e2f65deea52ad5fc 24749 lyrics/qrc-9-europe-nations.js
 644fc56bc378258bc3a81a2bfa5242d3fc687f5d 3303638 audio/qrc-1-europe.mp3
@@ -55,6 +56,7 @@ c7ba877c89eeac308103bd601ed647e0ea52ec42 3125900 audio/qrc-5-urbanisation.mp3
 2cf94e591c494feba3ad841050136dd2a500e6d4 6801642 audio/qrc-17-ve-republique.mp3
 3648d36b2eca414c7b2a2a8cfd667cc2e62f815b 5851098 audio/qrc-19-espace-economique.mp3
 3e0fc5e19d1a4bee076009cac990e6cd63f480f7 9977609 audio/qrc-20-territoires.mp3
+dc195434a107e4fb81b6befd67eceaf2d5c9f75a 5406180 audio/qrc-21-transports.mp3
 213873d1770dbd8964ae965f924f544e4d2b2b80 6160596 audio/qrc-22-outre-mer.mp3
 a3773d59beef8587f74a9f350e7311ee29aa525d 10352518 audio/qrc-24-migrations.mp3
 955a76f50db42db3556caf90d0f589da3e34dfa3 6154954 audio/qrc-25-ukraine.mp3

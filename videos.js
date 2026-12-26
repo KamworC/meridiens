@@ -4588,10 +4588,10 @@ st.textContent+=SCSS+`
 .vd-pos .av{position:absolute;inset:0;opacity:0;transition:opacity .45s}
 .vd-pos .av.on{opacity:1}
 .vd-pos .av img{animation:vd-zoom 4s linear both}
-.vd-pos .fil{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.3);z-index:2;opacity:0;transition:opacity .3s}
-.vd-pos .fil i{display:block;height:100%;background:#ff6b4a;transform-origin:0 50%;transform:scaleX(0)}
+.vd-pos .vd-fil{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.3);z-index:2;opacity:0;transition:opacity .3s}
+.vd-pos .vd-fil i{display:block;height:100%;background:#ff6b4a;transform-origin:0 50%;transform:scaleX(0)}
 .vd-pos.vif .pl{opacity:0;transform:translate(-50%,-50%) scale(.6)}
-.vd-pos.vif .fil{opacity:1}.vd-pos.vif .fil i{animation:vd-plein 4.8s linear infinite}
+.vd-pos.vif .vd-fil{opacity:1}.vd-pos.vif .vd-fil i{animation:vd-plein 4.8s linear infinite}
 .vd-pos b,.vd-pos .pl,.vd-pos .ok{z-index:3}
 .vd-in{animation:vd-in .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*50ms)}
 .vd-next{position:relative;display:block;height:210px;margin-top:34px;border-radius:22px;overflow:hidden;color:#fff;text-decoration:none;background:var(--a);isolation:isolate}
@@ -4634,7 +4634,7 @@ document.addEventListener('load',e=>{const i=e.target;if(i.tagName!=='IMG'||!/^h
 /* v.arte = numéro du programme : lecteur d'arte.tv, sans publicité. v.seul = pas de version YouTube. */
 const lecteur=v=>!v.arte?'yt':v.seul?'arte':S.get('meridiens-lecteur',{})[v.id]||'arte';
 const arte=v=>'https://www.arte.tv/fr/videos/'+prgm(v)+'/';
-function card(v,i,SN){const vu=SN[v.id]&&SN[v.id].vu;return `<a class="vd-card vd-in" data-v="${esc(v.id)}" style="--i:${Math.min(i,9)}" href="#video-${key(v)}"><div class="vd-pos" style="${catPal(v.cat)}">${EMB?`<img src="${thumb(v,'hqdefault')}" alt="" loading="lazy" onerror="this.remove()">`:''}<span class="pl" aria-hidden="true"></span><b>${esc(v.type)}${v.duree?' · '+esc(v.duree):''}</b>${vu?'<span class="ok">✓ Vue</span>':v.serie&&suivi(v).vu.length?`<span class="ok">✓ ${suivi(v).vu.length} sur ${v.serie.length}</span>`:''}<span class="fil" aria-hidden="true"><i></i></span></div><div class="tx"><span class="t">${fr(v.titre)}</span><span class="m">${esc(v.chaine)} · ${v.refs.map(r=>esc(refLab(r))).join(', ')}</span>${EMB&&v.arte?'<span class="np">Sans publicité</span>':''}</div></a>`}
+function card(v,i,SN){const vu=SN[v.id]&&SN[v.id].vu;return `<a class="vd-card vd-in" data-v="${esc(v.id)}" style="--i:${Math.min(i,9)}" href="#video-${key(v)}"><div class="vd-pos" style="${catPal(v.cat)}">${EMB?`<img src="${thumb(v,'hqdefault')}" alt="" loading="lazy" onerror="this.remove()">`:''}<span class="pl" aria-hidden="true"></span><b>${esc(v.type)}${v.duree?' · '+esc(v.duree):''}</b>${vu?'<span class="ok">✓ Vue</span>':v.serie&&suivi(v).vu.length?`<span class="ok">✓ ${suivi(v).vu.length} sur ${v.serie.length}</span>`:''}<span class="vd-fil" aria-hidden="true"><i></i></span></div><div class="tx"><span class="t">${fr(v.titre)}</span><span class="m">${esc(v.chaine)} · ${v.refs.map(r=>esc(refLab(r))).join(', ')}</span>${EMB&&v.arte?'<span class="np">Sans publicité</span>':''}</div></a>`}
 const chips=()=>`<div class="x-chips" role="group" aria-label="Choisir un concours">${[['all','Tout'],['b','DGFiP'],['j','Douanes']].map(o=>`<button class="x-chip" data-f="${o[0]}" aria-pressed="${flt===o[0]}">${o[1]}</button>`).join('')}${EMB?`<button class="x-chip" data-net aria-pressed="${net}">Sans publicité</button>`:''}</div>`;
 const puces=f=>view().querySelectorAll('.x-chip').forEach(b=>b.onclick=()=>{if('net' in b.dataset){net=!net;S.set('meridiens-sanspub',net)}else flt=b.dataset.f;f()});
 /* séries d'ARTE : v.serie = [[programme, titre, minutes]…] ; meridiens-serie = {id:{e:épisode choisi, vu:[épisodes vus]}} */

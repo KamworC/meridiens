@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>Méridiens</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -266,6 +266,8 @@ body .x-note{border-left:0;background:color-mix(in srgb,var(--c1) 10%,var(--bg))
 #home .cta,#home .cta2{display:flex;justify-content:center;box-sizing:border-box;width:min(100%,320px);margin-left:0}
 #home .cta2{margin-top:12px}
 .atdocs{padding-left:0!important}
+/* rien ne dépasse en largeur, même une animation : sinon l'iPhone agrandit la page, et le bas du menu et de la barre sort de l'écran */
+main,.home{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -462,7 +464,7 @@ if(changed)dispatchEvent(new HashChangeEvent('hashchange'))}catch(e){}})();}}
 <script src="courts.js?v=4ce92378"></script>
 <script src="extraits.js?v=d10e6a55"></script>
 <script>window.MER_POIDS={"audio/episode-1-demondialisation-v2.mp3":11984506,"audio/episode-2-detroits.mp3":9843938,"audio/episode-3-gnl.mp3":6457421,"audio/episode-4-inde-chine.mp3":7430197,"audio/episode-5-cables-migrations-v2.mp3":11095232,"audio/episode-6-ukraine.mp3":5971888,"audio/episode-7-chine-usa-taiwan.mp3":6500606,"audio/episode-8-proche-orient-v2.mp3":10019614,"audio/episode-9-sahel.mp3":7250531,"audio/hors-serie-1-ormuz-duo-v2.mp3":10152107,"audio/hors-serie-2-petits-colis.mp3":8744212,"audio/qrc-1-europe.mp3":3303638,"audio/qrc-10-puissances-1900.mp3":5491026,"audio/qrc-11-premiere-guerre.mp3":7121067,"audio/qrc-12-crise-1929.mp3":9591832,"audio/qrc-13-seconde-guerre-v2.mp3":10337681,"audio/qrc-14-vichy-liberation.mp3":6102292,"audio/qrc-15-decolonisation.mp3":7411339,"audio/qrc-16-trente-glorieuses.mp3":6075960,"audio/qrc-17-ve-republique.mp3":6801642,"audio/qrc-18-population.mp3":5270970,"audio/qrc-19-espace-economique.mp3":5851098,"audio/qrc-2-guerre-froide.mp3":2899889,"audio/qrc-20-territoires.mp3":9977609,"audio/qrc-21-transports.mp3":5406180,"audio/qrc-22-outre-mer.mp3":6160596,"audio/qrc-23-milieux-risques.mp3":5454872,"audio/qrc-24-migrations.mp3":10352518,"audio/qrc-25-ukraine.mp3":6154954,"audio/qrc-26-construction-europeenne.mp3":7106438,"audio/qrc-27-guerre-froide.mp3":7888858,"audio/qrc-28-villes-metropoles.mp3":5912120,"audio/qrc-3-totalitarismes.mp3":4822710,"audio/qrc-4-republique-1870-1905.mp3":8829893,"audio/qrc-5-urbanisation.mp3":3125900,"audio/qrc-6-industrialisation.mp3":3562250,"audio/qrc-7-bastille-waterloo-v2.mp3":10129746,"audio/qrc-8-republique-1792-1870.mp3":7875065,"audio/qrc-9-europe-nations.mp3":8402948}</script>
-<script src="app.js?v=a54b95d5"></script>
+<script src="app.js?v=bd7f1709"></script>
 <script>
 {
 const P1=[0.72,0.59,0.5,0.61,0.73,0.61,0.61,0.74,0.77,0.56,0.79,0.71,0.66,0.89,0.7,0.43,0.61,0.79,0.72,0.76,0.69,0.51,0.64,0.71,0.55,0.7,0.61,0.68,0.76,0.84,0.73,0.75,0.72,0.78,0.57,0.78,0.65,0.63,0.73,0.54,0.64,0.48,0.59,0.58,0.56,0.6,0.68,0.61,0.49,0.76,0.68,0.54,0.49,0.73,0.66,0.72,0.54,0.49,0.63,0.62,0.51,1.0,0.83,0.88,0.76,0.61,0.56,0.5,0.46,0.62,0.67,0.52,0.56,0.48,0.5,0.58,0.57,0.56,0.62,0.67,0.84,0.71,0.98,0.61,0.76,0.65,0.55,0.9,0.7,0.74,0.63,0.57,0.73,0.75,0.61,0.67,0.71,0.73,0.83,0.79,0.83,0.66,0.66,0.62,0.75,0.59,0.7,0.55,0.54,0.59,0.77,0.59,0.51,0.69,0.71,0.52,0.58,0.48,0.62,0.78];

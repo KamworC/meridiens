@@ -19,7 +19,7 @@ const st=document.createElement('style');st.textContent=`
 html.app{--haut:env(safe-area-inset-top,0px);--bas:env(safe-area-inset-bottom,0px);min-height:calc(100% + var(--haut));-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 .app body{padding-top:var(--haut)}
 .app body::before{content:"";position:fixed;left:0;right:0;top:0;height:var(--haut);background:var(--sea);z-index:46}
-.app .side{padding-top:calc(18px + var(--haut));z-index:62}.app .scrim{z-index:61}
+.app .side{padding-top:calc(18px + var(--haut));z-index:62;-webkit-overflow-scrolling:touch}@media(max-width:999px) and (orientation:portrait){.app .side{bottom:auto;height:min(100%,${Math.max(screen.width,screen.height)}px)}}.app .scrim{z-index:61}
 .app .vd-stick{top:var(--haut)}.app .fz-c{top:calc(10px + var(--haut))}
 .app .p-ov{padding-top:calc(8vh + var(--haut))}
 .app .fil{z-index:35;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}

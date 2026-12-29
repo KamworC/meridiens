@@ -1,13 +1,14 @@
 /* Méridiens · siecle.js : « Deux siècles sous tes doigts », carte vivante de 1815 à aujourd'hui (29/12/2026).
    #siecle (accueil), #siecle-carte (jeu), #siecle-vie-<id> (suivre une vie). Ni question ni score.
    Données : siecle-geo.js (GÉNÉRÉ par siecle-src/geo.js), siecle-data.js (événements, fils, vies), siecle-scenes.js (scènes animées).
-   Sauvegarde : meridiens-siecle {v:{id:1} lieux vus, f:{"a>b":1} fils tirés, p:{vie:étape}, y:année, c:[x,y,z]}. */
+   Sauvegarde : meridiens-siecle {v:{id:1} lieux vus, f:{"a>b":1} fils tirés, p:{vie:étape}, y:année, c:[x,y,z], s:0 si le son est coupé}.
+   Ambiances : musique/*.mp3, composées et rendues par siecle-src/musique.py (durées de boucle dans MUS). */
 (function(){
 const X=window.EXO,G=window.SIECLE_GEO,SD=window.SIECLE,SC=window.SIECLE_SC;if(!X||!X.H||!G||!SD||!SC)return;
 const {S,esc,act,refHref}=X.H,$=i=>document.getElementById(i),view=()=>$('exView');
 const typo=t=>esc(t).replace(/ ([?!:;»%€])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0');
 const CLE='meridiens-siecle',A0=1815,A1=2026.99,cl=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-const lit=()=>{const m=S.get(CLE,{})||{};return {v:m.v||{},f:m.f||{},p:m.p||{},y:m.y,c:m.c}};
+const lit=()=>{const m=S.get(CLE,{})||{};return {v:m.v||{},f:m.f||{},p:m.p||{},y:m.y,c:m.c,s:m.s}};
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- données ---------- */
@@ -95,7 +96,7 @@ html:has(#exView:not([hidden]) .sq){overflow:hidden}
 .sq-ba{height:8px;border-radius:4px;background:#22394d;overflow:hidden;margin:4px 0 10px}.sq-ba i{display:block;height:100%;background:linear-gradient(90deg,#ff9f6b,#ffd98a)}
 .sq-vi{display:flex;width:100%;gap:12px;align-items:center;text-align:left;background:#0b1926;border:1px solid #ffffff1f;border-radius:16px;padding:8px 12px 8px 8px;margin:0 0 9px}.sq-vi svg{flex:0 0 54px;height:78px;background:#1a3146;border-radius:11px}.sq-vi b{display:block;font-size:18px}.sq-vi small{font-size:14.500px;color:#b9cbd9;display:block}
 .sq-ai{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(340px,calc(100% - 40px));background:#10202ff7;border:1px solid #ffffff2b;border-radius:20px;padding:20px}.sq-ai ul{list-style:none;margin:0 0 4px;padding:0}.sq-ai li{display:flex;gap:12px;padding:8px 0;font-size:16.500px;line-height:1.35}.sq-ai li svg{flex:0 0 34px;height:34px}.sq-ai h2{margin:0 0 6px;font:800 23px/1.15 Plus Jakarta Sans,system-ui,sans-serif;color:#fff}
-@media(max-width:420px){.sq-r span.t{display:none}.sq-r{padding:0 12px}}
+@media(max-width:560px){.sq-r span.t{display:none}.sq-r{padding:0 12px}}@media(max-width:350px){.sq-h{gap:5px}#sqBa svg{display:none}}
 @media(min-width:860px),(orientation:landscape) and (max-height:520px){.sq-p{left:auto;right:14px;bottom:14px;top:calc(64px + env(safe-area-inset-top,0px));width:min(410px,46%);max-height:none;border-radius:20px;border:1px solid #ffffff26;transform:translateX(112%)}.sq-sc{border-radius:20px 20px 0 0}.sq-sc>svg{max-height:none}}
 @media(orientation:landscape) and (max-height:520px){.sq-p{top:8px;bottom:8px}.sq-y{font-size:32px}.sq #sqD{height:52px}.sq-b{padding-top:10px}.sq-ai{top:50%;width:min(560px,calc(100% - 40px));padding:12px 18px}.sq-ai li{padding:4px 0;font-size:15px}.sq-ai h2{font-size:19px}.sq-ai .sq-bt{min-height:44px;margin-top:6px}}
 .sqh{position:relative;border-radius:20px;overflow:hidden;background:#081826;color:#fff;display:block;text-decoration:none!important;margin:0 0 16px}.sqh canvas{display:block;width:100%;aspect-ratio:1.45}.sqh div{position:absolute;inset:auto 0 0 0;padding:60px 18px 16px;background:linear-gradient(#08182600,#081826f2 62%)}.sqh b{display:block;font:800 26px/1.1 Plus Jakarta Sans,system-ui,sans-serif;color:#fff}.sqh span{display:block;margin:4px 0 12px;color:#dbe6ee;font-size:16px}.sqh em{display:inline-block;background:#ffd98a;color:#1b2531;font-style:normal;font-weight:700;border-radius:12px;padding:11px 18px}.sqh strong{position:absolute;right:16px;top:12px;font:800 40px/1 Plus Jakarta Sans,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 2px 12px #000a}
@@ -118,8 +119,32 @@ function perso(l,age){const sk=l.sk||'#ecc09b',vieux=age>=60,enf=age<13,bebe=age
  const s=bebe?1:enf?.72:age<18?.88:1;return `<svg viewBox="0 0 84 128" aria-hidden="true"><g transform="translate(${42-42*s} ${124-124*s}) scale(${s})">${h}</g></svg>`}
 
 /* ---------- moteur ---------- */
+/* ---------- ambiances ---------- */
+/* chaque fichier garde sa résonance finale : la boucle suivante part à la durée indiquée, par-dessus */
+const MV=1,MUS={valse:41.739,marseillaise:58.182,europe:45.714,belle:48.649,rag:58.182,nations:54.857,guerre:56,recueillement:55.385,blues:46.452,ombre:57.931,musette:38.4,froide:50.909,afrique:50,orient:44.211,asie:40,glorieuses:51.429,synthe:52.174,present:53.333,guitare:49.231};
+const MEP=[[1815,'valse'],[1848,'nations'],[1871,'belle'],[1914,'guerre'],[1919,'rag'],[1929,'blues'],[1933,'ombre'],[1939,'guerre'],[1945,'musette'],[1947,'froide'],[1958,'glorieuses'],[1975,'froide'],[1981,'synthe'],[2001,'present']],MEV={};
+for(const l of `valse:vienne train expo51 haussmann|marseillaise:glorieuses repub48 commune|nations:belgique grece printemps mille italie rome70 alsace canuts inde|belle:wallon ferry eiffel jaccuse laicite fachoda versailles sdn|rag:transcontinental ellis ford cuba98 newdeal|guerre:amerique17 appel cnr debarquement secession ukraine22|recueillement:irlande courrieres armistice juin40 hiroshima tchernobyl lesbos tiananmen|blues:ruhr krach berlin32|ombre:coup51 reich berlin85 octobre rome22 urss hitler munich pacte vichy sarajevo ethiopie|musette:syndicats frontpop huitmai secu|afrique:esclavage bandung accra afrique60 mandela|orient:alger suez69 maroc toussaint evian petrole tunis|asie:perry meiji tsushima mandchourie dien pekin|guitare:oeillets douze immigration|glorieuses:cinquieme mai68 sarcelles|synthe:lune tgv mitterrand defferre mur89 reunif|present:brexit covid xynthia cop21 lehman non2005`.split('|')){const [k,v]=l.split(':');v.split(' ').forEach(i=>MEV[i]=k)}
+const MVI={jeanne:{1914:'guerre',1918:'marseillaise',1942:'recueillement',1944:'musette',1949:'europe'},giuseppe:{1893:'recueillement'},stanislas:{1919:'nations',1936:'musette',1941:'recueillement',1946:'musette',1990:'recueillement'},demba:{1896:'afrique',1917:'recueillement',1918:'recueillement',1923:'afrique',1940:'recueillement',1944:'recueillement',1947:'afrique',1960:'afrique'},ingrid:{1945:'recueillement',1989:'synthe',2004:'europe'},karim:{1932:'orient',1945:'recueillement',1953:'orient',1961:'recueillement',1962:'orient'},ana:{1950:'guitare',1966:'guitare',1967:'guitare',1974:'guitare',1986:'guitare',1995:'europe',2002:'europe',2008:'europe'}};
+const epoque=y=>{let k='valse';for(const q of MEP)if(y>=q[0])k=q[1];return k};
+const ambE=e=>MEV[e.id]||(e.sc==='bougie'?'recueillement':/^(bataille|tranchee|attentat)/.test(e.sc)||e.th==='G'?'guerre':e.th==='U'?'europe':e.th==='F'?'froide':e.th==='A'?'present':epoque(Math.floor(e.y)));
+const mu=(()=>{let ax,maitre,cour=null,veut=null,tampon=new Map(),tic=0,tout=false;const V=.75;
+ const ouvrir=()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(_){}if(!ax){ax=new C();maitre=ax.createGain();maitre.gain.value=V;maitre.connect(ax.destination)}if(ax.state!=='running')ax.resume().catch(()=>{});return true};
+ const charge=async k=>{if(tampon.has(k)){const b=tampon.get(k);tampon.delete(k);tampon.set(k,b);return b}const p=fetch(`musique/${k}.mp3?v=${MV}`).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>new Promise((o,n)=>ax.decodeAudioData(b,o,n)));tampon.set(k,p);p.catch(()=>tampon.delete(k));while(tampon.size>3)tampon.delete(tampon.keys().next().value);return p};
+ const boucle=c=>{while(c.t<ax.currentTime+3){const s=ax.createBufferSource();s.buffer=c.b;s.connect(c.g);s.start(Math.max(c.t,ax.currentTime));c.s.push(s);if(c.s.length>3)c.s.shift();c.t=Math.max(c.t,ax.currentTime)+MUS[c.k]}};
+ const eteint=(c,d)=>{const t=ax.currentTime;c.g.gain.cancelScheduledValues(t);c.g.gain.setValueAtTime(c.g.gain.value,t);c.g.gain.linearRampToValueAtTime(0,t+d);c.s.forEach(s=>{try{s.stop(t+d+.05)}catch(_){}});setTimeout(()=>c.g.disconnect(),(d+.3)*1000)};
+ return {get etat(){return {k:cour&&cour.k,veut,ctx:ax&&ax.state,gain:cour?cour.g.gain.value:0,maitre,ax}},ouvrir,
+ async va(k){if(k===veut)return;veut=k;if(!k){if(cour){eteint(cour,.8);cour=null}return}if(!ax)return;let b;try{b=await charge(k)}catch(_){if(veut===k)setTimeout(()=>{if(veut===k)veut=null},8000);return}if(veut!==k||cour&&cour.k===k)return;if(cour)eteint(cour,2.4);const n=ax.createGain(),t=ax.currentTime;n.gain.setValueAtTime(0,t);n.gain.linearRampToValueAtTime(1,t+2.4);n.connect(maitre);cour={k,b,g:n,s:[],t:t+.05};boucle(cour);if(!tic)tic=setInterval(()=>{if(cour&&ax.state==='running')boucle(cour)},900);
+  /* application installée : toutes les ambiances gardées pour jouer sans connexion */
+  if(window.MER_APP&&!tout&&navigator.onLine){tout=true;(async()=>{for(const q in MUS)try{await fetch(`musique/${q}.mp3?v=${MV}`)}catch(_){break}})()}},
+ dort(o){if(!ax)return;if(o)ax.suspend().catch(()=>{});else ax.resume().catch(()=>{})},
+ fin(){if(!ax)return;this.va(null);clearInterval(tic);tic=0;tampon.clear();setTimeout(()=>{if(!vivant())ax.suspend().catch(()=>{})},1000);try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(_){}}}})();
+function ambiance(){/* quelle musique maintenant ? */
+ const a=$('audio');if(g.m.s===0||a&&!a.paused&&!a.ended){mu.va(null);return}let k,d=200;if(g.e){k=ambE(g.e);g.mE=g.e}else if(g.vie){const p=g.vie.v.p[g.vie.i],y=Math.floor(p.y);k=(MVI[g.vie.v.id]||{})[y]||epoque(y);g.mE=null}else if(g.fil)return;else if(g.mE&&Math.abs(g.y-g.mE.y)<1.6)k=ambE(g.mE);else{g.mE=null;k=epoque(Math.floor(g.y));d=g.joue?500:1300}
+ if(k!==g.mk){g.mk=k;g.mt=g.t}else if(g.t-g.mt>d)mu.va(k)}
+const majSon=()=>{const b=$('sqSo');if(!b)return;const o=g.m.s!==0;b.innerHTML=ic(o?'son':'muet');b.setAttribute('aria-label',o?'Couper la musique':'Mettre la musique')};
+
 let g=null;const vivant=()=>g&&document.body.contains(g.r);
-const IC={vies:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M5 21c0-5 3-7 7-7s7 2 7 7',car:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h6',cal:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',jouer:'M7 4l13 8-13 8z',pause:'M7 4v16M17 4v16',suiv:'M5 5l9 7-9 7M18 5v14'},ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
+const IC={vies:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M5 21c0-5 3-7 7-7s7 2 7 7',car:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h6',cal:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',jouer:'M7 4l13 8-13 8z',pause:'M7 4v16M17 4v16',suiv:'M5 5l9 7-9 7M18 5v14',son:'M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12',muet:'M4 9v6h4l5 4V5L8 9zM17 9.500l5 5M22 9.500l-5 5'},ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
 const dpr=()=>Math.min(window.devicePixelRatio||1,2);
 const nuages=(()=>{let c;return()=>{if(c)return c;const N=256;c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),im=x.createImageData(N,N),R=[];for(let o=0;o<4;o++){const n=4<<o;R.push({n,v:Array.from({length:n*n},Math.random)})}
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){let v=0,a=.5;for(const {n,v:t} of R){const u=i/N*n,w=j/N*n,i0=u|0,j0=w|0,f=u-i0,h=w-j0,s=f*f*(3-2*f),q=h*h*(3-2*h),k=(p,r)=>t[(r%n)*n+p%n];v+=a*lerp(lerp(k(i0,j0),k(i0+1,j0),s),lerp(k(i0,j0+1),k(i0+1,j0+1),s),q);a*=.5}
@@ -208,12 +233,12 @@ function molette(){const c=$('sqD');if(!c)return;const w=c.clientWidth,h=c.clien
  for(const e of EV){if(Math.abs(e.y-g.y)>n)continue;const X=ec(e.y),vu=g.m.v[e.id];x.globalAlpha=al(X);x.fillStyle=TH[e.th][1];x.beginPath();x.arc(X,h-50,vu?3:5,0,7);if(vu){x.globalAlpha*=.6}x.fill()}
  x.globalAlpha=1;x.fillStyle='#ffd98a';x.beginPath();x.moveTo(w/2-7,0);x.lineTo(w/2+7,0);x.lineTo(w/2+1.5,9);x.lineTo(w/2+1.5,h-22);x.lineTo(w/2-1.5,h-22);x.lineTo(w/2-1.5,9);x.fill()}
 
-function boucle(t){if(!vivant()){g=null;return}requestAnimationFrame(boucle);const dt=Math.min(50,t-(g.t||t));if(!g.vol&&!g.v&&!g.doigts.size&&!g.joue&&!g.fil&&!g.pa.length&&!g.fl.length&&dt<30&&t-g.t<30)return;g.t=t;
+function boucle(t){if(!vivant()){g=null;mu.fin();return}requestAnimationFrame(boucle);const dt=Math.min(50,t-(g.t||t));if(!g.vol&&!g.v&&!g.doigts.size&&!g.joue&&!g.fil&&!g.pa.length&&!g.fl.length&&dt<30&&t-g.t<30)return;g.t=t;
  if(g.vol){const v=g.vol,q=cl((performance.now()-v.t0)/v.ms,0,1);v.pas(q);if(q>=1){g.vol=null;if(v.fin)v.fin();if(!vivant())return}}
  else if(g.v&&!g.doigts.size){const v=g.v,f=Math.pow(.94,dt/16);if(v.y!=null){annee(g.y+v.y*dt);v.y*=f;if(Math.abs(v.y)<.0004){g.v=null;sauve()}}else{g.cam.x-=v.dx*dt/g.cam.z;g.cam.y-=v.dy*dt/g.cam.z;borne();v.dx*=f;v.dy*=f;if(Math.hypot(v.dx,v.dy)<.02){g.v=null;sauve()}}}
  if(g.joue){const pr=EV.some(e=>!g.m.v[e.id]&&Math.abs(e.y-g.y)<.7);annee(g.y+dt/1000*(pr?1.1:3.6));if(g.y>=A1-.01)joue(false)}
  if(g.fil&&g.fil.auto){g.fil.s=Math.min(1,g.fil.s+dt/3200);avance()}
- dessine();molette()}
+ ambiance();dessine();molette()}
 
 /* ---------- panneaux ---------- */
 function panneau(h,o={}){g.p.innerHTML=`<button type="button" class="sq-x" aria-label="Fermer">×</button><div class="sq-z">${h}</div>`;g.p.classList.add('v');g.r.classList.add('o');g.p.setAttribute('aria-label',o.nom||'');g.p.querySelector('.sq-x').onclick=()=>{ferme();if(o.quit)o.quit()};g.p.querySelector('.sq-z').scrollTop=0;aide(false);lire()}
@@ -299,7 +324,7 @@ function touche(px,py){if(g.vol&&!g.e)return;if(g.vie)return;let b=null,bd=34;fo
 function taille(){if(!vivant())return;const w=g.r.clientWidth,h=g.r.clientHeight;if(!w||w===g.W&&h===g.H)return;g.W=w;g.H=h;g.k=dpr();for(const [c,m] of [[g.c,1],[g.b.c,1.3]]){c.width=Math.round(w*m*g.k);c.height=Math.round(h*m*g.k)}g.b.ok=false;borne();lire();if(g.fil&&g.fil.B)fil(g.fil.f,g.fil.b===g.fil.f.a)}
 
 function lance(idv){prepare();document.title='Deux siècles sous tes doigts · Méridiens';if(vivant()){if(idv)vie(VIES.find(v=>v.id===idv));return}const m=lit(),neuf=m.y==null;
- view().innerHTML=`<div class="sq" id="sq"><canvas id="sqC" aria-label="Carte du monde"></canvas><div class="sq-h"><button type="button" class="sq-r" id="sqX" aria-label="Quitter">‹</button><span class="sq-g"></span><button type="button" class="sq-r" id="sqBv" aria-label="Suivre une vie">${ic('vies')}<span class="t">Vies</span></button><button type="button" class="sq-r" id="sqBc" aria-label="Changer de regard">${ic('cal')}<span class="t">Regards</span></button><button type="button" class="sq-r" id="sqBa" aria-label="Ouvrir le carnet">${ic('car')}<span id="sqN"></span></button></div><div class="sq-l" id="sqL" hidden></div><div class="sq-ph" id="sqPh" hidden></div>
+ view().innerHTML=`<div class="sq" id="sq"><canvas id="sqC" aria-label="Carte du monde"></canvas><div class="sq-h"><button type="button" class="sq-r" id="sqX" aria-label="Quitter">‹</button><span class="sq-g"></span><button type="button" class="sq-r" id="sqSo"></button><button type="button" class="sq-r" id="sqBv" aria-label="Suivre une vie">${ic('vies')}<span class="t">Vies</span></button><button type="button" class="sq-r" id="sqBc" aria-label="Changer de regard">${ic('cal')}<span class="t">Regards</span></button><button type="button" class="sq-r" id="sqBa" aria-label="Ouvrir le carnet">${ic('car')}<span id="sqN"></span></button></div><div class="sq-l" id="sqL" hidden></div><div class="sq-ph" id="sqPh" hidden></div>
  <div class="sq-b"><div class="sq-a"><button type="button" class="sq-r" id="sqJ"></button><div><span class="sq-y" id="sqY">1815</span><span class="sq-pe" id="sqP">${per(1815)}</span></div><button type="button" class="sq-r" id="sqS" aria-label="Aller au prochain lieu à découvrir">${ic('suiv')}</button></div><canvas id="sqD" tabindex="0" role="slider" aria-label="Année" aria-valuemin="1815" aria-valuemax="2026" aria-valuenow="1815"></canvas></div>
  <div class="sq-fb" id="sqFB" hidden><button type="button" class="sq-r" id="sqFx">Laisser le fil</button><span class="sq-y" id="sqF"></span><button type="button" class="sq-r" id="sqFa">Le suivre seul</button></div>
  <section class="sq-p" id="sqPa" role="dialog"></section>
@@ -307,7 +332,9 @@ function lance(idv){prepare();document.title='Deux siècles sous tes doigts · M
  const r=$('sq'),c=$('sqC'),bc=document.createElement('canvas'),[ex,ey]=pt(12,48);
  g={r,c,x:c.getContext('2d'),p:$('sqPa'),b:{c:bc,x:bc.getContext('2d'),cam:{x:0,y:0,z:1},ok:false},f:document.createElement('canvas'),m,y:neuf?1815.3:m.y,l:'etats',cam:m.c?{x:m.c[0],y:m.c[1],z:m.c[2]}:{x:ex,y:ey,z:.03},doigts:new Map(),fl:[],et:[],pa:[],t:0,W:0,H:0};
  r.addEventListener('scroll',()=>{r.scrollTop=r.scrollLeft=0});
- taille();$('sqY').textContent=Math.floor(g.y);$('sqP').textContent=per(g.y);compte();majJoue();gestes();
+ taille();$('sqY').textContent=Math.floor(g.y);$('sqP').textContent=per(g.y);compte();majJoue();majSon();gestes();
+ const reveil=()=>{if(vivant()&&g.m.s!==0)mu.ouvrir()};reveil();for(const e of ['pointerup','click','keydown'])r.addEventListener(e,reveil,true);
+ $('sqSo').onclick=()=>{g.m.s=g.m.s===0?1:0;majSon();if(g.m.s)mu.ouvrir();g.mk=null;sauve()};
  $('sqX').onclick=()=>{sauve();location.hash='#siecle'};$('sqBv').onclick=()=>{if(!g.fil){finVie();menuVies()}};$('sqBc').onclick=()=>{if(!g.fil){finVie();calques()}};$('sqBa').onclick=()=>{if(!g.fil){finVie();carnet()}};$('sqJ').onclick=()=>{aide(false);joue(!g.joue)};$('sqS').onclick=()=>{aide(false);suivant()};
  $('sqFx').onclick=()=>{const a=g.fil.a;g.fil=null;ouvreFil(false);ouvre(a)};$('sqFa').onclick=()=>{if(g.fil&&g.fil.B)g.fil.auto=true};const go=$('sqGo');if(go)go.onclick=()=>aide(false);
  new ResizeObserver(taille).observe(r);requestAnimationFrame(t=>{if(g)g.t=t-16;boucle(t)});
@@ -322,6 +349,7 @@ function accueil(){prepare();document.title='Deux siècles sous tes doigts · M�
 X.add(/^#siecle$/,'siecle',accueil);X.add(/^#siecle-carte$/,'siecle',()=>lance());X.add(/^#siecle-vie-(\w+)$/,'siecle',a=>lance(a[1]));
 addEventListener('hashchange',()=>{if(!/^#siecle-/.test(location.hash)&&g){const v=view();if(v&&v.querySelector('.sq'))v.innerHTML='';g=null}});
 addEventListener('pagehide',()=>{if(vivant())sauve()});
+document.addEventListener('visibilitychange',()=>{if(vivant()&&g.m.s!==0)mu.dort(document.hidden)});
 document.addEventListener('keydown',e=>{if(!vivant()||e.key!=='Escape')return;e.preventDefault();if(g.fil)$('sqFx').click();else if(g.p.classList.contains('v')){ferme();finVie()}else{sauve();location.hash='#siecle'}});
-window.MER_SIECLE={n:EV.length,f:FILS.length,get g(){return g},EV,FILS,VIES};
+window.MER_SIECLE={mu,ambE,MUS,n:EV.length,f:FILS.length,get g(){return g},EV,FILS,VIES};
 })();

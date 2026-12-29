@@ -269,6 +269,47 @@ body .x-note{border-left:0;background:color-mix(in srgb,var(--c1) 10%,var(--bg))
 </style>
 </head>
 <body>
+<!-- Ouverture de l'application (3 s) : part de l'image de lancement d'iOS, le globe tourne, le triangle revient, le nom se pose. Une touche la passe.
+     MER_OUVRE = ce que le fil lance quand elle s'efface. -->
+<style>
+#ouv{display:none}.app #ouv{display:block;position:fixed;inset:0;z-index:90;background:#0b3954;touch-action:none;animation:ouvfin 0s linear 12s forwards}@keyframes ouvfin{to{visibility:hidden}}
+#ouv div{position:absolute;left:50%;top:50%;width:0;height:0}#ouv canvas{position:absolute;left:-90px;top:-90px;width:180px;height:180px}
+#ouv p{position:absolute;left:-160px;width:320px;top:86px;margin:0;text-align:center;color:#fff;font:800 38px/1.1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.02em;opacity:0}
+</style>
+<div id="ouv" aria-hidden="true"><div><canvas></canvas><p>Méridiens</p></div></div>
+<script>
+(function(){
+var I=document.getElementById('ouv'),deja=0;
+try{deja=+sessionStorage.getItem('mer-ouv')||0;sessionStorage.setItem('mer-ouv',Date.now())}catch(e){}
+/* pas deux fois de suite quand l'application se recharge pour une mise à jour */
+if(!window.MER_APP||Date.now()-deja<20000||matchMedia('(prefers-reduced-motion: reduce)').matches){I.remove();return}
+window.MER_OUVRE=[];
+var B=I.firstElementChild,C=B.firstElementChild,M=B.lastElementChild,g=C.getContext('2d'),d=Math.min(3,window.devicePixelRatio||1),n=180*d,c=n/2,R=47.4*d,P=Math.PI,t0=0,fini=false;
+C.width=C.height=n;if(navigator.standalone)B.style.top=screen.height/2+'px';
+function b(x){return x<0?0:x>1?1:x}function doux(x){x=1-b(x);return 1-x*x*x}function io(x){x=b(x);return x<.5?4*x*x*x:1-Math.pow(2-2*x,3)/2}
+/* à l'arrivée, ±26° forment l'ellipse du logo, les autres méridiens sont derrière */
+var MER=[-26.4,26.4,90,154,206,270];
+function dessine(t){
+ g.clearRect(0,0,n,n);g.lineWidth=R*.14;g.strokeStyle='#fff';
+ g.beginPath();g.arc(c,c,R,0,2*P);g.moveTo(c-R,c);g.lineTo(c+R,c);g.stroke();
+ var r=360*io((t-.15)/1.45);
+ for(var i=0;i<6;i++){var z=(MER[i]+r)*P/180,x=Math.sin(z);if(Math.cos(z)<=.02)continue;g.beginPath();g.ellipse(c,c,Math.abs(x)*R,R,0,x<0?P/2:-P/2,x<0?1.5*P:P/2);g.stroke()}
+ var s=1-io(t/.32);if(t>1.35){s=b((t-1.35)/.45)-1;s=1+2.7*s*s*s+1.7*s*s}
+ if(s>.01){var h=R*s,j=.075*h;g.fillStyle=g.strokeStyle='#ff5b3a';g.lineJoin='round';g.lineWidth=2*j;g.beginPath();g.moveTo(c-.268*h+j,c-.405*h+j*1.7);g.lineTo(c+.43*h-j,c);g.lineTo(c-.268*h+j,c+.405*h-j*1.7);g.closePath();g.fill();g.stroke()}
+}
+function pose(t){var e=io((t-.1)/1.3),f=io((t-2.62)/.38);
+ C.style.transform='translateY('+(-34*e)+'px) scale('+(1+.38*e+f*.5)+')';C.style.opacity=1-f;
+ var m=doux((t-1.5)/.55);M.style.opacity=m*(1-f);M.style.transform='translateY('+(22*(1-m)-10)+'px)';I.style.opacity=1-io((t-2.72)/.28)}
+function sors(){if(fini)return;fini=true;I.remove();var L=window.MER_OUVRE;window.MER_OUVRE=null;L.forEach(function(f){f()})}
+function image(){if(fini)return;var t=(performance.now()-t0)/1000;if(t>=3){sors();return}if(t<2)dessine(t);pose(t);requestAnimationFrame(image)}
+function pars(){if(t0||fini)return;t0=performance.now();image()}
+dessine(0);
+/* l'image reste fixe, identique à celle d'iOS, tant que les fichiers se chargent : le mouvement ne saccade pas */
+if(document.readyState!=='loading')pars();else document.addEventListener('DOMContentLoaded',function(){requestAnimationFrame(pars)});
+setTimeout(pars,2500);
+I.addEventListener('click',sors);
+})();
+</script>
 <script>
 /* Sauvegarde en ligne de la progression (20/12) : chaque clé localStorage « meridiens-* » est copiée dans la base privée de l'utilisateur (data/users/<id>/<clé> = {k,v,t}) et relue au chargement, la plus récente gagne. */
 {const P='meridiens-',TK='mx-sync-t';let LS=null;try{LS=window.localStorage}catch(e){}
@@ -412,7 +453,7 @@ if(changed)dispatchEvent(new HashChangeEvent('hashchange'))}catch(e){}})();}}
 <script src="pod.js?v=59deb01e"></script>
 <script src="jeux-geo.js?v=c45f42f5"></script>
 <script src="jeux-lieux.js?v=dce9eca3"></script>
-<script src="jeux.js?v=b4994e59"></script>
+<script src="jeux.js?v=266e31a6"></script>
 <script src="ep1.js?v=894e0f56"></script>
 <script src="ep2-data.js?v=9d01dc9f"></script>
 <script src="ep2.js?v=11142cc6"></script>

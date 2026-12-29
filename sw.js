@@ -1,6 +1,6 @@
 /* Méridiens, application : garde le site sur l'appareil pour qu'il s'ouvre sans connexion.
    Enregistré seulement par l'application installée (app.js). VERSION et FICHIERS sont écrits par pages-src/build.py. */
-const VERSION='89e7851bf217',FICHIERS=["index.html", "app.html", "atelier.html", "manifest.webmanifest", "app/icone-180.png", "app/icone-192.png", "app.js", "courts.js", "ep1.js", "ep2-data.js", "ep2.js", "exos-data.js", "exos.js", "extraits.js", "fiches-qrc.js", "fiches.js", "jeux-geo.js", "jeux-lieux.js", "jeux.js", "lyrics.js", "plus.js", "pod.js", "qcm-data.js", "qcm.js", "schemas.js", "transfert.js", "videos.js"];
+const VERSION='849b16de7e98',FICHIERS=["index.html", "app.html", "atelier.html", "manifest.webmanifest", "app/icone-180.png", "app/icone-192.png", "app.js", "courts.js", "ep1.js", "ep2-data.js", "ep2.js", "exos-data.js", "exos.js", "extraits.js", "fiches-qrc.js", "fiches.js", "jeux-geo.js", "jeux-lieux.js", "jeux.js", "lyrics.js", "plus.js", "pod.js", "qcm-data.js", "qcm.js", "schemas.js", "transfert.js", "videos.js"];
 const SITE='mer-site-'+VERSION,IMG='mer-images',FONTS='mer-polices';
 const CSS='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Kalam:wght@400;700&family=Inter:wght@400;600&display=swap';
 const racine=new URL('./',self.location).pathname;

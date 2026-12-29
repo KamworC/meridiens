@@ -141,18 +141,22 @@ body:has(#exView:not([hidden]) .fil){overflow:hidden}
 .ct-o::after{content:"";position:absolute;left:calc(50% + 31px);top:38%;width:84px;height:84px;margin:-42px;border-radius:50%;background:rgba(5,13,19,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l10 6-10 6z' fill='%23fff'/%3E%3C/svg%3E") center/52px no-repeat;opacity:0;scale:.7;transition:.18s}.ct-o.pa::after{opacity:1;scale:1}
 .ct-s{position:absolute;left:14px;top:calc(124px + env(safe-area-inset-top,0px));display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 17px 0 13px;border:0;border-radius:999px;background:#fff;color:#0c3a52;font:700 15px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.35);z-index:2}.ct-s[hidden]{display:none}.ct-s svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.fil-c.yt .ct-s{top:calc(24% - 58px)}
 .ct-s.di{background:rgba(5,13,19,.82);color:#fff;pointer-events:none}
-.fil-c.ct .fil-i{right:74px;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));gap:8px;pointer-events:none;text-shadow:0 1px 5px rgba(0,0,0,.75)}.app .fil .fil-c.ct .fil-i{bottom:14px}.fil-c.ct .fil-i>.ch{pointer-events:auto}
-.fil-c.tt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:230px;background:linear-gradient(transparent,rgba(3,9,14,.86) 62%);-webkit-mask-image:linear-gradient(90deg,#000 66%,transparent 88%);mask-image:linear-gradient(90deg,#000 66%,transparent 88%);pointer-events:none}.fil-c.ct .fil-i,.fil-c.ct .ct-p{z-index:1}
+.fil-c.ct .fil-i{right:74px;left:14px;bottom:calc(38px + env(safe-area-inset-bottom,0px));gap:8px;pointer-events:none;text-shadow:0 1px 5px rgba(0,0,0,.75)}.app .fil .fil-c.ct .fil-i,.app .fil .fil-c.ex .fil-i{bottom:36px}.fil-c.ct .fil-r,.fil-c.ex .fil-r,.app .fil .fil-c.ct .fil-r,.app .fil .fil-c.ex .fil-r{bottom:calc(46px + env(safe-area-inset-bottom,0px))}.app .fil .fil-c.ct .fil-r,.app .fil .fil-c.ex .fil-r{bottom:42px}.fil-c.ct .fil-i>.ch{pointer-events:auto}
+.fil-c.tt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:230px;background:linear-gradient(transparent,rgba(3,9,14,.86) 62%);-webkit-mask-image:linear-gradient(90deg,#000 66%,transparent 88%);mask-image:linear-gradient(90deg,#000 66%,transparent 88%);pointer-events:none}.fil-c.ct .fil-i{z-index:1}
 .fil-c.ct .t{font-size:18px;line-height:1.28}.fil-c.ct .s{font-size:13.5px;color:rgba(255,255,255,.86)}.fil-c.ct .s.re{font-size:15px;line-height:1.4;color:#fff}.fil-c.ct .s.re[hidden]{display:none}
 .fil-c.yt .fil-i{right:84px;bottom:auto;top:calc(24% + min(100vw,560px)*.5625 + 22px);gap:12px}.fil-c.yt .t{font-size:clamp(20px,5.6vw,25px)}
 .ch{display:flex;gap:7px;flex-wrap:wrap}.ch a,.ch button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;border:0;border-radius:999px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);color:#fff;font:600 13.5px Inter,sans-serif;text-decoration:none;cursor:pointer}.ch svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ch [aria-pressed=true] svg{fill:#ff6b4a;stroke:#ff6b4a}.ch :focus-visible,.ct-s:focus-visible{outline:3px solid #ffb199;outline-offset:2px}
-.ct-p{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.22);pointer-events:none}.ct-p i{display:block;height:100%;width:100%;background:#ff6b4a;transform-origin:0 50%;transform:scaleX(0);transition:transform .3s linear}
+.ct-p{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:34px;z-index:3;touch-action:none;cursor:pointer;outline:0;--x:0;-webkit-user-select:none;user-select:none}.app .ct-p{bottom:0}
+.ct-p::before,.ct-p i{content:"";position:absolute;left:14px;right:14px;bottom:9px;height:4px;border-radius:4px;background:rgba(255,255,255,.32);transition:height .15s,bottom .15s}.ct-p i{background:#ff6b4a;transform-origin:0 50%;transform:scaleX(var(--x))}
+.ct-p b{position:absolute;bottom:4px;left:calc(14px + (100% - 28px)*var(--x));width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.45);transition:scale .15s}
+.ct-p u{position:absolute;left:0;right:0;bottom:44px;text-align:center;text-decoration:none;font:800 30px/1 Plus Jakarta Sans,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.8);opacity:0;pointer-events:none}.ct-p u small{font-size:.62em;opacity:.75}
+.ct-p.gl::before,.ct-p.gl i{height:9px;bottom:6px}.ct-p.gl b{scale:1.5}.ct-p.gl u{opacity:1}.fil-c:has(.ct-p.gl) .fil-i,.fil-c:has(.ct-p.gl) .fil-r{opacity:.12}.fil-i,.fil-r{transition:opacity .15s}.ct-p:focus-visible b{outline:3px solid #ffb199;outline-offset:2px}
 /* extraits de podcasts */
 .fil-c.ex::before{background:linear-gradient(180deg,rgba(4,14,22,.8) 0,rgba(4,14,22,.62) 45%,rgba(4,14,22,.94) 100%)}.fil-c.ex.on .bg img{animation:exz 40s ease-out both}@keyframes exz{from{transform:scale(1)}to{transform:scale(1.14)}}
 .ex-l{position:absolute;left:20px;right:78px;top:calc(120px + env(safe-area-inset-top,0px));bottom:calc(238px + env(safe-area-inset-bottom,0px));overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent)}
 .ex-l>div{position:absolute;left:0;right:0;top:50%;transition:transform .5s cubic-bezier(.3,.8,.3,1)}.ex-l p{margin:0;padding:7px 0;font:700 clamp(20px,5.7vw,25px)/1.28 Plus Jakarta Sans,system-ui,sans-serif;color:#fff;opacity:.38;transition:opacity .35s;text-wrap:pretty}.ex-l p.la{opacity:1}.ex-l p.av{opacity:.24}
 .fil-c.ex .fil-i{gap:9px;pointer-events:none;z-index:1}.fil-c.ex .fil-i>.ch{pointer-events:auto;margin-top:3px}.fil-c.ex .t{font-size:19px;line-height:1.28}.fil-c.ex .s{font-size:13.5px}.fil-c.ex .s.re{font-size:15px;line-height:1.4;color:#fff}.fil-c.ex .s.re[hidden]{display:none}.fil-c.ex .k{display:inline-flex;align-items:center;gap:8px}
-.ex .ct-o{right:78px;bottom:calc(190px + env(safe-area-inset-bottom,0px))}.ex .ct-o::after{left:calc(50% + 39px);top:50%}.ex .ct-s{top:calc(66px + env(safe-area-inset-top,0px));z-index:2}.ex .ct-p{z-index:1}
+.ex .ct-o{right:78px;bottom:calc(190px + env(safe-area-inset-bottom,0px))}.ex .ct-o::after{left:calc(50% + 39px);top:50%}.ex .ct-s{top:calc(66px + env(safe-area-inset-top,0px));z-index:2}
 .ex-o{display:inline-flex;align-items:center;gap:2.500px;height:14px}.ex-o b{width:3px;height:100%;border-radius:2px;background:#ff8a6b;transform:scaleY(.25);transform-origin:50% 50%}.ex.jo:not(.at) .ex-o b{animation:exo .9s ease-in-out infinite alternate}.ex-o b:nth-child(2){animation-delay:-.5s!important}.ex-o b:nth-child(3){animation-delay:-.2s!important}.ex-o b:nth-child(4){animation-delay:-.7s!important}@keyframes exo{to{transform:scaleY(1)}}.ex.at .ex-o{animation:exa .7s ease-in-out infinite alternate}@keyframes exa{to{opacity:.3}}
 .ex .su{background:rgba(255,255,255,.2)}.ex.fi .su{background:#fff;color:#0c3a52}
 .fil-x .fl{min-width:0;overflow-x:auto;scrollbar-width:none}.fil-x .fl::-webkit-scrollbar{display:none}.fil-x .fl button{flex:none}
@@ -439,46 +443,72 @@ function rend(el,c){
  coeur(el,c);
  const B=[...el.querySelectorAll('.fil-o button,.jf-du button')];if(B.length){B.forEach(b=>b.onclick=()=>rep(el,c,B,+b.dataset.i,true));if(c.fait!=null)rep(el,c,B,c.fait,false)}
  const v=el.querySelector('[data-v]');if(v){const m=()=>{c.fait=1;el.querySelector('.t').textContent=c.t;el.querySelector('.t').innerHTML=typo(c.t);v.parentNode.innerHTML=lienEp(c)};v.onclick=m;if(c.fait)m()}}
+/* ---------- barre de lecture : se glisse au doigt, comme sur TikTok ----------
+   duree() en secondes ; va(x) est appelé au lâcher, x de 0 à 1. Pendant le geste (et juste après), la lecture ne la déplace pas. */
+const BARRE='<div class="ct-p" role="slider" tabindex="0" aria-label="Position dans la lecture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b></b><u aria-hidden="true"></u></div>';
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function avBarre(el,x,force){const p=el.querySelector('.ct-p');if(!p||(!force&&(p.classList.contains('gl')||performance.now()<(p.gele||0))))return;x=Math.max(0,Math.min(1,x||0));p.style.setProperty('--x',x.toFixed(4));p.x=x;p.setAttribute('aria-valuenow',Math.round(x*100))}
+function barre(el,duree,va){const p=el.querySelector('.ct-p');let id=null;
+ const pose=e=>{const r=p.getBoundingClientRect();avBarre(el,(e.clientX-r.left-14)/(r.width-28),true);p.querySelector('u').innerHTML=mmss(p.x*duree())+' <small>/ '+mmss(duree())+'</small>'};
+ const fin=ok=>e=>{if(e.pointerId!==id)return;id=null;p.classList.remove('gl');if(ok){p.gele=performance.now()+900;va(p.x)}};
+ p.addEventListener('pointerdown',e=>{if(e.button||id!==null)return;e.preventDefault();id=e.pointerId;try{p.setPointerCapture(id)}catch(_){}p.classList.add('gl');pose(e)});
+ p.addEventListener('pointermove',e=>{if(e.pointerId===id)pose(e)});p.addEventListener('pointerup',fin(true));p.addEventListener('pointercancel',fin(false));
+ /* iOS : sans cela, le fil peut défiler sous le doigt */
+ p.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});p.addEventListener('pointerup',e=>e.stopPropagation());
+ p.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?5:e.key==='ArrowLeft'?-5:0;if(!d)return;e.preventDefault();avBarre(el,(p.x||0)+d/duree(),true);p.gele=performance.now()+900;va(p.x)})}
 /* ---------- vidéos courtes : lecteurs officiels de TikTok et de YouTube, en cadre ----------
-   Un seul lecteur joue, celui de la carte visible ; la carte suivante est préparée. Démarrage muet (seul autorisé partout), son au choix, retenu.
-   ds = appareil qui refuse le son demandé par la page (iPhone) : la touche doit alors arriver dans le lecteur lui-même. */
+   Un seul lecteur joue, celui de la carte visible ; la carte suivante est préparée. Le son est voulu d'office.
+   Android et ordinateur : il part avec la vidéo dès que la page a reçu une touche. iPhone : aucun son sans touche, donc départ muet immédiat,
+   puis une touche n'importe où sur la carte le met ; ensuite on essaie avec le son (LIB), et on n'insiste pas si iOS refuse (REF).
+   ds = dernier recours : la touche doit arriver dans le lecteur lui-même (constaté pendant cette ouverture seulement, DUR). */
 const COURT=(()=>{
-const CKC='meridiens-court',cs=()=>S.get(CKC,{}),HP={n:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500h4l5-4v13l-5-4H4zM17 9.500l5 5M22 9.500l-5 5"/></svg>'};
+const HP={n:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500h4l5-4v13l-5-4H4zM17 9.500l5 5M22 9.500l-5 5"/></svg>'};
 let CT=null;/* lecteurs présents : carte → état */
+let LIB=false,REF=false,DUR=false;
+const IOS=/iPhone|iPod|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),touchee=()=>!!(navigator.userActivation&&navigator.userActivation.hasBeenActive);
+const veutSon=()=>!podJoue()&&(DUR||(!REF&&(LIB||(!IOS&&touchee()))));
+const refuse=t=>{REF=true;t.muet=true;dis(t,'mute');dis(t,'play');bouton(t)};
 const podJoue=()=>{const a=$('audio');return !!(a&&!a.paused)};
 function rendC(el,c){const v=c.v,yt=v.s==='yt',f=fond(c),plein=yt?(window.VIDEOS||[]).find(x=>x.id===v.id):null;
  el.className='fil-c ct '+v.s+' '+f.cls+(el.classList.contains('on')?' on':'');el.setAttribute('style',c.sty||'');
  const src=yt?(plein?plein.chaine:'YouTube'):v.src+' sur TikTok';
  const ch=`${yt?'':`<button type="button" class="co" aria-pressed="${garde(c)}">${IC.co}Garder</button>`}<button type="button" class="rp" aria-expanded="false">À retenir</button>${yt?(plein?`<a href="#video-${esc(v.id.replace(/[^A-Za-z0-9]/g,'-'))}">Voir en entier</a>`:''):`<a href="${refHref(c.ref)}">Fiche</a>`}`;
- el.innerHTML=`<div class="bg">${f.h}</div><div class="ct-v"></div><span class="ct-w"></span><button type="button" class="ct-o" aria-label="Pause ou lecture"></button><button type="button" class="ct-s" hidden>${HP.n}<span>Activer le son</span></button><div class="fil-i"><p class="t">${typo(v.t)}</p><p class="s re" hidden>${typo(v.m)}</p><p class="s">${typo(src+' · '+(v.d<60?v.d+' s':'1 min'+(v.d>60?' '+String(v.d-60).padStart(2,'0'):'')))}</p><div class="ch">${ch}</div></div>${yt?colonne(c):''}<div class="ct-p"><i></i></div>`;
+ el.innerHTML=`<div class="bg">${f.h}</div><div class="ct-v"></div><span class="ct-w"></span><button type="button" class="ct-o" aria-label="Pause ou lecture"></button><button type="button" class="ct-s" hidden>${HP.n}<span>Touche pour le son</span></button><div class="fil-i"><p class="t">${typo(v.t)}</p><p class="s re" hidden>${typo(v.m)}</p><p class="s">${typo(src+' · '+(v.d<60?v.d+' s':'1 min'+(v.d>60?' '+String(v.d-60).padStart(2,'0'):'')))}</p><div class="ch">${ch}</div></div>${yt?colonne(c):''}${BARRE}`;
+ barre(el,()=>{const t=CT&&CT.get(c.k);return !yt&&t&&t.dur||v.d},x=>{const t=CT&&CT.get(c.k);if(t&&t.pret)dis(t,'seekTo',yt?v.a+x*v.d:x*(t.dur||v.d))});
  coeur(el,c);const rp=el.querySelector('.rp'),re=el.querySelector('.re');rp.onclick=()=>{re.hidden=!re.hidden;rp.setAttribute('aria-expanded',!re.hidden)};
  const o=el.querySelector('.ct-o');let der=0;if(o)o.onclick=()=>{const t=CT&&CT.get(c.k);if(!t)return;const m=Date.now(),deux=m-der<320;der=deux?0:m;
   if(deux){const b=el.querySelector('.co');if(b.getAttribute('aria-pressed')!=='true')b.click();if(t.pause){t.pause=false;o.classList.remove('pa');dis(t,'play')}return}/* deux touches : garder */
-  if(t.muet&&!cs().s){son(t);return}t.pause=!t.pause;o.classList.toggle('pa',t.pause);dis(t,t.pause?'pause':'play')};
+  if(t.muet&&!podJoue()){son(t);return}t.pause=!t.pause;o.classList.toggle('pa',t.pause);dis(t,t.pause?'pause':'play')};
  el.querySelector('.ct-s').onclick=()=>{const t=CT&&CT.get(c.k);if(t)son(t)}}
 function dis(t,q,x){const w=t.fr&&t.fr.contentWindow;if(!w)return;if(t.yt)w.postMessage(JSON.stringify({event:'command',func:{play:'playVideo',pause:'pauseVideo',mute:'mute',unMute:'unMute',seekTo:'seekTo'}[q],args:q==='seekTo'?[x,true]:[]}),'https://www.youtube.com');
  else w.postMessage({'x-tiktok-player':true,type:q,value:x},'https://www.tiktok.com')}
 function charge(el,c,joue){if(!el||c.ty!=='court')return;CT=CT||new Map();let t=CT.get(c.k);
- if(!t){const v=c.v,p=cs(),avec=!!p.s&&!podJoue();t={el,c,yt:v.s==='yt',muet:!avec,joue:false,pret:false,veut:false,ds:avec&&!!p.d};
+ if(!t){const v=c.v,avec=veutSon();t={el,c,yt:v.s==='yt',muet:!avec,joue:false,pret:false,veut:false,ds:avec&&DUR};
   const fr=document.createElement('iframe');fr.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';fr.title=v.t;fr.referrerPolicy='strict-origin-when-cross-origin';
   fr.src=t.yt?`https://www.youtube.com/embed/${v.id}?start=${v.a}&end=${v.b}&autoplay=${joue?1:0}&mute=${avec?0:1}&controls=1&playsinline=1&rel=0&fs=0&enablejsapi=1&cc_load_policy=1&hl=fr&origin=${encodeURIComponent(location.origin)}`
    :`https://www.tiktok.com/player/v1/${v.id}?autoplay=1&muted=${avec?0:1}&loop=1&rel=0&description=0&music_info=0&native_context_menu=0&timestamp=0`;
   t.fr=fr;/* TikTok : avec autoplay=0 le lecteur ne répond jamais ; avec 1 il attend d'être à l'écran pour partir */t.aut=joue;const b=el.querySelector('.ct-v');b.textContent='';b.appendChild(fr);CT.set(c.k,t);
   fr.onload=()=>{t.charge=1;if(t.yt)t.fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:c.k,channel:'widget'}),'https://www.youtube.com')}}
- if(joue){t.veut=true;if(t.pret&&!t.joue&&!t.pause)dis(t,'play');touche(t);bouton(t);
+ if(joue){t.veut=true;if(t.muet&&!t.ds&&!DUR&&veutSon()){t.muet=false;dis(t,'unMute')}/* préparée muette avant la première touche */if(t.pret&&!t.joue&&!t.pause)dis(t,'play');touche(t);bouton(t);
   /* rien ne démarre : on repasse en muet, puis on dit pourquoi */
-  secours(t,3500)}}
-const secours=(t,ms)=>{clearTimeout(t.att);t.att=setTimeout(()=>{if(CT&&CT.get(t.c.k)===t&&t.veut&&!t.joue&&!t.pause){if(!t.ds){if(!t.muet){t.muet=true;dis(t,'mute')}dis(t,'play');bouton(t)}
+  secours(t,2500)}}
+const secours=(t,ms)=>{clearTimeout(t.att);t.att=setTimeout(()=>{if(CT&&CT.get(t.c.k)===t&&t.veut&&!t.joue&&!t.pause){if(!t.ds){if(!t.muet&&t.pret)refuse(t);else{if(!t.muet){t.muet=true;dis(t,'mute')}dis(t,'play');bouton(t)}}
     b2(t)}},ms)};
 const b2=t=>{clearTimeout(t.att2);t.att2=setTimeout(()=>{if(CT&&CT.get(t.c.k)===t&&t.veut&&!t.pret)panne(t,navigator.onLine===false?'Pas de connexion : la vidéo attendra. Glisse pour continuer.':'La vidéo tarde à venir. Glisse pour continuer.')},6000)};
 function panne(t,m){if(t.el.querySelector('.ct-m'))return;const p=document.createElement('p');p.className='ct-m';p.textContent=m;t.el.querySelector('.ct-v').after(p)}
 /* mode « touche directe » : le voile qui sert à glisser s'efface jusqu'au son */
 function touche(t){const o=t.el.querySelector('.ct-o'),s=t.el.querySelector('.ct-s');if(o)o.hidden=!!t.ds;s.classList.toggle('di',!!t.ds)}
-function bouton(t){const s=t.el.querySelector('.ct-s');s.hidden=!t.muet&&!t.ds;s.querySelector('span').textContent=t.ds?'Touche la vidéo pour le son':podJoue()?'Couper le podcast, mettre le son':'Activer le son'}
-function son(t){const a=$('audio');if(podJoue())a.pause();const p=cs();p.s=1;S.set(CKC,p);t.pause=false;const o=t.el.querySelector('.ct-o');if(o)o.classList.remove('pa');
- if(p.d){direct(t);return}
- t.essai=Date.now();dis(t,'unMute');dis(t,'play');t.muet=false;bouton(t);
- clearTimeout(t.ver);t.ver=setTimeout(()=>{if(CT&&CT.get(t.c.k)===t&&!t.pause&&(!t.joue||t.vm)){const p=cs();p.d=1;S.set(CKC,p);direct(t)}},1500)}
+function bouton(t){const s=t.el.querySelector('.ct-s');s.hidden=!t.muet&&!t.ds;s.querySelector('span').textContent=t.ds?'Touche la vidéo pour le son':podJoue()?'Couper le podcast, mettre le son':'Touche pour le son'}
+function son(t){const a=$('audio');if(podJoue())a.pause();const jouait=t.joue;t.pause=false;const o=t.el.querySelector('.ct-o');if(o)o.classList.remove('pa');
+ if(DUR){direct(t);return}
+ dis(t,'unMute');dis(t,'play');t.muet=false;bouton(t);
+ /* la même touche débloque aussi la vidéo suivante, déjà prête */
+ CT.forEach(o=>{if(o!==t&&o.muet&&o.pret){o.muet=false;dis(o,'unMute')}});
+ clearTimeout(t.ver);t.ver=setTimeout(()=>{if(!CT||CT.get(t.c.k)!==t||t.pause)return;if(t.joue&&!t.vm){LIB=true;return}
+  /* le lecteur n'était pas prêt : ce n'est pas un refus, la touche suivante réessaiera */
+  if(!jouait){t.muet=true;dis(t,'mute');dis(t,'play');bouton(t);return}DUR=true;direct(t)},1500)}
+/* touche ailleurs dans la page (filtres, réponses, ouverture) : elle vaut aussi pour le son de la vidéo affichée */
+document.addEventListener('click',e=>{if(!CT||DUR||podJoue()||e.target.closest('.ct-o,.ct-s,.ct-p,.fl,a'))return;const t=[...CT.values()].find(t=>t.veut);if(t&&t.muet&&t.joue&&!t.pause)son(t)},true);
 function direct(t){const {el,c}=t;if(CT)[...CT.keys()].forEach(ote);/* la suivante aussi : préparée avec l'ancien réglage */charge(el,c,true)}
 function ote(k){const t=CT&&CT.get(k);if(!t)return;[t.att,t.att2,t.ver].forEach(clearTimeout);CT.delete(k);const b=t.el.querySelector('.ct-v');if(b){b.textContent='';b.classList.remove('on')}const m=t.el.querySelector('.ct-m');if(m)m.remove();const o=t.el.querySelector('.ct-o');if(o)o.classList.remove('pa')}
 /* carte n affichée : elle joue, la suivante se prépare, le reste s'arrête */
@@ -486,7 +516,7 @@ let pre=0;
 function joueC(box,n){clearTimeout(pre);const g=new Set([n,n+1].map(j=>L.C[j]&&L.C[j].k));if(CT)[...CT].forEach(([k,t])=>{if(!g.has(k))ote(k);else if(k!==L.C[n].k&&t.veut){t.veut=false;t.aut=false;dis(t,'pause')}});
  const c=L.C[n];if(navigator.onLine===false){if(c.ty==='court'&&box.children[n].querySelector('.ct-v'))panne({el:box.children[n]},'Pas de connexion : la vidéo attendra. Glisse pour continuer.');return}
  if(c.ty==='court')charge(box.children[n],c,true);
- pre=setTimeout(()=>{const d=L&&L.C[n+1],v=box.children[n+1];if(L&&L.i===n&&d&&d.ty==='court'&&v&&v.firstChild&&!cs().d)charge(v,d,false)},1400)}
+ pre=setTimeout(()=>{const d=L&&L.C[n+1],v=box.children[n+1];if(L&&L.i===n&&d&&d.ty==='court'&&v&&v.firstChild&&!DUR)charge(v,d,false)},1400)}
 const demande=t=>{if(!t.yt&&t.joue&&t.veut&&(t.ds||!t.muet)&&t.vm&&!t.dem){t.dem=1;dis(t,'unMute');secours(t,1500)}};
 function etatC(t,e){const V=t.el.querySelector('.ct-v');
  if(e===1){t.joue=true;t.a1=1;clearTimeout(t.att2);const m=t.el.querySelector('.ct-m');if(m)m.remove();if(!t.veut){dis(t,'pause');return}V.classList.add('on');if(t.ds&&!t.vm){t.ds=false;t.muet=false;touche(t)}
@@ -494,31 +524,33 @@ function etatC(t,e){const V=t.el.querySelector('.ct-v');
   else demande(t);bouton(t)}
  else if(e===2||e===-1){t.joue=false}
  else if(e===0){t.joue=false;if(t.veut){if(t.yt)dis(t,'seekTo',t.c.v.a);dis(t,'play')}}}
-const avance=(t,x)=>{const i=t.el.querySelector('.ct-p i');if(i)i.style.transform='scaleX('+Math.max(0,Math.min(1,x))+')'};
+const avance=(t,x)=>avBarre(t.el,x);
 addEventListener('message',e=>{if(!CT)return;const tk=e.origin==='https://www.tiktok.com',yt=/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin);if(!tk&&!yt)return;
  const t=[...CT.values()].find(t=>t.fr.contentWindow===e.source);if(!t)return;let d=e.data;
  if(tk){if(!d||!d['x-tiktok-player'])return;const v=d.value;
   if(d.type==='onPlayerReady'){t.pret=true;t.el.querySelector('.ct-v').classList.add('on');if(t.veut&&!t.aut)dis(t,'play')}
   else if(d.type==='onStateChange')etatC(t,v);
   else if(d.type==='onMute'){t.vm=!!v;if(!v&&t.joue&&(t.ds||t.muet)){t.ds=false;t.muet=false;touche(t);bouton(t)}else if(v)demande(t)}/* selon les vidéos, « muet » arrive avant ou après « lecture » */
-  else if(d.type==='onCurrentTime'&&v)avance(t,v.currentTime/(v.duration||t.c.v.d));
-  else if(d.type==='onPlayerError'||d.type==='onError'){const k=v&&(v.errorCode||v.code)||v;if(+k===3002){if(!t.muet&&!t.ds){t.muet=true;dis(t,'mute');dis(t,'play');bouton(t)}}else if(t.veut)panne(t,'Cette vidéo n\'est plus disponible. Glisse pour continuer.')}
+  else if(d.type==='onCurrentTime'&&v){if(v.duration)t.dur=v.duration;avance(t,v.currentTime/(v.duration||t.c.v.d))}
+  else if(d.type==='onPlayerError'||d.type==='onError'){const k=v&&(v.errorCode||v.code)||v;if(+k===3002){if(!t.muet&&!t.ds)refuse(t)}else if(t.veut)panne(t,'Cette vidéo n\'est plus disponible. Glisse pour continuer.')}
   return}
  try{d=JSON.parse(d)}catch(_){return}const i=d.info;
  if(d.event==='onReady'||d.event==='initialDelivery'){t.pret=true;t.el.querySelector('.ct-v').classList.add('on');if(t.veut&&!t.aut)dis(t,'play')}
  if(d.event==='onError'&&t.veut)panne(t,'Cette vidéo n\'est plus disponible. Glisse pour continuer.');
- if(i&&typeof i==='object'){if(typeof i.muted==='boolean'){t.vm=i.muted;if(!i.muted&&t.joue&&(t.ds||t.muet)){t.ds=false;t.muet=false;touche(t);bouton(t);const p=cs();if(!p.s){p.s=1;S.set(CKC,p)}}}
+ if(i&&typeof i==='object'){if(typeof i.muted==='boolean'){t.vm=i.muted;if(!i.muted&&t.joue&&(t.ds||t.muet)){t.ds=false;t.muet=false;touche(t);bouton(t);LIB=true}}
   if(typeof i.playerState==='number'&&i.playerState!==t.ye){t.ye=i.playerState;etatC(t,i.playerState)}
-  if(typeof i.currentTime==='number'&&i.currentTime>=t.c.v.a)avance(t,(i.currentTime-t.c.v.a)/t.c.v.d)}});
+  if(typeof i.currentTime==='number'&&i.currentTime>=t.c.v.a){avance(t,(i.currentTime-t.c.v.a)/t.c.v.d);
+   /* après un déplacement, YouTube oublie la fin de l'extrait : on reboucle nous-mêmes */
+   if(i.currentTime>t.c.v.b+.4&&t.veut&&!t.pause&&performance.now()>(t.bou||0)){t.bou=performance.now()+1500;dis(t,'seekTo',t.c.v.a)}}}});
 document.addEventListener('visibilitychange',()=>{if(!CT)return;CT.forEach(t=>{if(!t.veut||t.pause)return;dis(t,document.hidden?'pause':'play')})});
 /* un podcast lancé pendant le fil garde la parole */
 document.addEventListener('play',e=>{if(e.target.id==='audio'&&CT)CT.forEach(t=>{if(!t.muet){t.muet=true;dis(t,'mute');bouton(t)}})},true);
-return {rend:rendC,joue:joueC,fin(){clearTimeout(pre);CT=null}}})();
+return {rend:rendC,joue:joueC,prepare(el,c){if(navigator.onLine!==false)charge(el,c,false)},fin(){clearTimeout(pre);CT=null}}})();
 /* ---------- extraits de podcasts (extraits.js, version GitHub) ----------
    Un seul élément audio pour tout le fil : une fois lancé par une touche, iOS accepte que la page le relance seule d'une carte à l'autre.
    Sans son (avant la première touche, podcast en cours, pas de réseau), les sous-titres avancent quand même, à la minuterie. */
 const EXT=(()=>{
-const CKC='meridiens-court',cs=()=>S.get(CKC,{}),podJoue=()=>{const a=$('audio');return !!(a&&!a.paused)};
+const podJoue=()=>{const a=$('audio');return !!(a&&!a.paused)};
 const MUET='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 let au=null,E=null,libre=false,fich='',tic=0,der=0;/* E = carte en cours : el, c, x (position), son, pause, fini, att (son demandé, pas encore entendu) */
 const srcDe=c=>(window.MER_SRC||String)(c.e.audio),surPlace=c=>srcDe(c)!==c.e.audio;
@@ -527,7 +559,8 @@ function outil(){if(au)return au;au=new Audio();au.preload='auto';
  au.addEventListener('pause',()=>{if(E&&E.son&&!E.att&&!E.pause&&!E.fini&&!E.cache){E.pause=true;etat()}});/* casque débranché, appel */
  au.addEventListener('error',()=>{if(E&&E.son&&fich){fich='';sourd(true)}});return au}
 function rendE(el,c){const v=c.v,f=fond(c);el.className='fil-c ex '+f.cls+(el.classList.contains('on')?' on':'');el.setAttribute('style',c.sty||'');
- el.innerHTML=`<div class="bg">${f.h}</div><div class="ex-l" aria-live="off"><div>${v.l.map(l=>`<p>${typo(l[1])}</p>`).join('')}</div></div><button type="button" class="ct-o" aria-label="Pause ou lecture"></button><button type="button" class="ct-s" hidden>${IC.so}<span></span></button><div class="fil-i"><span class="k"><i class="ex-o" aria-hidden="true"><b></b><b></b><b></b><b></b></i>Extrait de podcast</span><p class="t">${typo(v.t)}</p><p class="s re" hidden>${typo(v.m)}</p><p class="s">${typo(c.e.titre)+' · '+v.d+'\u00a0s'}</p><div class="ch"><button type="button" class="su">Écouter la suite</button><button type="button" class="rp" aria-expanded="false">À retenir</button></div></div>${colonne(c)}<div class="ct-p"><i></i></div>`;
+ el.innerHTML=`<div class="bg">${f.h}</div><div class="ex-l" aria-live="off"><div>${v.l.map(l=>`<p>${typo(l[1])}</p>`).join('')}</div></div><button type="button" class="ct-o" aria-label="Pause ou lecture"></button><button type="button" class="ct-s" hidden>${IC.so}<span></span></button><div class="fil-i"><span class="k"><i class="ex-o" aria-hidden="true"><b></b><b></b><b></b><b></b></i>Extrait de podcast</span><p class="t">${typo(v.t)}</p><p class="s re" hidden>${typo(v.m)}</p><p class="s">${typo(c.e.titre)+' · '+v.d+'\u00a0s'}</p><div class="ch"><button type="button" class="su">Écouter la suite</button><button type="button" class="rp" aria-expanded="false">À retenir</button></div></div>${colonne(c)}${BARRE}`;
+ barre(el,()=>v.b-v.a,x=>{if(!E||E.c!==c)return;const p=E.pause;E.x=Math.min(v.b-.3,v.a+x*(v.b-v.a));E.fini=false;lignes(el,c,E.x);if(E.son){if(p&&au.readyState)au.currentTime=E.x;else lance()}else etat()});
  coeur(el,c);const rp=el.querySelector('.rp'),re=el.querySelector('.re');rp.onclick=()=>{re.hidden=!re.hidden;rp.setAttribute('aria-expanded',!re.hidden);place(el,c)};
  el.querySelector('.su').onclick=()=>suite(c);el.querySelector('.ct-s').onclick=()=>{if(E&&E.c===c)son()};
  let d=0;el.querySelector('.ct-o').onclick=()=>{if(!E||E.c!==c)return;const m=Date.now(),deux=m-d<320;d=deux?0:m;
@@ -539,7 +572,7 @@ function place(el,c){const h=el.querySelector('.fil-i').offsetHeight+34,B=el.que
 /* ligne en cours au centre, les autres en retrait */
 function lignes(el,c,x){const B=el.querySelector('.ex-l>div');if(!B)return;const l=c.v.l,t=x-c.v.a+.12;let i=0;while(i+1<l.length&&l[i+1][0]<=t)i++;
  if(+B.dataset.i!==i||!B.style.transform){B.dataset.i=i;[...B.children].forEach((p,j)=>{p.className=j===i?'la':j<i?'av':''});const p=B.children[i];B.style.transform=`translateY(${-(p.offsetTop+p.offsetHeight/2)}px)`}
- el.querySelector('.ct-p i').style.transform='scaleX('+Math.max(0,Math.min(1,(x-c.v.a)/(c.v.b-c.v.a)))+')'}
+ avBarre(el,(x-c.v.a)/(c.v.b-c.v.a))}
 function etat(){if(!E)return;const {el}=E,s=el.querySelector('.ct-s'),o=el.querySelector('.ct-o');if(!s)return;
  el.classList.toggle('jo',!E.pause&&!E.fini);el.classList.toggle('at',!!E.att);el.classList.toggle('fi',!!E.fini);o.classList.toggle('pa',!!(E.pause||E.fini));
  s.hidden=E.son||E.fini;s.classList.toggle('di',!!E.panne);s.querySelector('span').textContent=E.panne?'Pas de connexion : à lire':podJoue()?'Couper le podcast, écouter l\'extrait':'Écouter l\'extrait'}
@@ -549,7 +582,7 @@ function lance(){const e=E,s=srcDe(e.c);outil();e.son=true;e.att=true;e.pause=fa
  clearTimeout(e.min);e.min=setTimeout(()=>{if(E===e&&e.att)sourd(!surPlace(e.c)&&navigator.onLine===false)},9000);
  const p=au.play();if(p)p.then(()=>{libre=true;if(E!==e||e.pause||e.cache)au.pause()}).catch(x=>{if(E===e&&e.son&&x.name!=='AbortError')sourd(x.name!=='NotAllowedError'&&navigator.onLine===false)});etat()}
 /* demandé par une touche */
-function son(){if(podJoue())$('audio').pause();const p=cs();p.s=1;S.set(CKC,p);if(E.fini){E.fini=false;E.x=E.c.v.a}lance()}
+function son(){if(podJoue())$('audio').pause();if(E.fini){E.fini=false;E.x=E.c.v.a}lance()}
 function bascule(){E.pause=!E.pause;if(E.son){if(E.pause)au.pause();else{lance();return}}etat()}
 function arret(){if(!E)return;const e=E;E=null;clearTimeout(e.min);clearInterval(tic);tic=0;if(au&&!au.paused)au.pause();e.el.classList.remove('jo','at','fi')}
 function pas(){if(!E)return;const n=performance.now(),dt=Math.min(1,(n-der)/1000);der=n;if(E.pause||E.fini||E.cache)return;const {a,b}=E.c.v;
@@ -558,12 +591,12 @@ function pas(){if(!E)return;const n=performance.now(),dt=Math.min(1,(n-der)/1000
  lignes(E.el,E.c,E.x)}
 /* carte affichée : l'extrait part du début */
 function joueE(box,n){const c=L.C[n],el=box.children[n];if(E&&E.c===c&&E.el===el)return;arret();if(!c||c.ty!=='pod'||!el.querySelector('.ex-l'))return;
- E={el,c,x:c.v.a};der=performance.now();tic=setInterval(pas,100);el.querySelector('.ct-o').classList.remove('pa');lignes(el,c,E.x);if(cs().s&&!podJoue())lance();else etat()}
+ E={el,c,x:c.v.a};der=performance.now();tic=setInterval(pas,100);el.querySelector('.ct-o').classList.remove('pa');lignes(el,c,E.x);if(!podJoue())lance();else etat()}
 /* l'épisode entier reprend là où l'extrait en est */
 function suite(c){const e=c.e,x=E&&E.c===c?(E.fini?c.v.b:E.x):c.v.a,a=$('audio'),M=window.MER_POD;arret();S.set('meridiens-'+e.n+'-pos',Math.round(x*10)/10);
  if(M&&a){const o=M.cur();if(o&&o.n===e.n){if(a.readyState)a.currentTime=x;if(a.paused)M.joue(e.n)}else M.joue(e.n)}location.hash=hEp(e)}
-/* n'importe quelle touche dans le fil prépare l'élément, si le son est déjà choisi : l'extrait suivant partira seul */
-function prepare(){if(libre||E||!cs().s||podJoue()||(L&&L.C[L.i]&&L.C[L.i].ty==='court'))return;outil();fich='';au.src=MUET;const p=au.play();if(p)p.then(()=>{libre=true}).catch(()=>{})}
+/* n'importe quelle touche dans le fil prépare l'élément : l'extrait suivant partira seul */
+function prepare(){if(libre||E||podJoue()||(L&&L.C[L.i]&&L.C[L.i].ty==='court'))return;outil();fich='';au.src=MUET;const p=au.play();if(p)p.then(()=>{libre=true}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!E||E.pause||E.fini)return;if(document.hidden){E.cache=true;if(E.son)au.pause()}else{E.cache=false;der=performance.now();if(E.son)lance()}});
 document.addEventListener('play',e=>{if(e.target.id==='audio'&&E)sourd()},true);
 document.addEventListener('pause',e=>{if(e.target.id==='audio'&&E&&!E.son)setTimeout(etat)},true);
@@ -589,7 +622,9 @@ function fil(){
  const voir=(el,on)=>{const c=L.C[+el.dataset.n];if(on&&!el.firstChild)rend(el,c);el.classList.toggle('on',on)};
  obF=new IntersectionObserver(E=>E.forEach(e=>{const el=e.target,n=+el.dataset.n;if(!e.isIntersecting||e.intersectionRatio<.6){if(e.intersectionRatio<.4)el.classList.remove('on');return}
   L.i=n;voir(el,true);[n-1,n+1].forEach(j=>{const v=box.children[j];if(v&&!v.firstChild)rend(v,L.C[j])});
-  [...box.children].forEach((v,j)=>{if(Math.abs(j-n)>3&&v.firstChild)v.innerHTML=''});COURT.joue(box,n);EXT.joue(box,n);
+  [...box.children].forEach((v,j)=>{if(Math.abs(j-n)>3&&v.firstChild)v.innerHTML=''});
+  /* pendant l'ouverture de l'application, la carte se prépare ; elle part quand l'animation s'efface */
+  if(window.MER_OUVRE){COURT.prepare(box.children[n],L.C[n]);window.MER_OUVRE.push(()=>{if(L&&L.i===n&&box.isConnected){COURT.joue(box,n);EXT.joue(box,n)}})}else{COURT.joue(box,n);EXT.joue(box,n)}
   const c=L.C[n];if(!c.vue){c.vue=1;L.s.v[c.k]=(L.s.v[c.k]||0)+1;L.s.n=(L.s.n||0)+1;if(L.s.n%10===0)act('fil');S.set(LK,L.s)}
   if(n>=L.C.length-4)ajoute(6)}),{root:box,threshold:[.35,.6,.9]});
  const mets=c=>{const el=document.createElement('section');el.className='fil-c';el.dataset.n=box.children.length;el.setAttribute('style',c.sty||'');box.appendChild(el);obF.observe(el)};
@@ -600,7 +635,7 @@ function fil(){
  const va=d=>box.scrollBy({top:d*box.clientHeight,behavior:CALME.matches?'auto':'smooth'});L.va=va;
  box.addEventListener('scroll',()=>{const h=view().querySelector('.fil-h');if(h)h.remove()},{once:true});
  /* deux touches rapprochées sur l'image : garder la carte */
- let tp=null;box.addEventListener('pointerup',e=>{if(e.target.closest('button,a')){tp=null;return}const t={x:e.clientX,y:e.clientY,d:e.timeStamp};
+ let tp=null;box.addEventListener('pointerup',e=>{if(e.target.closest('button,a,.ct-p')){tp=null;return}const t={x:e.clientX,y:e.clientY,d:e.timeStamp};
   if(tp&&t.d-tp.d<320&&Math.hypot(t.x-tp.x,t.y-tp.y)<40){tp=null;const el=box.children[L.i],b=el&&el.querySelector('.co');if(!b)return;if(b.getAttribute('aria-pressed')!=='true')b.click();
    const h=new DOMParser().parseFromString(IC.co,'text/html').querySelector('svg');h.setAttribute('class','fil-co');h.style.left=t.x+'px';h.style.top=t.y+'px';document.querySelector('.fil').appendChild(h);setTimeout(()=>h.remove(),850)}
   else tp=t});box.addEventListener('pointercancel',()=>{tp=null});

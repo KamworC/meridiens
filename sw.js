@@ -1,6 +1,6 @@
 /* Méridiens, application : garde le site sur l'appareil pour qu'il s'ouvre sans connexion.
    Enregistré seulement par l'application installée (app.js). VERSION et FICHIERS sont écrits par pages-src/build.py. */
-const VERSION='f940b5522554',FICHIERS=["index.html", "app.html", "atelier.html", "manifest.webmanifest", "app/icone-180.png", "app/icone-192.png", "app.js", "courts.js", "ep1.js", "ep2-data.js", "ep2.js", "exos-data.js", "exos.js", "extraits.js", "fiches-qrc.js", "fiches.js", "jeux-geo.js", "jeux-lieux.js", "jeux.js", "lyrics.js", "plus.js", "pod.js", "qcm-data.js", "qcm.js", "schemas.js", "siecle-data.js", "siecle-geo.js", "siecle-scenes.js", "siecle.js", "transfert.js", "videos.js", "voyage-decors.js", "voyage.js"];
+const VERSION='92c481ba904e',FICHIERS=["index.html", "app.html", "atelier.html", "manifest.webmanifest", "app/icone-180.png", "app/icone-192.png", "app.js", "courts.js", "ep1.js", "ep2-data.js", "ep2.js", "exos-data.js", "exos.js", "extraits.js", "fiches-qrc.js", "fiches.js", "fil-cartes.js", "jeux-geo.js", "jeux-lieux.js", "jeux.js", "lyrics.js", "plus.js", "pod.js", "qcm-data.js", "qcm.js", "schemas.js", "siecle-data.js", "siecle-geo.js", "siecle-scenes.js", "siecle.js", "transfert.js", "videos.js", "voyage-decors.js", "voyage.js"];
 const SITE='mer-site-'+VERSION,IMG='mer-images',FONTS='mer-polices';
 const CSS='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Kalam:wght@400;700&family=Inter:wght@400;600&display=swap';
 const racine=new URL('./',self.location).pathname;

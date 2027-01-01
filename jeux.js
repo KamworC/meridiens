@@ -105,6 +105,10 @@ body:has(#exView:not([hidden]) .fil){overflow:hidden}
 .fil-c.on .n{animation:fin .6s .08s cubic-bezier(.2,.9,.3,1.1) both}.fil-c.on .t{animation:fin .6s .16s both}@keyframes fin{from{transform:translateY(26px);opacity:0}}
 .fil-b{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:46px;padding:0 20px;border-radius:999px;background:#fff;color:#0c3a52;font:700 15px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .fil-o{display:grid;gap:9px}.fil-o.g{grid-template-columns:1fr 1fr}
+.fil-c.ec .t{font-size:clamp(20px,5.6vw,26px);line-height:1.25}.fil-c.ec .s{font-size:15.5px;line-height:1.42;color:#fff}.fil-c .ind,.fil-c .pq{margin:0;padding:0;list-style:none;display:grid;gap:9px;counter-reset:n}
+.fil-c .ind li,.fil-c .pq li{counter-increment:n;position:relative;padding-left:34px;color:#fff;font:600 17px/1.36 Inter,sans-serif}.fil-c .pq li{font-weight:500}.fil-c .ind li[hidden],.fil-c .pq[hidden],.fil-c .su[hidden],.fil-l[hidden]{display:none}
+.fil-c .ind li::before,.fil-c .pq li::before{content:counter(n);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#fff;color:#0c3a52;font:700 13px/24px Inter,sans-serif;text-align:center}
+.fil-l{align-self:flex-start;min-height:44px;padding:0 4px;background:none;border:0;color:#fff;font:600 15px Inter,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .fil-o button{min-height:52px;border-radius:15px;border:1.5px solid rgba(255,255,255,.4);background:rgba(10,30,44,.55);backdrop-filter:blur(8px);color:#fff;font:600 16px/1.3 Inter,sans-serif;padding:9px 15px;text-align:left;cursor:pointer;transition:background .2s,transform .15s}
 .fil-o button:active{transform:scale(.97)}.fil-o button:focus-visible,.fil-b:focus-visible,.fil-r button:focus-visible,.fil-r a:focus-visible,.fil-x a:focus-visible{outline:3px solid #ffb199;outline-offset:2px}
 .fil-o button.ok{background:#17a05d;border-color:#7af0b5;animation:fok .45s}.fil-o button.ko{background:#c43a24;border-color:#ffb199}.fil-o button:disabled{cursor:default}.fil-o button:disabled:not(.ok):not(.ko){opacity:.5}
@@ -393,7 +397,14 @@ let PARREF=null;function epDe(ref){if(!PARREF){PARREF={};EPS().forEach(e=>refsEp
 /* catégorie dessinée quand il n'y a pas de photo */
 const CATB={b1:4,b2:4,b3:0,b4:0,b5:2,b6:1,b7:1,b8:1,b9:3,b10:0,b11:3,b12:1,b13:0,b14:1,b15:2,b16:3,b17:3,b18:0,b19:3,b20:3,b21:3,b22:6,b23:0,b24:3,b25:4,j1:5,j2:5,j3:5,j4:5,j5:5,j6:5,j7:6,j8:6,j9:4,j10:5,j11:5,j12:6,j13:4,j14:7,j15:7,j16:7,j17:5,j18:5,j19:7,j20:6,j21:5,j22:5};
 let POOL=null;
-function pool(){if(POOL)return POOL;const P={fait:[],qcm:[],duo:[],lieu:[],mot:[],film:[],court:[],pod:[]},D=X.build();
+/* cartes écrites à la main (fil-cartes.js, version GitHub) : vrai ou faux, qui suis-je, l'intrus, pourquoi */
+function cartesEcrites(P){const K=window.CARTES;if(!K)return;const cle=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)},
+ lit=(g,f)=>(K[g]||'').trim().split('\n').forEach(l=>{const a=l.split('|');if(a.length>3)f(a,g+cle(l))});
+ lit('vf',(a,k)=>P.jeu.push({k,ty:'jeu',g:'vf',ref:a[0],q:{q:a[2],ans:a[1]==='V'?'Vrai':'Faux',no:['Vrai','Faux']},m:a[3]}));
+ lit('int',(a,k)=>P.jeu.push({k,ty:'jeu',g:'int',ref:a[0],q:{q:a[1],ans:a[2],no:[a[2],...a[3].split(';')]},m:a[4]}));
+ lit('qui',(a,k)=>P.jeu.push({k,ty:'jeu',g:'qui',ref:a[0],q:{q:'Qui suis-je ?',ans:a[1],no:[a[1],...a[2].split(';')]},ind:a.slice(3)}));
+ lit('pq',(a,k)=>P.pq.push({k,ty:'pq',ref:a[0],n:a[1],pts:a.slice(2)}))}
+function pool(){if(POOL)return POOL;const P={fait:[],qcm:[],duo:[],lieu:[],mot:[],film:[],court:[],pod:[],jeu:[],pq:[]},D=X.build();cartesEcrites(P);
  (window.MER_HORS&&window.COURTS||[]).forEach(v=>P.court.push({k:'c'+v.k,ty:'court',v,ref:v.ref}));
  (window.MER_HORS&&window.EXTRAITS||[]).forEach(v=>{const e=EPS().find(e=>e.n===v.n),R=e?refsEp(e):[];if(e&&e.audio)P.pod.push({k:v.k,ty:'pod',v,e,ref:R[0]||'',refs:R})});
  EPS().forEach(e=>{const r=refsEp(e)[0]||'';(e.figs||[]).forEach((f,i)=>P.fait.push({k:'f'+e.n+'-'+i,ty:'fait',n:f[0],t:f[1],e,ref:r}));(e.notions||[]).forEach((m,i)=>P.mot.push({k:'n'+e.n+'-'+i,ty:'mot',n:m[0],t:m[1],e,ref:r}))});
@@ -405,9 +416,10 @@ function pool(){if(POOL)return POOL;const P={fait:[],qcm:[],duo:[],lieu:[],mot:[
 const SUITE=['fait','qcm','duo','fait','lieu','mot','qcm','fait','duo','film','qcm','lieu'],
  SUITEC=['court','fait','qcm','court','duo','lieu','court','mot','qcm','court','fait','duo','court','qcm','film'],/* avec les vidéos courtes : une carte sur trois */
  SUITEP=['court','fait','qcm','pod','court','duo','lieu','court','mot','pod','qcm','court','fait','duo','court','pod','qcm','film'],/* et les extraits de podcasts : une sur six */
- SEUL={v:'court',p:'pod'};
-function nouvelle(){const P=pool(),s=L.s;const net=navigator.onLine!==false,U=P.pod.length?SUITEP:P.court.length?SUITEC:SUITE,sl=SEUL[L.f],seul=sl&&(net||sl==='pod')&&P[sl].length,f=sl?'all':L.f;let ty=seul?sl:U[L.n%U.length];L.n++;if((ty==='film'||ty==='court')&&!net)ty='fait';
- if(!seul&&L.re.length&&L.re[0].a<=L.n)return {...L.re.shift().c,encore:true};
+ SUITEJ=['court','jeu','fait','pod','court','pq','qcm','court','jeu','duo','pod','court','jeu','lieu','court','mot','pq','pod','court','jeu','fait','court','qcm','film'],/* et les cartes écrites : une sur quatre */
+ SEUL={v:['court'],p:['pod'],q:['jeu','jeu','pq']};
+function nouvelle(){const P=pool(),s=L.s;const net=navigator.onLine!==false,U=P.jeu.length?SUITEJ:P.pod.length?SUITEP:P.court.length?SUITEC:SUITE,S1=SEUL[L.f],sl=S1&&S1[L.n%S1.length],seul=sl&&(net||sl!=='court')&&P[sl].length,f=sl?'all':L.f;let ty=seul?sl:U[L.n%U.length];L.n++;if((ty==='film'||ty==='court')&&!net)ty=P.jeu.length&&L.n%2?'jeu':'fait';
+ if((!seul||sl!=='court'&&sl!=='pod')&&L.re.length&&L.re[0].a<=L.n)return {...L.re.shift().c,encore:true};
  let C=P[ty].filter(c=>!L.vu.has(c.k)&&(f==='all'||(c.refs||[c.ref]).some(r=>r[0]===f)));if(!C.length){P[ty].forEach(c=>L.vu.delete(c.k));C=P[ty].filter(c=>f==='all'||(c.refs||[c.ref]).some(r=>r[0]===f));if(!C.length)C=P.fait}
  if(ty==='pod'&&!net&&C.some(c=>EXT.surPlace(c)))C=C.filter(c=>EXT.surPlace(c));/* sans réseau : les épisodes téléchargés d'abord */
  const m=Math.min(...C.map(c=>s.v[c.k]||0)),c=rnd(C.filter(c=>(s.v[c.k]||0)===m));L.vu.add(c.k);return {...c}}
@@ -417,7 +429,7 @@ function fond(c){const M=window.MER_CAT,e=c.e||rnd(epDe(c.ref)),cat=e&&CATS[e.n]
  if(window.MER_HORS&&im)return {cls:'',h:`<img src="${esc(im[0].replace(/\/330px-/,'/500px-'))}" alt="" style="object-position:${esc(im[2]||'50% 50%')}" onerror="this.parentNode.parentNode.classList.add('sc');this.remove()">`,cr:im[1]};
  return {cls:'sc',h:M?M.scene(cat,2):''}}
 const garde=c=>L.s.k.some(k=>k.k===c.k);
-function resume(c){return c.ty==='fait'?[c.n,c.t]:c.ty==='mot'?[c.n,c.t]:c.ty==='qcm'?[c.q.ans,c.q.q]:c.ty==='duo'?[c.e1.ans,c.e1.l]:c.ty==='lieu'?[c.x.nom,c.x.txt]:c.ty==='court'||c.ty==='pod'?[c.v.t,c.v.m]:[c.v.titre,c.v.chaine]}
+function resume(c){return c.ty==='fait'?[c.n,c.t]:c.ty==='mot'?[c.n,c.t]:c.ty==='qcm'?[c.q.ans,c.q.q]:c.ty==='duo'?[c.e1.ans,c.e1.l]:c.ty==='lieu'?[c.x.nom,c.x.txt]:c.ty==='jeu'?(c.g==='vf'?[c.q.ans+' : '+c.q.q,c.m]:c.g==='qui'?[c.q.ans,c.ind.join(' ')]:[c.q.ans,c.q.q+'. '+c.m]):c.ty==='pq'?[c.n,c.pts.join(' ')]:c.ty==='court'||c.ty==='pod'?[c.v.t,c.v.m]:[c.v.titre,c.v.chaine]}
 function colonne(c){return `<div class="fil-r"><button type="button" class="co" aria-pressed="${garde(c)}">${IC.co}Garder</button>${c.ref?`<a href="${refHref(c.ref)}">${IC.fi}Fiche</a>`:''}<a class="mk" href="#fil-gardes" ${L.s.k.length&&!APP?'':'hidden'}>${IC.li}Gardés</a></div>`}
 const chapeau=(c,t)=>`<span class="k">${c.encore?'On y revient · ':''}${t}</span>`;
 const lienEp=c=>{const e=c.e;return e?`<a class="fil-b" href="${hEp(e)}">▶ Écouter l'épisode</a>`:''};
@@ -437,11 +449,16 @@ function rend(el,c){
   else if(c.ty==='mot')h+=`<div class="fil-i">${chapeau(c,'Le mot juste')}<p class="n m">${typo(c.n)}</p><p class="t">C'est quoi, déjà ?</p><div class="su"><button type="button" class="fil-b" data-v>Voir la réponse</button></div></div>`;
   else if(c.ty==='qcm'){if(!c.o)c.o=shuffle([c.q.ans,...distract(c.q,X.build().trous)]);const g=c.o.every(o=>o.length<17);
    h+=`<div class="fil-i">${chapeau(c,c.q.type==='date'?'Quelle date ?':'Quel chiffre ?')}<p class="t">${typo(c.q.q)}</p><div class="fil-o ${g?'g':''}">${c.o.map((o,i)=>`<button type="button" data-i="${i}">${typo(o)}</button>`).join('')}</div><div class="su"></div></div>`}
+  else if(c.ty==='jeu'){if(!c.o)c.o=c.g==='vf'?c.q.no.slice():shuffle(c.q.no);const g=c.o.every(o=>o.length<19);if(c.g==='qui'&&!c.nb)c.nb=1;cl+=' ec';
+   h+=`<div class="fil-i">${chapeau(c,{vf:'Vrai ou faux ?',int:'Cherche l\'intrus',qui:'Qui suis-je ?'}[c.g])}${c.g==='qui'?`<ol class="ind">${c.ind.map((t,i)=>`<li ${i<c.nb?'':'hidden'}>${typo(t)}</li>`).join('')}</ol><button type="button" class="fil-l" data-in ${c.nb>=c.ind.length?'hidden':''}>Un autre indice</button>`:`<p class="t">${typo(c.q.q)}</p>`}<div class="fil-o ${g?'g':''}">${c.o.map((o,i)=>`<button type="button" data-i="${i}">${typo(o)}</button>`).join('')}</div><div class="su" aria-live="polite"></div></div>`}
+  else if(c.ty==='pq'){cl+=' ec';h+=`<div class="fil-i">${chapeau(c,'Réponds à la question')}<p class="t">${typo(c.n)}</p><ol class="pq" ${c.fait?'':'hidden'}>${c.pts.map(t=>`<li>${typo(t)}</li>`).join('')}</ol><div class="su" ${c.fait?'hidden':''}><p class="s">Cherche trois raisons dans ta tête, puis compare.</p><button type="button" class="fil-b" data-pq>Voir les trois raisons</button></div></div>`}
   else h+=`<div class="fil-i">${chapeau(c,'À regarder')}<a class="jf-v" href="#video-${esc(c.v.id.replace(/[^A-Za-z0-9]/g,'-'))}" aria-label="Regarder">${window.MER_HORS?`<img src="${c.v.img?esc(c.v.img.replace('__SIZE__','940x530')):`https://i.ytimg.com/vi/${esc(c.v.id)}/hqdefault.jpg`}" alt="" onerror="this.remove()">`:window.MER_CAT?window.MER_CAT.scene(c.v.cat,0):''}</a><p class="t">${typo(c.v.titre)}</p><p class="s">${typo(c.v.type+' · '+c.v.chaine+(c.v.duree?' · '+c.v.duree:''))}</p></div>`;
   h+=colonne(c)}
  if(c.ty==='lieu')cl='li';el.className='fil-c '+cl+(el.classList.contains('on')?' on':'');el.setAttribute('style',c.sty||'');el.innerHTML=h;
  coeur(el,c);
  const B=[...el.querySelectorAll('.fil-o button,.jf-du button')];if(B.length){B.forEach(b=>b.onclick=()=>rep(el,c,B,+b.dataset.i,true));if(c.fait!=null)rep(el,c,B,c.fait,false)}
+ const ind=el.querySelector('[data-in]');if(ind)ind.onclick=()=>{c.nb++;el.querySelectorAll('.ind li').forEach((l,i)=>{l.hidden=i>=c.nb});ind.hidden=c.nb>=c.ind.length};
+ const pq=el.querySelector('[data-pq]');if(pq)pq.onclick=()=>{c.fait=1;el.querySelector('.pq').hidden=false;pq.parentNode.hidden=true};
  const v=el.querySelector('[data-v]');if(v){const m=()=>{c.fait=1;el.querySelector('.t').textContent=c.t;el.querySelector('.t').innerHTML=typo(c.t);v.parentNode.innerHTML=lienEp(c)};v.onclick=m;if(c.fait)m()}}
 /* ---------- barre de lecture : se glisse au doigt, comme sur TikTok ----------
    duree() en secondes ; va(x) est appelé au lâcher, x de 0 à 1. Pendant le geste (et juste après), la lecture ne la déplace pas. */
@@ -604,10 +621,11 @@ return {rend:rendE,joue:joueE,fin:arret,prepare,surPlace}})();
 function filVoir(k){const c=[...pool().court,...pool().pod].find(c=>c.v.k.replace(/[^A-Za-z0-9]/g,'_')===k);history.replaceState(null,'','#fil');hier='#fil';if(c){L=null;DEB={...c}}fil()}
 let DEB=null;
 function rep(el,c,B,i,neuf){
- let bon;if(c.ty==='duo')bon=c.o.indexOf(c.o[0].y<c.o[1].y?c.o[0]:c.o[1]);else if(c.ty==='lieu')bon=c.o.findIndex(o=>o.id===c.x.id);else bon=c.o.indexOf(c.q.ans);
+ let bon;if(c.ind)c.nbv=c.nb;if(c.ty==='duo')bon=c.o.indexOf(c.o[0].y<c.o[1].y?c.o[0]:c.o[1]);else if(c.ty==='lieu')bon=c.o.findIndex(o=>o.id===c.x.id);else bon=c.o.indexOf(c.q.ans);
  const ok=i===bon;B.forEach((b,j)=>{b.disabled=true;if(j===bon)b.classList.add('ok');else if(j===i||c.ty==='duo')b.classList.add('ko')});
  if(c.ty==='duo'){B.forEach((b,j)=>b.insertAdjacentHTML('afterbegin',`<b>${c.o[j].y}</b>`));el.querySelector('em').textContent=ok?'Bien vu':'Raté, c\'est l\'autre'}
  else if(c.ty==='lieu')el.querySelector('.su').innerHTML=`<p class="s" style="font-size:15.5px">${typo(c.x.txt)}</p>`;
+ else if(c.ty==='jeu'){if(c.ind){c.nb=c.ind.length;el.querySelectorAll('.ind li').forEach(l=>{l.hidden=false});el.querySelector('[data-in]').hidden=true}if(c.m||neuf)el.querySelector('.su').innerHTML=`<p class="s ex">${c.m?typo(c.m):ok?(c.nbv===1?'Trouvé au premier indice !':'Bien vu.'):'C\'était '+typo(c.q.ans)+'.'}</p>`}
  if(!neuf)return;c.fait=i;err(c.ref,ok);L.serie=ok?L.serie+1:0;L.s.b=Math.max(L.s.b||0,L.serie);S.set(LK,L.s);score(ok);
  if(!ok)L.re.push({a:L.n+3,c:{...c,fait:null,o:null,e2:c.e2?c.e2:null,...(c.ty==='duo'?{o:shuffle(c.o)}:{})}});
  if(ok&&navigator.vibrate)try{navigator.vibrate(15)}catch(e){}}
@@ -616,7 +634,7 @@ let obF=null;
 function fil(){
  fonds();document.title='Le fil · Méridiens';const s=ls();
  if(!L)L={f:s.f||'all',C:[],i:0,n:Math.floor(Math.random()*3)*3,vu:new Set(),re:[],serie:0};L.s=s;
- view().innerHTML=`<div class="fil" role="region" aria-label="Le fil"><div class="fil-s" tabindex="0"></div><div class="fil-x">${APP?`<a class="q" href="#fil-gardes" aria-label="Mes cartes gardées">${IC.co}</a>`:`<a class="q" href="${avant}" aria-label="Fermer le fil">✕</a>`}<div class="fl" role="group" aria-label="Choisir ce qui défile">${[['all','Tout'],...(pool().court.length?[['v','Vidéos']]:[]),...(pool().pod.length?[['p','Podcasts']]:[]),['b','DGFiP'],['j','Douanes']].map(o=>`<button type="button" data-f="${o[0]}" aria-pressed="${L.f===o[0]}">${o[1]}</button>`).join('')}</div><span class="sr"></span></div><div class="fil-n"><button type="button" aria-label="Précédent">↑</button><button type="button" aria-label="Suivant">↓</button></div></div>`;
+ view().innerHTML=`<div class="fil" role="region" aria-label="Le fil"><div class="fil-s" tabindex="0"></div><div class="fil-x">${APP?`<a class="q" href="#fil-gardes" aria-label="Mes cartes gardées">${IC.co}</a>`:`<a class="q" href="${avant}" aria-label="Fermer le fil">✕</a>`}<div class="fl" role="group" aria-label="Choisir ce qui défile">${[['all','Tout'],...(pool().court.length?[['v','Vidéos']]:[]),...(pool().pod.length?[['p','Podcasts']]:[]),...(pool().jeu.length?[['q','Quiz']]:[]),['b','DGFiP'],['j','Douanes']].map(o=>`<button type="button" data-f="${o[0]}" aria-pressed="${L.f===o[0]}">${o[1]}</button>`).join('')}</div><span class="sr"></span></div><div class="fil-n"><button type="button" aria-label="Précédent">↑</button><button type="button" aria-label="Suivant">↓</button></div></div>`;
  const box=view().querySelector('.fil-s');score();
  if(obF)obF.disconnect();
  const voir=(el,on)=>{const c=L.C[+el.dataset.n];if(on&&!el.firstChild)rend(el,c);el.classList.toggle('on',on)};
